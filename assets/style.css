@@ -76,10 +76,10 @@ p{margin:0 0 .8em}
 
 /* Hero toàn chiều rộng (Lead-Free: ảnh màu nước + phủ gradient xanh đậm) */
 .hero{position:relative;color:#fff;background-color:var(--green-deep);
-.hero-home{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(assets/hero-home.webp)}
-.hero-rural{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(assets/hero-rural.webp)}
-.hero-business{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(assets/hero-business.webp)}
-.hero-community{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(assets/hero-community.webp)}
+.hero-home{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-home.webp)}
+.hero-rural{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-rural.webp)}
+.hero-business{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-business.webp)}
+.hero-community{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-community.webp)}
   background-size:cover;background-position:center;margin:0}
 .hero .wrap{padding-top:72px;padding-bottom:110px}
 .hero-sub .wrap{padding-top:52px;padding-bottom:64px}
@@ -231,10 +231,10 @@ textarea{min-height:90px;resize:vertical}
      được: ngay cả trên vùng ảnh trắng nhất, nền sau phủ vẫn đạt ~5,8:1;
      text-shadow nhẹ là lưới an toàn thêm. Áp dụng cho cả hero trang chủ
      và .hero-sub (cùng dùng quy tắc .hero). */
-  .hero-home{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(assets/hero-home.webp)}
-  .hero-rural{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(assets/hero-rural.webp)}
-  .hero-business{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(assets/hero-business.webp)}
-  .hero-community{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(assets/hero-community.webp)}
+  .hero-home{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-home.webp)}
+  .hero-rural{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-rural.webp)}
+  .hero-business{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-business.webp)}
+  .hero-community{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-community.webp)}
   .hero-title,.hero-lede{text-shadow:0 1px 12px rgba(7,51,37,.45)}
   .hero .wrap{padding-top:48px;padding-bottom:72px}
   .hero-sub .wrap{padding-top:40px;padding-bottom:48px}
