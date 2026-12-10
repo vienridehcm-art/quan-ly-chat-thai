@@ -37,8 +37,13 @@ p{margin:0 0 .8em}
 .utilbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
 .utilbar .badge-demo{background:var(--yellow);color:#231a00;font-weight:700;border-radius:999px;padding:1px 10px}
 
-/* Header dính (Lead-Free: header trắng dính, logo tròn + tên + nav + nút cam) */
-.site-header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:60}
+/* Header dính (Lead-Free: header trắng dính, logo tròn + tên + nav + nút cam).
+   Nav (.mainnav) nằm TRONG header nên dính cùng header, không cần sticky riêng.
+   Đã rà soát: không phần tử cha nào của header có overflow/transform/filter
+   (chỉ .table-wrap và vài khối nội dung có overflow, đều nằm ngoài header),
+   nên sticky không bị phá; thêm -webkit-sticky cho Safari iOS.
+   Chế độ tối cố ý giữ nền #0e1a12 (xem khối dark-mode cuối file). */
+.site-header{background:#fff;border-bottom:1px solid var(--border);position:-webkit-sticky;position:sticky;top:0;z-index:60}
 .site-header .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .brand svg{flex:none}
@@ -217,6 +222,13 @@ textarea{min-height:90px;resize:vertical}
   .grid-2,.grid-3,.grid-4,.tiers{grid-template-columns:1fr}
   .stats-strip{margin-top:-48px}
   .stats-strip .wrap{grid-template-columns:1fr}
+  /* Hero mobile: lớp phủ nhạt đi rõ rệt để ảnh tranh màu nước hiện rõ
+     (gốc: .94 → .82 → .38; mobile: .72 → .55 → .18). Chữ trắng vẫn đọc
+     được: ngay cả trên vùng ảnh trắng nhất, nền sau phủ vẫn đạt ~5,8:1;
+     text-shadow nhẹ là lưới an toàn thêm. Áp dụng cho cả hero trang chủ
+     và .hero-sub (cùng dùng quy tắc .hero). */
+  .hero{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),var(--hero-img)}
+  .hero-title,.hero-lede{text-shadow:0 1px 12px rgba(7,51,37,.45)}
   .hero .wrap{padding-top:48px;padding-bottom:72px}
   .hero-sub .wrap{padding-top:40px;padding-bottom:48px}
   .hero .btn-row{flex-direction:column;align-items:stretch}
