@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Quản trị tỉnh/xã | Quản lý chất thải rắn sinh hoạt</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -13,16 +17,16 @@
 </div></div>
 <header class="site-header"><div class="wrap">
   <div class="brand">
-    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#177245"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
-    <div><h1>Quản lý chất thải rắn sinh hoạt</h1>
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0b4634"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
+    <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
     <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
   </div>
   <div class="header-actions">
     <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
     <a class="btn btn-ghost" href="index.html#tracuu">Tra cứu theo địa chỉ</a>
-    <a class="btn btn-primary" href="dangky.html">Đăng ký dịch vụ</a>
+    <a class="btn btn-primary" href="dangky.html"><span class="cta-full">Đăng ký dịch vụ</span><span class="cta-short">Đăng ký</span></a>
   </div>
-</div></header>
+</div>
 <nav class="mainnav"><div class="wrap"><ul>
   <li><a href="index.html">Trang chủ</a></li>
   <li><a href="nguoidan.html">Người dân</a></li>
@@ -36,15 +40,24 @@
   <li><a href="donvithugom.html">Đơn vị thu gom</a></li>
   <li><a href="baocao.html">Báo cáo</a></li>
   <li><a href="giaiphap.html">Giải pháp</a></li>
-</ul></div></nav>
-<main class="wrap">
+</ul></div></nav></header>
+<main>
+<section class="hero hero-sub" style="--hero-img:url(assets/hero-home.webp)">
+  <div class="wrap">
+    <p class="hero-eyebrow">Chính quyền · Quản trị</p>
+    <h1 class="hero-title">Điều hành thu gom toàn tỉnh bằng <em>số liệu</em> cập nhật</h1>
+    <p class="hero-lede">Trung tâm điều hành dành cho chính quyền các cấp: theo dõi chỉ tiêu thu gom và phân loại theo địa phương, quản lý chủ nguồn thải — điểm tập kết — hợp đồng, giám sát yêu cầu một cửa và điểm rác tự phát, cùng bảng thi đua công khai giữa các địa phương.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#h-dashboard">Xem dashboard</a>
+      <a class="btn btn-outline" href="baocao.html">Xuất báo cáo</a>
+    </div>
+  </div>
+</section>
+<div class="wrap">
   <div class="crumb"><span><a href="index.html">Trang chủ</a> › Quản trị tỉnh/xã</span></div>
 
-  <section class="card">
-    <h2>Quản trị tỉnh / xã</h2>
-    <p>Trung tâm điều hành dành cho chính quyền các cấp: theo dõi chỉ tiêu thu gom và phân loại theo địa phương, quản lý chủ nguồn thải — điểm tập kết — hợp đồng, giám sát yêu cầu một cửa và điểm rác tự phát, cùng bảng thi đua công khai giữa các địa phương.</p>
-    <p class="muted small"><b>Lưu ý:</b> Toàn bộ số liệu trên trang này là <b>dữ liệu mẫu</b> phục vụ trình diễn. Trang demo tĩnh, không kết nối API thật; thao tác lọc và tìm kiếm chỉ có hiệu lực trong phiên xem hiện tại.</p>
-  </section>
+  <p class="muted small"><b>Lưu ý:</b> Toàn bộ số liệu trên trang này là <b>dữ liệu mẫu</b> phục vụ trình diễn. Trang demo tĩnh, không kết nối API thật; thao tác lọc và tìm kiếm chỉ có hiệu lực trong phiên xem hiện tại.</p>
+
 
   <section class="card" aria-label="Bộ lọc tổng quan">
     <div class="form-row">
@@ -248,6 +261,16 @@
   </section>
 
   <p class="muted small"><b>Tuyên bố dữ liệu:</b> Mọi số liệu, tên điểm, hợp đồng và bảng giá trên trang này là <b>dữ liệu mẫu</b> dùng cho bản trình diễn (demo tĩnh), không phải số liệu vận hành thật và không kết nối tới hệ thống hay API nào. Dữ liệu thao tác trong trang chỉ lưu trong phiên trình duyệt hiện tại.</p>
+<section class="band-dark">
+  <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
+  <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="dangky.html">Đăng ký dịch vụ</a>
+    <a class="btn btn-outline" href="khieunai.html">Gửi khiếu nại</a>
+  </div>
+</section>
+</div>
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="cols">
@@ -265,6 +288,7 @@
       <a href="doanhnghiep.html">Doanh nghiệp</a> · <a href="quanly.html">Quản lý</a> · <a href="donvithugom.html">Đơn vị thu gom</a><br>
       <a href="baocao.html">Báo cáo</a> · <a href="giaiphap.html">Giải pháp</a></p></div>
   </div>
+  <p class="footer-sources">Nguồn số liệu: Cục Môi trường — Bộ Nông nghiệp và Môi trường (2025); Báo cáo giám sát của Quốc hội (2025); TGM Research (2025). Số liệu vận hành trong bản demo là dữ liệu mẫu.</p>
   <div class="bottom">
     © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
     Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.

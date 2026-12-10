@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Chất thải nguy hại &amp; rác cồng kềnh | Quản lý chất thải rắn sinh hoạt</title>
 <link rel="stylesheet" href="assets/style.css">
 <style>
@@ -73,43 +77,50 @@
 </div></div>
 <header class="site-header"><div class="wrap">
   <div class="brand">
-    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#177245"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
-    <div><h1>Quản lý chất thải rắn sinh hoạt</h1>
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0b4634"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
+    <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
     <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
   </div>
   <div class="header-actions">
     <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
     <a class="btn btn-ghost" href="index.html#tracuu">Tra cứu theo địa chỉ</a>
-    <a class="btn btn-primary" href="dangky.html">Đăng ký dịch vụ</a>
+    <a class="btn btn-primary" href="dangky.html"><span class="cta-full">Đăng ký dịch vụ</span><span class="cta-short">Đăng ký</span></a>
   </div>
-</div></header>
+</div>
 <nav class="mainnav"><div class="wrap"><ul>
   <li><a href="index.html">Trang chủ</a></li>
   <li><a href="nguoidan.html">Người dân</a></li>
   <li><a href="dangky.html">Đăng ký</a></li>
-  <li><a href="phi-lich.html">Phí &amp; lịch</a></li>
+  <li><a href="phi-lich.html">Phí & lịch</a></li>
   <li><a href="khieunai.html">Khiếu nại</a></li>
-  <li><a href="nguyhai.html">Nguy hại</a></li>
+  <li><a href="nguyhai.html" class="current">Nguy hại</a></li>
   <li><a href="nongthon.html">Nông thôn</a></li>
   <li><a href="doanhnghiep.html">Doanh nghiệp</a></li>
   <li><a href="quanly.html">Quản lý</a></li>
   <li><a href="donvithugom.html">Đơn vị thu gom</a></li>
   <li><a href="baocao.html">Báo cáo</a></li>
   <li><a href="giaiphap.html">Giải pháp</a></li>
-</ul></div></nav>
-<main class="wrap">
+</ul></div></nav></header>
+<main>
+<section class="hero hero-sub" style="--hero-img:url(assets/hero-community.webp)">
+  <div class="wrap">
+    <p class="hero-eyebrow">Chất thải nguy hại</p>
+    <h1 class="hero-title">Pin, bóng đèn, rác cồng kềnh — <em>đặt lịch</em> thu tận nhà</h1>
+    <p class="hero-lede">Pin, bóng đèn huỳnh quang, thuốc hết hạn hay tủ, nệm, sofa cũ không được bỏ chung với rác sinh hoạt thường. Trang này giúp hộ gia đình đặt lịch thu gom tận nhà đúng quy trình, có chứng từ xử lý, và cập nhật cảnh báo ngập tại các điểm tập kết trong mùa mưa.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#nguy-hai">Đặt lịch thu CTNH</a>
+      <a class="btn btn-outline" href="#cong-kenh">Báo giá rác cồng kềnh</a>
+    </div>
+  </div>
+</section>
+<div class="wrap">
   <div class="crumb"><span><a href="index.html">Trang chủ</a> › Chất thải nguy hại &amp; rác cồng kềnh</span></div>
-
-  <section class="card">
-    <h2>Chất thải nguy hại &amp; rác cồng kềnh</h2>
-    <p>Pin, bóng đèn huỳnh quang, thuốc hết hạn hay tủ, nệm, sofa cũ không được bỏ chung với rác sinh hoạt thường. Trang này giúp hộ gia đình đặt lịch thu gom tận nhà đúng quy trình, có chứng từ xử lý, và cập nhật cảnh báo ngập tại các điểm tập kết trong mùa mưa.</p>
-    <p class="muted small"><b>Lưu ý:</b> Đây là trang demo tĩnh. Mọi lịch hẹn, mức giá, điểm tập kết và thông báo trên trang đều là <b>dữ liệu mẫu</b> để minh họa quy trình — dữ liệu bạn nhập chỉ lưu trong phiên làm việc này, không gửi tới đơn vị thu gom thật.</p>
+  <p class="muted small"><b>Lưu ý:</b> Đây là trang demo tĩnh. Mọi lịch hẹn, mức giá, điểm tập kết và thông báo trên trang đều là <b>dữ liệu mẫu</b> để minh họa quy trình — dữ liệu bạn nhập chỉ lưu trong phiên làm việc này, không gửi tới đơn vị thu gom thật.</p>
     <div class="quick-jump">
       <a href="#nguy-hai">① Đặt lịch lấy chất thải nguy hại</a>
       <a href="#cong-kenh">② Lịch rác cồng kềnh</a>
       <a href="#canh-bao-ngap">③ Cảnh báo ngập mùa mưa</a>
     </div>
-  </section>
 
   <!-- ============ 1. CHẤT THẢI NGUY HẠI HỘ GIA ĐÌNH ============ -->
   <section class="card" id="nguy-hai">
@@ -218,7 +229,7 @@
   </section>
 
   <!-- ============ 2. RÁC CỒNG KỀNH ============ -->
-  <section class="card" id="cong-kenh">
+  <section class="card alt" id="cong-kenh">
     <h2>MỤC 2 — Lịch thu gom rác cồng kềnh</h2>
     <p class="muted small">Tủ, nệm, sofa, giường cũ… không vừa thùng rác và không được để ở vỉa hè, đầu hẻm. Đặt lịch trước: hệ thống <strong>báo giá trước theo loại đồ</strong>, bạn chọn khung giờ, nhận nhắc lịch — thay vì vứt bừa bãi gây mất mỹ quan và bị xử phạt.</p>
     <div class="grid-2">
@@ -424,6 +435,16 @@
       </div>
     </div>
   </section>
+<section class="band-dark">
+  <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
+  <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="dangky.html">Đăng ký dịch vụ</a>
+    <a class="btn btn-outline" href="khieunai.html">Gửi khiếu nại</a>
+  </div>
+</section>
+</div>
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="cols">
@@ -441,6 +462,7 @@
       <a href="doanhnghiep.html">Doanh nghiệp</a> · <a href="quanly.html">Quản lý</a> · <a href="donvithugom.html">Đơn vị thu gom</a><br>
       <a href="baocao.html">Báo cáo</a> · <a href="giaiphap.html">Giải pháp</a></p></div>
   </div>
+  <p class="footer-sources">Nguồn số liệu: Cục Môi trường — Bộ Nông nghiệp và Môi trường (2025); Báo cáo giám sát của Quốc hội (2025); TGM Research (2025). Số liệu vận hành trong bản demo là dữ liệu mẫu.</p>
   <div class="bottom">
     © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
     Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.

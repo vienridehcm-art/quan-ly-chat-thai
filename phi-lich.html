@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Phí &amp; lịch thu gom | Quản lý chất thải rắn sinh hoạt</title>
 <link rel="stylesheet" href="assets/style.css">
 <style>
@@ -75,21 +79,21 @@ section.block{padding:24px 0 6px}
 </div></div>
 <header class="site-header"><div class="wrap">
   <div class="brand">
-    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#177245"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
-    <div><h1>Quản lý chất thải rắn sinh hoạt</h1>
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0b4634"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
+    <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
     <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
   </div>
   <div class="header-actions">
     <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
     <a class="btn btn-ghost" href="index.html#tracuu">Tra cứu theo địa chỉ</a>
-    <a class="btn btn-primary" href="dangky.html">Đăng ký dịch vụ</a>
+    <a class="btn btn-primary" href="dangky.html"><span class="cta-full">Đăng ký dịch vụ</span><span class="cta-short">Đăng ký</span></a>
   </div>
-</div></header>
+</div>
 <nav class="mainnav"><div class="wrap"><ul>
   <li><a href="index.html">Trang chủ</a></li>
   <li><a href="nguoidan.html">Người dân</a></li>
   <li><a href="dangky.html">Đăng ký</a></li>
-  <li><a href="phi-lich.html">Phí &amp; lịch</a></li>
+  <li><a href="phi-lich.html" class="current">Phí &amp; lịch</a></li>
   <li><a href="khieunai.html">Khiếu nại</a></li>
   <li><a href="nguyhai.html">Nguy hại</a></li>
   <li><a href="nongthon.html">Nông thôn</a></li>
@@ -98,13 +102,23 @@ section.block{padding:24px 0 6px}
   <li><a href="donvithugom.html">Đơn vị thu gom</a></li>
   <li><a href="baocao.html">Báo cáo</a></li>
   <li><a href="giaiphap.html">Giải pháp</a></li>
-</ul></div></nav>
-<main class="wrap">
+</ul></div></nav></header>
+<main>
+<section class="hero hero-sub" style="--hero-img:url(assets/hero-community.webp)">
+  <div class="wrap">
+    <p class="hero-eyebrow">Phí &amp; lịch thu gom</p>
+    <h1 class="hero-title">Phí minh bạch theo quyết định giá, <em>lịch thu gom</em> theo tuyến</h1>
+    <p class="hero-lede">Xem mức giá dịch vụ thu gom đang áp dụng tại địa phương kèm căn cứ quyết định giá, tra lịch thu gom theo tuyến tại địa chỉ của bạn, và so sánh phí khoán hiện nay với phí tính theo khối lượng rác thực tế.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="phi-lich.html#bang-gia">Xem bảng giá</a>
+      <a class="btn btn-outline" href="phi-lich.html#so-sanh-phi">Máy tính phí</a>
+    </div>
+  </div>
+</section>
+<div class="wrap">
   <div class="crumb"><span><a href="index.html">Trang chủ</a> › Phí &amp; lịch thu gom</span></div>
 
   <div class="page-head">
-    <h2>Tra cứu phí &amp; lịch thu gom</h2>
-    <p class="lede">Xem mức giá dịch vụ thu gom đang áp dụng tại địa phương kèm căn cứ quyết định giá, tra lịch thu gom theo tuyến tại địa chỉ của bạn, và so sánh phí khoán hiện nay với phí tính theo khối lượng rác thực tế.</p>
     <div class="quickfacts" aria-label="Số liệu nhanh">
       <div class="qf"><b>5 địa phương</b><span>Hà Nội · TP.HCM · Tiền Giang · Đà Nẵng · Cần Thơ</span></div>
       <div class="qf"><b>666 đ/kg</b><span>đơn giá theo khối lượng — TP.HCM, QĐ 65/2026</span></div>
@@ -378,6 +392,16 @@ section.block{padding:24px 0 6px}
   </section>
 
   <p class="small muted" style="margin-top:20px;"><b>Tuyên bố dữ liệu mẫu:</b> Toàn bộ bảng giá, lịch tuyến, lượt cân và số liệu hộ gia đình trên trang này là dữ liệu mẫu phục vụ bản demo tĩnh. Dữ liệu bạn nhập chỉ lưu trong phiên làm việc của trình duyệt, không gửi lên máy chủ và không nối API thật.</p>
+<section class="band-dark">
+  <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
+  <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="dangky.html">Đăng ký dịch vụ</a>
+    <a class="btn btn-outline" href="khieunai.html">Gửi khiếu nại</a>
+  </div>
+</section>
+</div>
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="cols">
@@ -395,6 +419,7 @@ section.block{padding:24px 0 6px}
       <a href="doanhnghiep.html">Doanh nghiệp</a> · <a href="quanly.html">Quản lý</a> · <a href="donvithugom.html">Đơn vị thu gom</a><br>
       <a href="baocao.html">Báo cáo</a> · <a href="giaiphap.html">Giải pháp</a></p></div>
   </div>
+  <p class="footer-sources">Nguồn số liệu: Cục Môi trường — Bộ Nông nghiệp và Môi trường (2025); Báo cáo giám sát của Quốc hội (2025); TGM Research (2025). Số liệu vận hành trong bản demo là dữ liệu mẫu.</p>
   <div class="bottom">
     © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
     Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.

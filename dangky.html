@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Đăng ký thu gom một cửa | Quản lý chất thải rắn sinh hoạt</title>
 <link rel="stylesheet" href="assets/style.css">
 <style>
@@ -72,20 +76,20 @@ ol.steps li.now .dot{background:#fff;color:var(--green-dark);border-color:#fff}
 </div></div>
 <header class="site-header"><div class="wrap">
   <div class="brand">
-    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#177245"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
-    <div><h1>Quản lý chất thải rắn sinh hoạt</h1>
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0b4634"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
+    <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
     <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
   </div>
   <div class="header-actions">
     <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
     <a class="btn btn-ghost" href="index.html#tracuu">Tra cứu theo địa chỉ</a>
-    <a class="btn btn-primary" href="dangky.html">Đăng ký dịch vụ</a>
+    <a class="btn btn-primary" href="dangky.html"><span class="cta-full">Đăng ký dịch vụ</span><span class="cta-short">Đăng ký</span></a>
   </div>
-</div></header>
+</div>
 <nav class="mainnav"><div class="wrap"><ul>
   <li><a href="index.html">Trang chủ</a></li>
   <li><a href="nguoidan.html">Người dân</a></li>
-  <li><a href="dangky.html">Đăng ký</a></li>
+  <li><a href="dangky.html" class="current">Đăng ký</a></li>
   <li><a href="phi-lich.html">Phí &amp; lịch</a></li>
   <li><a href="khieunai.html">Khiếu nại</a></li>
   <li><a href="nguyhai.html">Nguy hại</a></li>
@@ -95,19 +99,22 @@ ol.steps li.now .dot{background:#fff;color:var(--green-dark);border-color:#fff}
   <li><a href="donvithugom.html">Đơn vị thu gom</a></li>
   <li><a href="baocao.html">Báo cáo</a></li>
   <li><a href="giaiphap.html">Giải pháp</a></li>
-</ul></div></nav>
-<main class="wrap">
+</ul></div></nav></header>
+<main>
+<section class="hero hero-sub" style="--hero-img:url(assets/hero-home.webp)">
+  <div class="wrap">
+    <p class="hero-eyebrow">Cổng một cửa</p>
+    <h1 class="hero-title">Một form, <em>5 thao tác</em> — đăng ký, báo dừng, tạm ngưng, chuyển địa chỉ</h1>
+    <p class="hero-lede">Một biểu mẫu duy nhất cho mọi nhu cầu về dịch vụ thu gom rác của hộ gia đình: đăng ký mới, báo dừng, tạm ngưng khi đi vắng, chuyển địa chỉ và đổi loại rác hoặc dung tích thùng. Mỗi yêu cầu được cấp một mã theo dõi dạng DK-xxxx để tra cứu tiến độ bất cứ lúc nào.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="dangky.html#formCard">Gửi yêu cầu mới</a>
+      <a class="btn btn-outline" href="dangky.html#lookupInput">Tra cứu yêu cầu</a>
+    </div>
+  </div>
+</section>
+<div class="wrap">
   <div class="crumb"><span><a href="index.html">Trang chủ</a> › Đăng ký thu gom</span></div>
 
-  <div class="page-head">
-    <h2>Đăng ký thu gom một cửa</h2>
-    <span class="audience">Dành cho: Hộ gia đình</span>
-  </div>
-  <p class="lede">
-    Một biểu mẫu duy nhất cho mọi nhu cầu về dịch vụ thu gom rác của hộ gia đình: đăng ký mới,
-    báo dừng, tạm ngưng khi đi vắng, chuyển địa chỉ và đổi loại rác hoặc dung tích thùng.
-    Mỗi yêu cầu được cấp một mã theo dõi dạng <strong>DK-xxxx</strong> để tra cứu tiến độ bất cứ lúc nào.
-  </p>
 
   <div class="stats" aria-label="Số liệu tổng quan (dữ liệu mẫu)">
     <div class="stat"><div class="num" id="statTotal">12</div><div class="lbl">Tổng yêu cầu trong sổ mẫu</div></div>
@@ -306,6 +313,16 @@ ol.steps li.now .dot{background:#fff;color:var(--green-dark);border-color:#fff}
   </section>
 
   <p class="small muted" style="margin-top:20px;">Tuyên bố dữ liệu mẫu: Đây là trang trình diễn tĩnh (demo). Toàn bộ họ tên, số điện thoại, địa chỉ và yêu cầu hiển thị trên trang là <strong>dữ liệu mẫu</strong>, không phải dữ liệu thật. Thông tin thầy nhập chỉ được lưu tạm trong phiên làm việc của trình duyệt, không gửi lên máy chủ và không kết nối bất kỳ hệ thống thật nào.</p>
+<section class="band-dark">
+  <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
+  <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="dangky.html">Đăng ký dịch vụ</a>
+    <a class="btn btn-outline" href="khieunai.html">Gửi khiếu nại</a>
+  </div>
+</section>
+</div>
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="cols">
@@ -323,6 +340,7 @@ ol.steps li.now .dot{background:#fff;color:var(--green-dark);border-color:#fff}
       <a href="doanhnghiep.html">Doanh nghiệp</a> · <a href="quanly.html">Quản lý</a> · <a href="donvithugom.html">Đơn vị thu gom</a><br>
       <a href="baocao.html">Báo cáo</a> · <a href="giaiphap.html">Giải pháp</a></p></div>
   </div>
+  <p class="footer-sources">Nguồn số liệu: Cục Môi trường — Bộ Nông nghiệp và Môi trường (2025); Báo cáo giám sát của Quốc hội (2025); TGM Research (2025). Số liệu vận hành trong bản demo là dữ liệu mẫu.</p>
   <div class="bottom">
     © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
     Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.

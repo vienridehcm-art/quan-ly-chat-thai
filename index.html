@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Trang chủ | Quản lý chất thải rắn sinh hoạt</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -13,18 +17,18 @@
 </div></div>
 <header class="site-header"><div class="wrap">
   <div class="brand">
-    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#177245"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
-    <div><h1>Quản lý chất thải rắn sinh hoạt</h1>
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0b4634"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
+    <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
     <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
   </div>
   <div class="header-actions">
     <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
     <a class="btn btn-ghost" href="index.html#tracuu">Tra cứu theo địa chỉ</a>
-    <a class="btn btn-primary" href="dangky.html">Đăng ký dịch vụ</a>
+    <a class="btn btn-primary" href="dangky.html"><span class="cta-full">Đăng ký dịch vụ</span><span class="cta-short">Đăng ký</span></a>
   </div>
-</div></header>
+</div>
 <nav class="mainnav"><div class="wrap"><ul>
-  <li><a href="index.html">Trang chủ</a></li>
+  <li><a href="index.html" class="current">Trang chủ</a></li>
   <li><a href="nguoidan.html">Người dân</a></li>
   <li><a href="dangky.html">Đăng ký</a></li>
   <li><a href="phi-lich.html">Phí &amp; lịch</a></li>
@@ -36,24 +40,28 @@
   <li><a href="donvithugom.html">Đơn vị thu gom</a></li>
   <li><a href="baocao.html">Báo cáo</a></li>
   <li><a href="giaiphap.html">Giải pháp</a></li>
-</ul></div></nav>
-<main class="wrap">
-  <div class="crumb"><span>Trang chủ</span><span class="pill-amber">Trang chủ chỉ là cổng vào — mỗi chức năng nằm ở một trang con riêng</span></div>
-
-  <section class="hero">
-    <h2>Rác được thu gom đúng lịch, phí minh bạch, trách nhiệm rõ từng cấp</h2>
-    <p>Trang chủ chỉ là cổng vào. Mọi thủ tục và dữ liệu chi tiết nằm ở các trang con bên dưới — chọn đúng vai trò của bạn để đi thẳng tới việc cần làm.</p>
+</ul></div></nav></header>
+<main>
+<section class="hero" style="--hero-img:url(assets/hero-home.webp)">
+  <div class="wrap">
+    <p class="hero-eyebrow">Cổng thông tin quốc gia · Việt Nam</p>
+    <h1 class="hero-title">Rác được thu gom đúng lịch, <em>phí minh bạch</em>, trách nhiệm rõ từng cấp</h1>
+    <p class="hero-lede">Trang chủ chỉ là cổng vào. Mọi thủ tục và dữ liệu chi tiết nằm ở các trang con bên dưới — chọn đúng vai trò của bạn để đi thẳng tới việc cần làm.</p>
     <div class="btn-row">
-      <a class="btn btn-white" href="index.html#tracuu">Tra cứu lịch &amp; phí theo địa chỉ</a>
+      <a class="btn btn-primary" href="index.html#tracuu">Tra cứu lịch &amp; phí theo địa chỉ</a>
       <a class="btn btn-outline" href="nguoidan.html">Vào trang Người dân →</a>
     </div>
-    <div class="kpi-row">
-      <div class="kpi"><b>72.341 tấn/ngày</b><span>Phát sinh cả nước, năm 2025</span></div>
-      <div class="kpi"><b>97,58%</b><span>Tỉ lệ thu gom, xử lý đô thị</span></div>
-      <div class="kpi"><b>~15% hộ</b><span>Đã phân loại tại nguồn, mục tiêu bắt buộc toàn quốc từ 2025</span></div>
-    </div>
-    <p class="src">Nguồn số liệu mỏ neo: Cục Môi trường — Bộ Nông nghiệp và Môi trường, năm 2025. Các số liệu vận hành hiển thị trong bản demo này là dữ liệu mẫu.</p>
-  </section>
+  </div>
+</section>
+<div class="stats-strip"><div class="wrap">
+  <div class="stat-card"><b>72.341 tấn/ngày</b><span>Phát sinh cả nước, năm 2025</span><small>Nguồn: Cục Môi trường, Bộ NN&amp;MT (2025)</small></div>
+  <div class="stat-card"><b>97,58%</b><span>Tỉ lệ thu gom đô thị</span><small>Nguồn: Cục Môi trường (2025)</small></div>
+  <div class="stat-card"><b>~15% hộ</b><span>Đã phân loại tại nguồn</span><small>Nguồn: Báo cáo giám sát Quốc hội (2025)</small></div>
+  <div class="stat-card"><b>1.178 bãi chôn lấp</b><span>Chỉ 491 bãi hợp vệ sinh</span><small>Nguồn: Cục Môi trường (2025)</small></div>
+</div></div>
+<div class="wrap">
+  <div class="crumb"><span>Trang chủ</span><span class="pill-amber">Trang chủ chỉ là cổng vào — mỗi chức năng nằm ở một trang con riêng</span></div>
+
 
   <section class="card" id="tracuu">
     <h2>Tra cứu theo địa chỉ của hộ bạn</h2>
@@ -105,7 +113,7 @@
     </div>
   </div>
 
-  <section class="card">
+  <section class="card alt">
     <h2>Ai chịu trách nhiệm việc gì</h2>
     <p class="muted">Sơ đồ trách nhiệm 4 tầng, theo mô hình Tokyo: trung ương — tỉnh — huyện/xã — thực thi.</p>
     <div class="tiers">
@@ -152,6 +160,16 @@
       <p>Hộ dân đăng ký trước qua trang chất thải nguy hại, đội thu gom đến tận nhà theo lịch hẹn.</p>
       <p><a href="nguyhai.html">Đặt lịch thu CTNH →</a></p></div>
   </div>
+<section class="band-dark">
+  <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
+  <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="dangky.html">Đăng ký dịch vụ</a>
+    <a class="btn btn-outline" href="khieunai.html">Gửi khiếu nại</a>
+  </div>
+</section>
+</div>
 </main>
 <footer class="site-footer"><div class="wrap">
   <div class="cols">
@@ -169,6 +187,7 @@
       <a href="doanhnghiep.html">Doanh nghiệp</a> · <a href="quanly.html">Quản lý</a> · <a href="donvithugom.html">Đơn vị thu gom</a><br>
       <a href="baocao.html">Báo cáo</a> · <a href="giaiphap.html">Giải pháp</a></p></div>
   </div>
+  <p class="footer-sources">Nguồn số liệu: Cục Môi trường — Bộ Nông nghiệp và Môi trường (2025); Báo cáo giám sát của Quốc hội (2025); TGM Research (2025). Số liệu vận hành trong bản demo là dữ liệu mẫu.</p>
   <div class="bottom">
     © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
     Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
