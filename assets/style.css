@@ -76,15 +76,15 @@ p{margin:0 0 .8em}
 
 /* Hero toàn chiều rộng (Lead-Free: ảnh màu nước + phủ gradient xanh đậm) */
 .hero{position:relative;color:#fff;background-color:var(--green-deep);
-  background-image:linear-gradient(100deg,rgba(7,51,37,.94) 0%,rgba(7,51,37,.82) 45%,rgba(7,51,37,.38) 100%),var(--hero-img);
+  background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),var(--hero-img);
   background-size:cover;background-position:center;margin:0}
 .hero .wrap{padding-top:72px;padding-bottom:110px}
 .hero-sub .wrap{padding-top:52px;padding-bottom:64px}
 .hero-eyebrow{margin:0 0 10px;font-size:.85em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
-.hero-title{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.15;margin:0 0 .5em;max-width:760px}
+.hero-title{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.15;margin:0 0 .5em;max-width:760px;text-shadow:0 1px 12px rgba(7,51,37,.45)}
 .hero-sub .hero-title{font-size:clamp(1.7rem,3.5vw,2.4rem)}
 .hero-title em{color:var(--yellow);font-style:italic}
-.hero-lede{color:#dcefe2;max-width:640px;font-size:1.08em}
+.hero-lede{color:#dcefe2;max-width:640px;font-size:1.08em;text-shadow:0 1px 10px rgba(7,51,37,.45)}
 .hero .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .hero .src{margin-top:18px;font-size:.85em;color:#b7d3bf}
 
