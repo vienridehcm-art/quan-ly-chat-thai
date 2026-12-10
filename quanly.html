@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản trị tỉnh/xã | Quản lý chất thải rắn sinh hoạt</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="utilbar"><div class="wrap">
+  <span>Cổng thông tin quốc gia · Quản lý chất thải rắn sinh hoạt Việt Nam</span>
+  <span>Đường dây hỗ trợ (mẫu): 1900 0000 &nbsp; <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
+</div></div>
+<header class="site-header"><div class="wrap">
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#177245"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
+    <div><h1>Quản lý chất thải rắn sinh hoạt</h1>
+    <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
+  </div>
+  <div class="header-actions">
+    <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
+    <a class="btn btn-ghost" href="index.html#tracuu">Tra cứu theo địa chỉ</a>
+    <a class="btn btn-primary" href="dangky.html">Đăng ký dịch vụ</a>
+  </div>
+</div></header>
+<nav class="mainnav"><div class="wrap"><ul>
+  <li><a href="index.html">Trang chủ</a></li>
+  <li><a href="nguoidan.html">Người dân</a></li>
+  <li><a href="dangky.html">Đăng ký</a></li>
+  <li><a href="phi-lich.html">Phí &amp; lịch</a></li>
+  <li><a href="khieunai.html">Khiếu nại</a></li>
+  <li><a href="nguyhai.html">Nguy hại</a></li>
+  <li><a href="nongthon.html">Nông thôn</a></li>
+  <li><a href="doanhnghiep.html">Doanh nghiệp</a></li>
+  <li><a href="quanly.html" class="current">Quản lý</a></li>
+  <li><a href="donvithugom.html">Đơn vị thu gom</a></li>
+  <li><a href="baocao.html">Báo cáo</a></li>
+  <li><a href="giaiphap.html">Giải pháp</a></li>
+</ul></div></nav>
+<main class="wrap">
+  <div class="crumb"><span><a href="index.html">Trang chủ</a> › Quản trị tỉnh/xã</span></div>
+
+  <section class="card">
+    <h2>Quản trị tỉnh / xã</h2>
+    <p>Trung tâm điều hành dành cho chính quyền các cấp: theo dõi chỉ tiêu thu gom và phân loại theo địa phương, quản lý chủ nguồn thải — điểm tập kết — hợp đồng, giám sát yêu cầu một cửa và điểm rác tự phát, cùng bảng thi đua công khai giữa các địa phương.</p>
+    <p class="muted small"><b>Lưu ý:</b> Toàn bộ số liệu trên trang này là <b>dữ liệu mẫu</b> phục vụ trình diễn. Trang demo tĩnh, không kết nối API thật; thao tác lọc và tìm kiếm chỉ có hiệu lực trong phiên xem hiện tại.</p>
+  </section>
+
+  <section class="card" aria-label="Bộ lọc tổng quan">
+    <div class="form-row">
+      <div>
+        <label for="f-locality">Địa phương</label>
+        <select id="f-locality">
+          <option value="all">Tất cả 5 địa phương mẫu</option>
+          <option value="hcm">TP. Hồ Chí Minh</option>
+          <option value="dongnai">Đồng Nai</option>
+          <option value="cantho">Cần Thơ</option>
+          <option value="dongthap">Đồng Tháp</option>
+          <option value="phuquoc">Phú Quốc</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-period">Kỳ báo cáo</label>
+        <select id="f-period">
+          <option value="t12">Tháng 12/2026</option>
+          <option value="t11">Tháng 11/2026</option>
+          <option value="q4">Quý IV/2026</option>
+        </select>
+      </div>
+    </div>
+    <p>
+      <button class="btn btn-ghost" id="btn-export-kpi" type="button">Xuất CSV tổng quan</button>
+      <span class="muted small" id="scope-hint">Đang xem: tất cả địa phương · Tháng 12/2026 (dữ liệu mẫu)</span>
+    </p>
+  </section>
+
+  <!-- ============ 1. DASHBOARD ============ -->
+  <section aria-labelledby="h-dashboard">
+    <h2 id="h-dashboard">Tổng quan điều hành <span class="badge info">Dashboard</span></h2>
+    <p class="muted">Tám chỉ số chính của kỳ. Sáu chỉ số vận hành cốt lõi và hai chỉ số mới bổ sung: xử lý yêu cầu một cửa đúng hạn và dọn điểm rác tự phát — hai điểm nghẽn được người dân phản ánh nhiều nhất.</p>
+    <div class="grid-4" id="kpi-grid"></div>
+
+    <div class="grid-2 mt">
+      <div class="card">
+        <h3>Khối lượng thu gom theo địa phương</h3>
+        <p class="muted small">Tấn/ngày · kỳ đang chọn · dữ liệu mẫu</p>
+        <div id="chart-bars"></div>
+        <p class="muted small"><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#177245;margin-right:6px"></span>Khối lượng thu gom thực tế &nbsp; <span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#d9e2da;margin-right:6px"></span>Khối lượng phát sinh</p>
+      </div>
+      <div class="card">
+        <h3>Thành phần rác sau phân loại tại nguồn</h3>
+        <p class="muted small">Tỷ trọng theo nhóm chất thải · dữ liệu mẫu</p>
+        <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Biểu đồ tròn thành phần rác: thực phẩm 52%, còn lại 24%, tái chế 18%, khác 5%, nguy hại 1%" style="width:170px;flex:none">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#8a9a94" stroke-width="17" stroke-dasharray="150.3 138.7" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#5a6d66" stroke-width="17" stroke-dasharray="69.4 219.6" stroke-dashoffset="-150.3" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#0e7a5f" stroke-width="17" stroke-dasharray="52 237" stroke-dashoffset="-219.7" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#c98a12" stroke-width="17" stroke-dasharray="14.5 274.5" stroke-dashoffset="-271.7" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#c25e10" stroke-width="17" stroke-dasharray="2.9 286.1" stroke-dashoffset="-286.2" transform="rotate(-90 60 60)"/>
+            <text x="60" y="57" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">14.735</text>
+            <text x="60" y="72" text-anchor="middle" font-size="8.5" fill="currentColor" opacity=".65">tấn/ngày</text>
+          </svg>
+          <ul style="list-style:none;margin:0;padding:0;font-size:13.5px;flex:1;min-width:180px">
+            <li style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--border)"><span><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#8a9a94;margin-right:7px"></span>Rác thực phẩm</span><b>52%</b></li>
+            <li style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--border)"><span><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#5a6d66;margin-right:7px"></span>Rác còn lại</span><b>24%</b></li>
+            <li style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--border)"><span><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#0e7a5f;margin-right:7px"></span>Rác tái chế</span><b>18%</b></li>
+            <li style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--border)"><span><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#c98a12;margin-right:7px"></span>Khác / cồng kềnh</span><b>5%</b></li>
+            <li style="display:flex;justify-content:space-between;gap:12px;padding:5px 0"><span><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#c25e10;margin-right:7px"></span>Chất thải nguy hại hộ gia đình</span><b>1%</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:22px 0 8px">Bảng chỉ tiêu theo địa phương</h3>
+    <div class="table-wrap">
+      <table class="tbl" id="tbl-locality">
+        <thead><tr>
+          <th>Địa phương</th><th class="num">Phát sinh (tấn/ngày)</th><th class="num">Thu gom (tấn/ngày)</th>
+          <th>Tỷ lệ thu gom</th><th class="num">Phân loại tại nguồn</th>
+          <th class="num">Chủ nguồn thải</th><th class="num">Khiếu nại đang xử lý</th><th>Đánh giá</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ MAP ============ -->
+  <section aria-labelledby="h-map">
+    <h2 id="h-map">Mạng lưới điểm thu gom &amp; xử lý <span class="badge info">12 điểm mẫu</span></h2>
+    <p class="muted">Sơ đồ phân bố minh họa vị trí tương đối của 12 điểm trong mạng lưới (không phải bản đồ địa lý chính xác). Bấm vào một điểm trên sơ đồ hoặc trong danh sách để xem chi tiết.</p>
+    <div class="tabs" role="group" aria-label="Lọc loại điểm">
+      <button type="button" class="tab-btn on" data-mf="all">Tất cả (12)</button>
+      <button type="button" class="tab-btn" data-mf="collect">Điểm thu gom</button>
+      <button type="button" class="tab-btn" data-mf="transfer">Trạm trung chuyển</button>
+      <button type="button" class="tab-btn" data-mf="hazard">Tái chế / nguy hại</button>
+    </div>
+    <div class="grid-2 mt">
+      <div class="card">
+        <h3>Danh sách điểm</h3>
+        <p class="muted small" id="pt-detail">Chọn một điểm để xem chi tiết vận hành.</p>
+        <ul id="pt-list" style="list-style:none;margin:0;padding:0;font-size:13.5px"></ul>
+      </div>
+      <div class="card">
+        <h3>Sơ đồ phân bố (minh họa)</h3>
+        <p class="muted small">Khu vực miền Nam · vị trí tương đối · dữ liệu mẫu</p>
+        <div id="mapbox" role="group" aria-label="Sơ đồ 12 điểm thu gom, trung chuyển và tái chế" style="position:relative;background:linear-gradient(160deg,#dcebe4,#e9f1ec 55%,#dfe9f2);border-radius:10px;border:1px solid var(--border);min-height:340px;overflow:hidden">
+          <div style="position:absolute;left:-5%;right:30%;top:58%;height:26px;background:rgba(29,111,184,.28);border-radius:99px;transform:rotate(-7deg)"></div>
+          <div style="position:absolute;left:-5%;right:8%;top:74%;height:18px;background:rgba(29,111,184,.28);border-radius:99px;transform:rotate(4deg)"></div>
+          <div style="position:absolute;right:0;top:0;bottom:0;width:16%;background:rgba(29,111,184,.14);border-left:2px dashed rgba(29,111,184,.4)"></div>
+          <span style="position:absolute;left:12px;top:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Đồng bằng sông Cửu Long</span>
+          <span style="position:absolute;right:12px;top:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Biển Đông</span>
+          <span style="position:absolute;left:12px;bottom:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Sông Mekong (minh họa)</span>
+        </div>
+        <p class="muted small" style="margin-top:10px"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#177245;margin-right:6px"></span>Điểm thu gom &nbsp; <span style="display:inline-block;width:11px;height:11px;background:#1d6fb8;margin-right:6px"></span>Trạm trung chuyển &nbsp; <span style="display:inline-block;width:11px;height:11px;background:#c25e10;border-radius:50% 50% 50% 2px;margin-right:6px"></span>Điểm tái chế / chất thải nguy hại</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. MANAGEMENT ============ -->
+  <section aria-labelledby="h-manage">
+    <h2 id="h-manage">Quản lý nghiệp vụ <span class="badge info">5 nhóm dữ liệu</span></h2>
+    <p class="muted">Hồ sơ vận hành cốt lõi mà cán bộ tỉnh/huyện/xã tra cứu hằng ngày. Mỗi nhóm có tìm kiếm nhanh và xuất CSV đúng phần đang xem; thay đổi chỉ tồn tại trong phiên trình diễn. Bộ lọc địa phương ở đầu trang cũng lọc các bảng dưới đây: chọn một địa phương thì mỗi bảng chỉ còn dòng của địa phương đó.</p>
+    <div class="tabs" role="tablist" aria-label="Nhóm dữ liệu quản lý">
+      <button type="button" class="tab-btn on" role="tab" id="tab-sources" data-tab="sources">Chủ nguồn thải</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-points" data-tab="points">Điểm tập kết</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-prices" data-tab="prices">Bảng giá</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-contracts" data-tab="contracts">Hợp đồng</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-volumes" data-tab="volumes">Khối lượng thu gom</button>
+    </div>
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
+        <input type="search" id="mg-search" placeholder="Tìm trong bảng đang xem…" aria-label="Tìm trong bảng đang xem" style="flex:1;min-width:200px">
+        <span class="muted small" id="mg-count"></span>
+        <button class="btn btn-primary" id="btn-export-tab" type="button">Xuất CSV bảng này</button>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl" id="tbl-manage"><thead></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. COMPETITION ============ -->
+  <section aria-labelledby="h-race">
+    <h2 id="h-race">Bảng thi đua địa phương <span class="badge info">Kiểu Seoul</span></h2>
+    <p class="muted">Xếp hạng công khai theo ba chỉ tiêu bắt buộc: tỷ lệ thu gom, phân loại tại nguồn và xử lý khiếu nại đúng hạn. Địa phương đạt cả ba chỉ tiêu được <b>ghi nhận và ưu tiên hỗ trợ</b> (kinh phí tuyên truyền, trang thiết bị phân loại); địa phương chưa đạt được đưa vào danh sách hỗ trợ kỹ thuật thay vì chỉ phê bình.</p>
+    <div class="table-wrap">
+      <table class="tbl" id="tbl-race">
+        <thead><tr>
+          <th class="num">Hạng</th><th>Đơn vị</th><th>Cấp</th>
+          <th>Thu gom (mục tiêu ≥ 95%)</th>
+          <th>Phân loại tại nguồn (mục tiêu ≥ 20%)</th>
+          <th>Khiếu nại đúng hạn (mục tiêu ≥ 90%)</th>
+          <th>Kết quả</th><th>Hình thức ghi nhận / hỗ trợ</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted small" style="margin-top:8px">Mô hình tham chiếu: chương trình đánh giá quận/huyện của TP. Seoul — công bố chỉ tiêu và kết quả công khai, gắn ghi nhận với hỗ trợ nguồn lực. Thứ hạng xếp theo số chỉ tiêu đạt trước, sau đó theo điểm trung bình của ba chỉ tiêu. Tỷ lệ thu gom của các tỉnh/thành trong bảng được tính trực tiếp từ khối lượng thu gom ÷ khối lượng phát sinh ở bảng địa phương phía trên. Số liệu trong bảng là dữ liệu mẫu.</p>
+  </section>
+
+  <!-- ============ 4. RESPONSIBILITY ============ -->
+  <section aria-labelledby="h-resp">
+    <h2 id="h-resp">Sơ đồ trách nhiệm công khai <span class="badge info">Kiểu Tokyo</span></h2>
+    <p class="muted">Phân tầng trách nhiệm rõ ràng từ trung ương đến đơn vị thực thi, kèm nội dung phải công khai ở từng tầng — để người dân và doanh nghiệp biết việc gì thuộc trách nhiệm của ai, tra cứu ở đâu.</p>
+    <div class="tiers" id="flow">
+      <div class="tier">
+        <b>Tầng 1 · Trung ương</b>
+        <h4 style="margin:4px 0 8px">Bộ TN&amp;MT — Cục Kiểm soát ô nhiễm môi trường</h4>
+        <ul style="margin:0;padding-left:17px;font-size:13px;color:var(--muted)">
+          <li>Ban hành quy chuẩn, định mức và khung giá trần dịch vụ thu gom, vận chuyển, xử lý.</li>
+          <li>Chuẩn dữ liệu quốc gia và mã định danh chủ nguồn thải thống nhất toàn quốc.</li>
+          <li>Thanh tra chuyên ngành; tổng hợp báo cáo quốc gia hằng năm.</li>
+        </ul>
+        <p class="small" style="margin-top:10px;background:var(--card2);border-radius:8px;padding:8px 10px"><b>Công khai:</b> văn bản pháp quy, báo cáo hiện trạng môi trường quốc gia, kết quả thanh tra.</p>
+      </div>
+      <div class="tier">
+        <b>Tầng 2 · Tỉnh / thành phố</b>
+        <h4 style="margin:4px 0 8px">UBND tỉnh — Sở TN&amp;MT</h4>
+        <ul style="margin:0;padding-left:17px;font-size:13px;color:var(--muted)">
+          <li>Phê duyệt quy hoạch điểm tập kết, trạm trung chuyển, khu xử lý cấp tỉnh.</li>
+          <li>Ban hành giá dịch vụ cụ thể trong khung trần; tổ chức đấu thầu đơn vị thu gom.</li>
+          <li>Điều hành dashboard tỉnh, bảng thi đua huyện/xã và quỹ hỗ trợ phân loại tại nguồn.</li>
+        </ul>
+        <p class="small" style="margin-top:10px;background:var(--card2);border-radius:8px;padding:8px 10px"><b>Công khai:</b> quyết định giá, kết quả đấu thầu, KPI và bảng thi đua theo kỳ.</p>
+      </div>
+      <div class="tier">
+        <b>Tầng 3 · Huyện / Xã</b>
+        <h4 style="margin:4px 0 8px">UBND huyện — UBND xã/phường</h4>
+        <ul style="margin:0;padding-left:17px;font-size:13px;color:var(--muted)">
+          <li>Tiếp nhận yêu cầu một cửa: đăng ký mới, báo dừng, tạm ngưng, chuyển địa chỉ.</li>
+          <li>Giám sát lịch thu gom theo tuyến; xác nhận điểm rác tự phát đã dọn trên địa bàn.</li>
+          <li>Tuyên truyền, hướng dẫn phân loại tại nguồn; xử lý khiếu nại cấp cơ sở đúng hạn.</li>
+        </ul>
+        <p class="small" style="margin-top:10px;background:var(--card2);border-radius:8px;padding:8px 10px"><b>Công khai:</b> lịch thu gom theo tuyến/xóm, hạn xử lý khiếu nại, danh sách điểm tập kết.</p>
+      </div>
+      <div class="tier">
+        <b>Thực thi · Đơn vị dịch vụ</b>
+        <h4 style="margin:4px 0 8px">Đơn vị thu gom / vận chuyển / xử lý</h4>
+        <ul style="margin:0;padding-left:17px;font-size:13px;color:var(--muted)">
+          <li>Thu gom đúng lịch và đúng tuyến đã cam kết trong hợp đồng; quét mã QR hộ dân khi thu gom.</li>
+          <li>Cân và ghi nhận khối lượng thực tế tại trạm trung chuyển, đồng bộ về hệ thống tỉnh.</li>
+          <li>Vận hành điểm tái chế và tiếp nhận chất thải nguy hại hộ gia đình theo lịch hẹn.</li>
+        </ul>
+        <p class="small" style="margin-top:10px;background:var(--card2);border-radius:8px;padding:8px 10px"><b>Công khai:</b> lịch tuyến thu gom, kết quả cân khối lượng, tỷ lệ hoàn thành tuyến theo tuần.</p>
+      </div>
+    </div>
+    <p class="muted small" style="margin-top:10px">Mô hình tham chiếu: cách phân định trách nhiệm và công bố lịch — tuyến — đơn vị phụ trách của Tokyo (Nhật Bản), điều chỉnh theo phân cấp quản lý của Việt Nam theo Luật Bảo vệ môi trường 2020.</p>
+  </section>
+
+  <p class="muted small"><b>Tuyên bố dữ liệu:</b> Mọi số liệu, tên điểm, hợp đồng và bảng giá trên trang này là <b>dữ liệu mẫu</b> dùng cho bản trình diễn (demo tĩnh), không phải số liệu vận hành thật và không kết nối tới hệ thống hay API nào. Dữ liệu thao tác trong trang chỉ lưu trong phiên trình duyệt hiện tại.</p>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><h3>Quản lý chất thải rắn sinh hoạt</h3>
+      <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt.</p>
+      <p class="small">Số liệu 2025: Cục Môi trường — Bộ Nông nghiệp và Môi trường.</p></div>
+    <div><h3>Đơn vị quản lý hệ thống</h3>
+      <p>Cục Môi trường, Bộ Nông nghiệp và Môi trường (thông tin minh họa cho bản demo).<br>
+      Địa chỉ (mẫu): Số 10 Tôn Thất Thuyết, Nam Từ Liêm, Hà Nội.</p></div>
+    <div><h3>Liên hệ</h3>
+      <p>Đường dây (mẫu): 1900 0000<br>Email: hotro@ctrsinhhoat.vn<br>07:30–17:00, thứ 2–thứ 6<br><a href="khieunai.html">Gửi khiếu nại trực tuyến →</a></p></div>
+    <div><h3>Các trang con</h3>
+      <p><a href="nguoidan.html">Người dân</a> · <a href="dangky.html">Đăng ký</a> · <a href="phi-lich.html">Phí &amp; lịch</a><br>
+      <a href="khieunai.html">Khiếu nại</a> · <a href="nguyhai.html">Nguy hại</a> · <a href="nongthon.html">Nông thôn</a><br>
+      <a href="doanhnghiep.html">Doanh nghiệp</a> · <a href="quanly.html">Quản lý</a> · <a href="donvithugom.html">Đơn vị thu gom</a><br>
+      <a href="baocao.html">Báo cáo</a> · <a href="giaiphap.html">Giải pháp</a></p></div>
+  </div>
+  <div class="bottom">
+    © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
+    Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
+    Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
+  </div>
+</div></footer>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  "use strict";
+  var fmt = function(n){ return n.toLocaleString("vi-VN"); };
+  var pct = function(n){ return n.toLocaleString("vi-VN",{minimumFractionDigits:1, maximumFractionDigits:1}) + "%"; };
+
+  /* ---------- Sample data: 5 localities ---------- */
+  var LOC = {
+    hcm:      {name:"TP. Hồ Chí Minh", gen:10120, col:9800, sort:22.4, sources:2450000, contracts:2315400, complaints:342, onTime:93.6, spontClean:128, spontNew:156},
+    dongnai:  {name:"Đồng Nai",        gen:2780,  col:2650, sort:16.8, sources:890000,  contracts:803200,  complaints:124, onTime:89.7, spontClean:52,  spontNew:63},
+    cantho:   {name:"Cần Thơ",         gen:1245,  col:1180, sort:18.1, sources:286000,  contracts:259800,  complaints:87,  onTime:91.2, spontClean:34,  spontNew:41},
+    dongthap: {name:"Đồng Tháp",       gen:1060,  col:920,  sort:12.3, sources:402000,  contracts:318500,  complaints:46,  onTime:87.4, spontClean:21,  spontNew:29},
+    phuquoc:  {name:"Phú Quốc",        gen:198,   col:185,  sort:25.6, sources:58500,   contracts:54900,   complaints:19,  onTime:95.1, spontClean:9,   spontNew:11}
+  };
+  function rateOf(d){ return Math.round(d.col/d.gen*1000)/10; }
+  var ORDER = ["hcm","dongnai","cantho","dongthap","phuquoc"];
+  var periodLabel = {"t12":"Tháng 12/2026", "t11":"Tháng 11/2026", "q4":"Quý IV/2026"};
+  var state = {loc:"all", period:"t12"};
+
+  function agg(){
+    if(state.loc !== "all"){ var d = LOC[state.loc]; return {gen:d.gen, col:d.col, rate:rateOf(d), sort:d.sort, sources:d.sources, contracts:d.contracts, complaints:d.complaints, onTime:d.onTime, spontClean:d.spontClean, spontNew:d.spontNew, scope:d.name}; }
+    var t = {gen:0,col:0,sources:0,contracts:0,complaints:0,spontClean:0,spontNew:0, scope:"Tất cả địa phương"};
+    var wSort=0, wOn=0;
+    ORDER.forEach(function(k){ var d=LOC[k]; t.gen+=d.gen; t.col+=d.col; t.sources+=d.sources; t.contracts+=d.contracts; t.complaints+=d.complaints; t.spontClean+=d.spontClean; t.spontNew+=d.spontNew; wSort+=d.sort*d.gen; wOn+=d.onTime*d.sources; });
+    t.rate = Math.round(t.col/t.gen*1000)/10; t.sort = Math.round(wSort/t.gen*10)/10; t.onTime = Math.round(wOn/t.sources*10)/10;
+    return t;
+  }
+
+  function kpiCard(label, value, unit, delta, good, isNew){
+    var color = good === true ? "#177245" : (good === false ? "#b3261e" : "#5c6f62");
+    return '<div class="card"><span class="muted small" style="text-transform:uppercase;letter-spacing:.04em;font-weight:600">'+label+(isNew?" ★":"")+'</span><b style="display:block;font-size:1.7em;line-height:1.15;margin:4px 0 2px">'+value+(unit?' <small style="font-size:.5em;color:var(--muted)">'+unit+'</small>':"")+'</b><span class="small" style="color:'+color+';font-weight:600">'+delta+'</span></div>';
+  }
+
+  function renderKpis(){
+    var a = agg();
+    var spontPct = a.spontNew ? Math.round(a.spontClean/a.spontNew*100) : 0;
+    var html = "";
+    html += kpiCard("Khối lượng thu gom bình quân", fmt(a.col), "tấn/ngày", "▲ +2,1% so với kỳ trước", true, false);
+    html += kpiCard("Tỷ lệ thu gom", pct(a.rate), "", a.rate>=95 ? "Đạt mục tiêu quốc gia ≥ 95%" : "Chưa đạt mục tiêu ≥ 95%", a.rate>=95, false);
+    html += kpiCard("Tỷ lệ phân loại tại nguồn", pct(a.sort), "", "▲ +1,4 điểm % so với kỳ trước", true, false);
+    html += kpiCard("Chủ nguồn thải đã đăng ký", fmt(a.sources), "hộ / đơn vị", fmt(a.contracts)+" hợp đồng đang hiệu lực", null, false);
+    html += kpiCard("Khiếu nại đang xử lý", fmt(a.complaints), "vụ", "Hạn xử lý công khai: tối đa 3 ngày làm việc", null, false);
+    html += kpiCard("Điểm tập kết đang vận hành", state.loc==="all" ? "486" : String(Math.max(6, Math.round(a.sources/8500))), "điểm", "Đủ tần suất thu gom theo tuyến", null, false);
+    html += kpiCard("Yêu cầu một cửa xử lý đúng hạn", pct(a.onTime), "", a.onTime>=90 ? "Đạt mục tiêu ≥ 90%" : "Dưới mục tiêu 90% — cần đôn đốc cấp xã", a.onTime>=90, true);
+    html += kpiCard("Điểm rác tự phát đã dọn / báo mới", a.spontClean + " / " + a.spontNew, "điểm", spontPct + "% số điểm báo mới đã xử lý trong kỳ", spontPct>=80, true);
+    document.getElementById("kpi-grid").innerHTML = html;
+    document.getElementById("scope-hint").textContent = "Đang xem: " + a.scope.toLowerCase() + " · " + periodLabel[state.period] + " (dữ liệu mẫu)";
+  }
+
+  function renderBars(){
+    var max = 0; ORDER.forEach(function(k){ if(LOC[k].gen>max) max=LOC[k].gen; });
+    var W=560, rowH=44, top=8, html = '<svg viewBox="0 0 '+W+' '+(top+rowH*ORDER.length+6)+'" role="img" aria-label="Biểu đồ cột khối lượng thu gom theo địa phương" style="width:100%;height:auto;display:block">';
+    ORDER.forEach(function(k,i){
+      var d=LOC[k], y=top+i*rowH, bw=270;
+      var genW=Math.round(d.gen/max*bw), colW=Math.round(d.col/max*bw);
+      var dim = state.loc!=="all" && state.loc!==k;
+      html += '<text x="0" y="'+(y+15)+'" font-size="12" font-weight="600" fill="currentColor" opacity="'+(dim?0.35:1)+'">'+d.name+'</text>';
+      html += '<rect x="132" y="'+(y+2)+'" width="'+genW+'" height="9" rx="4" fill="#d9e2da" opacity="'+(dim?0.4:1)+'"/>';
+      html += '<rect x="132" y="'+(y+14)+'" width="'+colW+'" height="9" rx="4" fill="#177245" opacity="'+(dim?0.3:1)+'"/>';
+      html += '<text x="'+(132+genW+8)+'" y="'+(y+24)+'" font-size="12" fill="currentColor" opacity="'+(dim?0.35:0.75)+'">'+fmt(d.col)+' tấn</text>';
+    });
+    html += "</svg>";
+    document.getElementById("chart-bars").innerHTML = html;
+  }
+
+  /* Bộ lọc địa phương PHẢI lọc cả bảng này: chỉ còn địa phương đã chọn; chọn tất cả thì đủ 5. */
+  function renderLocalityTable(){
+    var tb = document.querySelector("#tbl-locality tbody"), html="";
+    ORDER.forEach(function(k){
+      if(state.loc!=="all" && state.loc!==k) return;
+      var d=LOC[k], hl = state.loc===k ? ' style="background:#e2f2e7"' : "", rate = rateOf(d);
+      var verdict = rate>=96 ? '<span class="badge ok">Tốt</span>' : (rate>=90 ? '<span class="badge info">Khá</span>' : '<span class="badge warn">Cần hỗ trợ</span>');
+      html += "<tr"+hl+"><td><b>"+d.name+"</b></td><td class='num'>"+fmt(d.gen)+"</td><td class='num'>"+fmt(d.col)+"</td>"+
+        "<td><div style='height:8px;background:#edf1ed;border-radius:99px;overflow:hidden;min-width:90px'><i style='display:block;height:100%;background:#177245;border-radius:99px;width:"+rate+"%'></i></div> "+pct(rate)+"</td>"+
+        "<td class='num'>"+pct(d.sort)+"</td><td class='num'>"+fmt(d.sources)+"</td><td class='num'>"+fmt(d.complaints)+"</td><td>"+verdict+"</td></tr>";
+    });
+    tb.innerHTML = html;
+  }
+
+  function renderAll(){ renderKpis(); renderBars(); renderLocalityTable(); renderManage(); }
+  document.getElementById("f-locality").addEventListener("change", function(){ state.loc=this.value; renderAll(); });
+  document.getElementById("f-period").addEventListener("change", function(){ state.period=this.value; renderAll(); });
+
+  document.getElementById("btn-export-kpi").addEventListener("click", function(){
+    var keys = state.loc === "all" ? ORDER : [state.loc];
+    var rows = keys.map(function(k){ var d=LOC[k]; return [d.name,periodLabel[state.period],d.gen,d.col,rateOf(d),d.sort,d.sources,d.complaints,d.onTime,d.spontClean,d.spontNew]; });
+    downloadCSV("tong-quan-quan-tri-mau.csv", ["Địa phương","Kỳ báo cáo","Phát sinh (tấn/ngày)","Thu gom (tấn/ngày)","Tỷ lệ thu gom (%)","Phân loại tại nguồn (%)","Chủ nguồn thải","Khiếu nại đang xử lý","Một cửa đúng hạn (%)","Điểm tự phát đã dọn","Điểm tự phát báo mới"], rows);
+  });
+
+  /* ---------- Map: 12 sample points ---------- */
+  var POINTS = [
+    {id:1, code:"ĐTG-01", name:"Điểm thu gom Ninh Kiều", loc:"Ninh Kiều, Cần Thơ", type:"collect", x:34, y:62, cap:"45 tấn/ngày", status:"Đang vận hành"},
+    {id:2, code:"ĐTG-02", name:"Điểm thu gom Bình Thủy", loc:"Bình Thủy, Cần Thơ", type:"collect", x:28, y:52, cap:"30 tấn/ngày", status:"Đang vận hành"},
+    {id:3, code:"ĐTG-03", name:"Điểm thu gom Sa Đéc", loc:"Sa Đéc, Đồng Tháp", type:"collect", x:22, y:40, cap:"26 tấn/ngày", status:"Đang vận hành"},
+    {id:4, code:"ĐTG-04", name:"Điểm thu gom Cao Lãnh", loc:"Cao Lãnh, Đồng Tháp", type:"collect", x:17, y:30, cap:"22 tấn/ngày", status:"Bảo trì định kỳ"},
+    {id:5, code:"ĐTG-05", name:"Điểm thu gom Bình Tân", loc:"Bình Tân, TP.HCM", type:"collect", x:52, y:26, cap:"120 tấn/ngày", status:"Đang vận hành"},
+    {id:6, code:"ĐTG-06", name:"Điểm thu gom Dương Đông", loc:"Dương Đông, Phú Quốc", type:"collect", x:7, y:78, cap:"18 tấn/ngày", status:"Đang vận hành"},
+    {id:7, code:"TTC-01", name:"Trạm trung chuyển Cái Răng", loc:"Cái Răng, Cần Thơ", type:"transfer", x:40, y:70, cap:"180 tấn/ngày", status:"Đang vận hành"},
+    {id:8, code:"TTC-02", name:"Trạm trung chuyển Biên Hòa", loc:"Biên Hòa, Đồng Nai", type:"transfer", x:66, y:16, cap:"420 tấn/ngày", status:"Đang vận hành"},
+    {id:9, code:"TTC-03", name:"Trạm trung chuyển Thủ Đức", loc:"TP. Thủ Đức, TP.HCM", type:"transfer", x:60, y:20, cap:"650 tấn/ngày", status:"Đang vận hành"},
+    {id:10, code:"TCN-01", name:"Điểm tái chế & nguy hại Long Bình", loc:"Long Bình, Đồng Nai", type:"hazard", x:72, y:24, cap:"Tiếp nhận T7 hằng tuần", status:"Đang vận hành"},
+    {id:11, code:"TCN-02", name:"Điểm tái chế & nguy hại Đa Phước", loc:"Bình Chánh, TP.HCM", type:"hazard", x:46, y:34, cap:"Tiếp nhận T7 hằng tuần", status:"Đang vận hành"},
+    {id:12, code:"TCN-03", name:"Điểm tái chế & nguy hại An Thới", loc:"An Thới, Phú Quốc", type:"hazard", x:12, y:88, cap:"Tiếp nhận thứ 7 đầu tháng", status:"Đang vận hành"}
+  ];
+  var TYPE_LABEL = {collect:"Điểm thu gom", transfer:"Trạm trung chuyển", hazard:"Tái chế / chất thải nguy hại"};
+  var TYPE_COLOR = {collect:"#177245", transfer:"#1d6fb8", hazard:"#c25e10"};
+  var mapFilter = "all", selPoint = null;
+  var mapbox = document.getElementById("mapbox");
+  POINTS.forEach(function(p){
+    var b = document.createElement("button");
+    b.type="button"; b.dataset.pid = p.id;
+    b.style.cssText = "position:absolute;left:"+p.x+"%;top:"+p.y+"%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:"+(p.type==="transfer"?"8px":(p.type==="hazard"?"50% 50% 50% 4px":"50%"))+";border:2px solid #fff;background:"+TYPE_COLOR[p.type]+";color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);padding:0;min-height:30px";
+    b.textContent = p.id;
+    b.setAttribute("aria-label", p.code+" — "+p.name+", "+TYPE_LABEL[p.type]);
+    b.addEventListener("click", function(){ selectPoint(p.id, true); });
+    mapbox.appendChild(b);
+  });
+  function renderPtList(){
+    var ul = document.getElementById("pt-list"), html="";
+    POINTS.forEach(function(p){
+      if(mapFilter!=="all" && p.type!==mapFilter) return;
+      html += '<li data-pid="'+p.id+'" style="padding:9px 10px;border:1px solid '+(selPoint===p.id?"#9a5b07":"var(--border)")+';border-radius:9px;margin-bottom:8px;cursor:pointer;background:'+(selPoint===p.id?"#fdf0d3":"#fff")+'"><b>'+p.code+'</b> '+p.name+
+        '<span style="display:block;color:var(--muted);font-size:12.5px;margin-top:2px">'+TYPE_LABEL[p.type]+' · '+p.loc+' · Công suất: '+p.cap+' · '+p.status+'</span></li>';
+    });
+    ul.innerHTML = html || '<li>Không có điểm nào thuộc loại này.</li>';
+    ul.querySelectorAll("li[data-pid]").forEach(function(li){
+      li.addEventListener("click", function(){ selectPoint(parseInt(li.dataset.pid,10), true); });
+    });
+    mapbox.querySelectorAll("[data-pid]").forEach(function(b){
+      var p = POINTS[parseInt(b.dataset.pid,10)-1];
+      b.style.opacity = (mapFilter!=="all" && p.type!==mapFilter) ? "0.25" : "1";
+      b.style.outline = (selPoint===p.id) ? "3px solid #f5c518" : "none";
+    });
+  }
+  function selectPoint(id, scroll){
+    selPoint = id;
+    var p = POINTS[id-1];
+    document.getElementById("pt-detail").innerHTML = "<b>"+p.code+" — "+p.name+"</b><br/>"+TYPE_LABEL[p.type]+" · "+p.loc+"<br/>Công suất / lịch tiếp nhận: "+p.cap+" · Trạng thái: "+p.status+" (dữ liệu mẫu)";
+    renderPtList();
+    if(scroll){ var li=document.querySelector('#pt-list li[data-pid="'+id+'"]'); if(li) li.scrollIntoView({block:"nearest", behavior:"smooth"}); }
+  }
+  document.querySelectorAll("[data-mf]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      mapFilter = btn.dataset.mf;
+      document.querySelectorAll("[data-mf]").forEach(function(x){ x.classList.toggle("on", x===btn); });
+      renderPtList();
+    });
+  });
+  renderPtList();
+
+  /* ---------- Management tabs ---------- */
+  var MG = {
+    sources: {head:["Mã chủ nguồn","Tên chủ nguồn thải","Loại","Địa phương","Trạng thái đăng ký","Thùng / gói dịch vụ"], rows:[
+      ["CNT-000128","Hộ bà Trần Thị Hoa","Hộ gia đình","Cần Thơ","Đang thu gom","Thùng 120L — gói cơ bản"],
+      ["CNT-000342","Quán ăn Sáu Điệp","Hộ kinh doanh","Đồng Tháp","Đang thu gom","Thùng 240L — gói kinh doanh"],
+      ["CNT-001207","Chung cư An Bình","Tòa nhà / chung cư","TP.HCM","Đang thu gom","4 thùng 660L — gói tòa nhà"],
+      ["CNT-001455","Trường Tiểu học Lê Lợi","Cơ quan / trường học","Đồng Nai","Tạm ngưng đến 15/01","Thùng 240L x2"],
+      ["CNT-001903","Hộ ông Phạm Văn Út","Hộ gia đình","Phú Quốc","Mới đăng ký — chờ kích hoạt","Thùng 120L — gói cơ bản"],
+      ["CNT-002260","Chợ đầu mối Hóc Môn","Chợ / trung tâm thương mại","TP.HCM","Đang thu gom","Container 5 tấn — gói chợ"]
+    ]},
+    points: {head:["Mã điểm","Tên điểm tập kết","Địa phương","Tần suất thu gom","Đơn vị phụ trách","Trạng thái"], rows:[
+      ["DTK-014","Điểm tập kết Bến Ninh Kiều","Cần Thơ","2 lần/ngày","Đơn vị thu gom Ninh Kiều (mẫu)","Đang vận hành"],
+      ["DTK-027","Điểm tập kết Chợ Sa Đéc","Đồng Tháp","1 lần/ngày","Đơn vị thu gom Sa Đéc (mẫu)","Đang vận hành"],
+      ["DTK-051","Điểm tập kết KCN Biên Hòa 2","Đồng Nai","3 lần/ngày","Đơn vị thu gom Biên Hòa (mẫu)","Đang vận hành"],
+      ["DTK-063","Điểm tập kết Bến tàu Phú Quốc","Phú Quốc","1 lần/ngày","Đơn vị thu gom Phú Quốc (mẫu)","Quá tải giờ cao điểm"],
+      ["DTK-088","Điểm tập kết Chợ Bình Điền","TP.HCM","4 lần/ngày","Đơn vị thu gom Bình Chánh (mẫu)","Đang vận hành"]
+    ]},
+    prices: {head:["Địa phương","Đối tượng","Mức giá (đồng/tháng)","Đơn vị tính","Căn cứ ban hành (mẫu)"], rows:[
+      ["TP.HCM","Hộ gia đình","52.000","hộ/tháng","Quyết định giá dịch vụ cấp thành phố (mẫu)"],
+      ["TP.HCM","Hộ kinh doanh nhỏ","180.000","hộ/tháng","Quyết định giá dịch vụ cấp thành phố (mẫu)"],
+      ["Cần Thơ","Hộ gia đình","38.000","hộ/tháng","Quyết định giá dịch vụ cấp thành phố (mẫu)"],
+      ["Đồng Nai","Hộ gia đình","42.000","hộ/tháng","Quyết định giá dịch vụ cấp tỉnh (mẫu)"],
+      ["Đồng Tháp","Hộ gia đình","30.000","hộ/tháng","Quyết định giá dịch vụ cấp tỉnh (mẫu)"],
+      ["Phú Quốc","Hộ gia đình","45.000","hộ/tháng","Quyết định giá dịch vụ cấp thành phố (mẫu)"],
+      ["Tất cả","Rác cồng kềnh theo chuyến","250.000","chuyến ≤ 500kg","Bảng giá dịch vụ theo yêu cầu (mẫu)"]
+    ]},
+    contracts: {head:["Số hợp đồng","Đơn vị thu gom (mẫu)","Phạm vi","Thời hạn","Giá trị (tỷ đồng/năm)","Trạng thái"], rows:[
+      ["HĐ-2025-014","Công ty Môi trường Đô thị Cần Thơ (mẫu)","Ninh Kiều, Bình Thủy","2025–2027","48,2","Đang thực hiện"],
+      ["HĐ-2025-021","Công ty Công trình Đô thị Đồng Tháp (mẫu)","Sa Đéc, Cao Lãnh","2025–2026","21,7","Đang thực hiện"],
+      ["HĐ-2024-097","Liên danh Thu gom Đông Nam (mẫu)","Biên Hòa, Long Khánh","2024–2026","63,5","Sắp hết hạn — chuẩn bị đấu thầu lại"],
+      ["HĐ-2025-033","Công ty Môi trường Phú Quốc (mẫu)","Toàn đảo Phú Quốc","2025–2028","18,9","Đang thực hiện"],
+      ["HĐ-2025-052","Công ty Môi trường Sài Gòn (mẫu)","Khu vực phía Tây TP.HCM","2025–2027","96,4","Đang thực hiện"]
+    ]},
+    volumes: {head:["Tuần (mẫu)","Địa phương","Khối lượng cân thực tế (tấn)","Chênh lệch so với đăng ký","Tỷ lệ tuyến hoàn thành"], rows:[
+      ["Tuần 50/2026","TP.HCM","68.420","−1,8%","99,2%"],
+      ["Tuần 50/2026","Đồng Nai","18.310","−2,4%","98,1%"],
+      ["Tuần 50/2026","Cần Thơ","8.150","−0,9%","98,7%"],
+      ["Tuần 50/2026","Đồng Tháp","6.380","+1,1%","94,3%"],
+      ["Tuần 50/2026","Phú Quốc","1.290","−3,2%","96,5%"],
+      ["Tuần 49/2026","TP.HCM","67.980","−2,1%","99,0%"]
+    ]}
+  };
+  /* Ánh xạ dòng bảng nghiệp vụ về địa phương — để bộ lọc địa phương lọc được cả bảng này. */
+  var LOCNAME = {hcm:"TP.HCM", dongnai:"Đồng Nai", cantho:"Cần Thơ", dongthap:"Đồng Tháp", phuquoc:"Phú Quốc"};
+  var MG_LOCCOL = {sources:3, points:2, prices:0, contracts:-1, volumes:1};
+  var CONTRACT_AREAS = {cantho:["Ninh Kiều","Bình Thủy"], dongthap:["Sa Đéc","Cao Lãnh"], dongnai:["Biên Hòa","Long Khánh"], phuquoc:["Phú Quốc"], hcm:["TP.HCM"]};
+  function rowLoc(tab, row){
+    if(tab==="contracts"){
+      for(var k in CONTRACT_AREAS){
+        for(var i=0;i<CONTRACT_AREAS[k].length;i++){ if(row[2].indexOf(CONTRACT_AREAS[k][i])>=0) return k; }
+      }
+      return "all";
+    }
+    var v = row[MG_LOCCOL[tab]];
+    if(tab==="prices" && v==="Tất cả") return "all";
+    for(var k2 in LOCNAME){ if(LOCNAME[k2]===v) return k2; }
+    return "all";
+  }
+  var curTab = "sources";
+  function renderManage(){
+    var d = MG[curTab], q = document.getElementById("mg-search").value.trim().toLowerCase();
+    var thead = document.querySelector("#tbl-manage thead");
+    thead.innerHTML = "<tr>"+d.head.map(function(h){ return "<th>"+h+"</th>"; }).join("")+"</tr>";
+    var rows = d.rows.filter(function(r){
+      if(state.loc!=="all"){ var l = rowLoc(curTab, r); if(l!=="all" && l!==state.loc) return false; }
+      return !q || r.join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    var tb = document.querySelector("#tbl-manage tbody");
+    tb.innerHTML = rows.length ? rows.map(function(r){ return "<tr>"+r.map(function(c){ return "<td>"+c+"</td>"; }).join("")+"</tr>"; }).join("")
+      : '<tr><td colspan="'+d.head.length+'">Không tìm thấy dòng nào khớp bộ lọc đang chọn.</td></tr>';
+    document.getElementById("mg-count").textContent = "Hiển thị " + rows.length + "/" + d.rows.length + " dòng (dữ liệu mẫu)";
+    return rows;
+  }
+  document.querySelectorAll("[data-tab]").forEach(function(t){
+    t.addEventListener("click", function(){
+      curTab = t.getAttribute("data-tab");
+      document.querySelectorAll("[data-tab]").forEach(function(x){ x.classList.toggle("on", x===t); });
+      renderManage();
+    });
+  });
+  document.getElementById("mg-search").addEventListener("input", renderManage);
+  document.getElementById("btn-export-tab").addEventListener("click", function(){
+    var d = MG[curTab], rows = renderManage();
+    downloadCSV("quan-ly-"+curTab+"-mau.csv", d.head, rows);
+  });
+
+  /* ---------- Competition table ---------- */
+  var RACE = [
+    {name:"TP. Hồ Chí Minh", level:"Tỉnh / TP", col:96.8, sort:22.4, comp:93.6},
+    {name:"Phú Quốc", level:"Huyện / TP đảo", col:93.4, sort:25.6, comp:95.1},
+    {name:"Cần Thơ", level:"Tỉnh / TP", col:94.8, sort:18.1, comp:91.2},
+    {name:"Đồng Nai", level:"Tỉnh", col:95.3, sort:16.8, comp:89.7},
+    {name:"Phường Ninh Kiều", level:"Xã / phường", col:98.0, sort:24.2, comp:94.0},
+    {name:"Xã Tân Phú Đông", level:"Xã / phường", col:91.5, sort:14.6, comp:88.2},
+    {name:"Đồng Tháp", level:"Tỉnh", col:86.8, sort:12.3, comp:87.4}
+  ];
+  function raceBar(v, target){
+    var ok = v>=target;
+    return "<div style='height:8px;background:#edf1ed;border-radius:99px;overflow:hidden;min-width:90px'><i style='display:block;height:100%;background:"+(ok?"#177245":"#9a5b07")+";border-radius:99px;width:"+Math.min(100,v)+"%'></i></div> "+pct(v);
+  }
+  (function(){
+    function passes(r){ return (r.col>=95?1:0)+(r.sort>=20?1:0)+(r.comp>=90?1:0); }
+    var sorted = RACE.slice().sort(function(a,b){
+      var dp = passes(b)-passes(a); if(dp) return dp;
+      return (b.col+b.sort+b.comp)/3 - (a.col+a.sort+a.comp)/3;
+    });
+    var html = sorted.map(function(r,i){
+      var np = passes(r);
+      var pass = np===3;
+      var near = !pass && np>=1;
+      var result = pass ? '<span class="badge ok">Đạt cả 3 chỉ tiêu</span>' : (near ? '<span class="badge info">Gần đạt ('+np+'/3 chỉ tiêu)</span>' : '<span class="badge warn">Chưa đạt</span>');
+      var reward = pass ? "Bằng khen cấp tỉnh + ưu tiên kinh phí tuyên truyền phân loại" : (near ? "Hỗ trợ kỹ thuật + bổ sung thùng phân loại theo tuyến" : "Đưa vào chương trình hỗ trợ trọng điểm quý sau");
+      return "<tr><td class='num'><b>"+(i+1)+"</b></td><td><b>"+r.name+"</b></td><td>"+r.level+"</td><td>"+raceBar(r.col,95)+"</td><td>"+raceBar(r.sort,20)+"</td><td>"+raceBar(r.comp,90)+"</td><td>"+result+"</td><td>"+reward+"</td></tr>";
+    }).join("");
+    document.querySelector("#tbl-race tbody").innerHTML = html;
+  })();
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

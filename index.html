@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang chủ | Quản lý chất thải rắn sinh hoạt</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="utilbar"><div class="wrap">
+  <span>Cổng thông tin quốc gia · Quản lý chất thải rắn sinh hoạt Việt Nam</span>
+  <span>Đường dây hỗ trợ (mẫu): 1900 0000 &nbsp; <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
+</div></div>
+<header class="site-header"><div class="wrap">
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#177245"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
+    <div><h1>Quản lý chất thải rắn sinh hoạt</h1>
+    <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
+  </div>
+  <div class="header-actions">
+    <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
+    <a class="btn btn-ghost" href="index.html#tracuu">Tra cứu theo địa chỉ</a>
+    <a class="btn btn-primary" href="dangky.html">Đăng ký dịch vụ</a>
+  </div>
+</div></header>
+<nav class="mainnav"><div class="wrap"><ul>
+  <li><a href="index.html">Trang chủ</a></li>
+  <li><a href="nguoidan.html">Người dân</a></li>
+  <li><a href="dangky.html">Đăng ký</a></li>
+  <li><a href="phi-lich.html">Phí &amp; lịch</a></li>
+  <li><a href="khieunai.html">Khiếu nại</a></li>
+  <li><a href="nguyhai.html">Nguy hại</a></li>
+  <li><a href="nongthon.html">Nông thôn</a></li>
+  <li><a href="doanhnghiep.html">Doanh nghiệp</a></li>
+  <li><a href="quanly.html">Quản lý</a></li>
+  <li><a href="donvithugom.html">Đơn vị thu gom</a></li>
+  <li><a href="baocao.html">Báo cáo</a></li>
+  <li><a href="giaiphap.html">Giải pháp</a></li>
+</ul></div></nav>
+<main class="wrap">
+  <div class="crumb"><span>Trang chủ</span><span class="pill-amber">Trang chủ chỉ là cổng vào — mỗi chức năng nằm ở một trang con riêng</span></div>
+
+  <section class="hero">
+    <h2>Rác được thu gom đúng lịch, phí minh bạch, trách nhiệm rõ từng cấp</h2>
+    <p>Trang chủ chỉ là cổng vào. Mọi thủ tục và dữ liệu chi tiết nằm ở các trang con bên dưới — chọn đúng vai trò của bạn để đi thẳng tới việc cần làm.</p>
+    <div class="btn-row">
+      <a class="btn btn-white" href="index.html#tracuu">Tra cứu lịch &amp; phí theo địa chỉ</a>
+      <a class="btn btn-outline" href="nguoidan.html">Vào trang Người dân →</a>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><b>72.341 tấn/ngày</b><span>Phát sinh cả nước, năm 2025</span></div>
+      <div class="kpi"><b>97,58%</b><span>Tỉ lệ thu gom, xử lý đô thị</span></div>
+      <div class="kpi"><b>~15% hộ</b><span>Đã phân loại tại nguồn, mục tiêu bắt buộc toàn quốc từ 2025</span></div>
+    </div>
+    <p class="src">Nguồn số liệu mỏ neo: Cục Môi trường — Bộ Nông nghiệp và Môi trường, năm 2025. Các số liệu vận hành hiển thị trong bản demo này là dữ liệu mẫu.</p>
+  </section>
+
+  <section class="card" id="tracuu">
+    <h2>Tra cứu theo địa chỉ của hộ bạn</h2>
+    <p class="muted">Tra cứu ngay, không cần đăng nhập, không cần mã hộ.</p>
+    <label for="addr">Địa chỉ / khu vực nơi bạn ở</label>
+    <input type="text" id="addr" placeholder="Ví dụ: 123 Nguyễn Trãi, Ninh Kiều, Cần Thơ">
+    <div class="alert-error" id="addrErr">Vui lòng nhập địa chỉ hoặc khu vực để tra cứu.</div>
+    <p class="mt"><button class="btn btn-primary" type="button" id="btnLookup">Tra cứu</button></p>
+    <p>Thử nhanh:
+      <button class="chip" type="button" data-area="Ninh Kiều, Cần Thơ">Ninh Kiều, Cần Thơ</button>
+      <button class="chip" type="button" data-area="Cao Lãnh, Đồng Tháp">Cao Lãnh, Đồng Tháp</button>
+      <button class="chip" type="button" data-area="Biên Hòa, Đồng Nai">Biên Hòa, Đồng Nai</button>
+      <button class="chip" type="button" data-area="Dương Đông, Phú Quốc">Dương Đông, Phú Quốc</button>
+      <button class="chip" type="button" data-area="Phú Giáo, TP.HCM">Phú Giáo, TP.HCM</button>
+    </p>
+    <div id="lookupResult" hidden></div>
+  </section>
+
+  <h2 class="mt">Vào theo đúng vai trò của bạn</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>🏠 Người dân</h3>
+      <p class="muted">Hộ gia đình — đăng ký, tra cứu phí, phân loại rác, khiếu nại.</p>
+      <p><a href="nguoidan.html"><span class="mono">/nguoidan</span> — Trang người dân →</a><br>
+      <a href="dangky.html"><span class="mono">/dangky</span> — Đăng ký một cửa →</a><br>
+      <a href="phi-lich.html"><span class="mono">/phi-lich</span> — Phí &amp; lịch thu gom →</a><br>
+      <a href="khieunai.html"><span class="mono">/khieunai</span> — Khiếu nại, phản ánh →</a></p>
+    </div>
+    <div class="card">
+      <h3>🏭 Doanh nghiệp</h3>
+      <p class="muted">Hộ kinh doanh, doanh nghiệp — thuế, chất thải công nghiệp, EPR.</p>
+      <p><a href="doanhnghiep.html"><span class="mono">/doanhnghiep</span> — Trang doanh nghiệp →</a><br>
+      <a href="nguyhai.html"><span class="mono">/nguyhai</span> — Chất thải nguy hại →</a><br>
+      <a href="phi-lich.html"><span class="mono">/phi-lich</span> — Phí &amp; lịch thu gom →</a></p>
+    </div>
+    <div class="card">
+      <h3>🏛️ Chính quyền</h3>
+      <p class="muted">Tỉnh, huyện, xã — quản trị, báo cáo, giải pháp tổng thể.</p>
+      <p><a href="quanly.html"><span class="mono">/quanly</span> — Quản lý nhà nước →</a><br>
+      <a href="baocao.html"><span class="mono">/baocao</span> — Báo cáo &amp; bàn giao →</a><br>
+      <a href="giaiphap.html"><span class="mono">/giaiphap</span> — Giải pháp tổng thể →</a></p>
+    </div>
+    <div class="card">
+      <h3>🚛 Đơn vị thu gom</h3>
+      <p class="muted">Đội thu gom, vận chuyển, xử lý — tuyến, xe, khối lượng.</p>
+      <p><a href="donvithugom.html"><span class="mono">/donvithugom</span> — Đơn vị thu gom →</a><br>
+      <a href="baocao.html"><span class="mono">/baocao</span> — Báo cáo &amp; bàn giao →</a><br>
+      <a href="quanly.html"><span class="mono">/quanly</span> — Quản lý nhà nước →</a></p>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Ai chịu trách nhiệm việc gì</h2>
+    <p class="muted">Sơ đồ trách nhiệm 4 tầng, theo mô hình Tokyo: trung ương — tỉnh — huyện/xã — thực thi.</p>
+    <div class="tiers">
+      <div class="tier"><b>Tầng 1 · Trung ương</b><p>Bộ Nông nghiệp và Môi trường — Cục Môi trường: chính sách, quy chuẩn, giám sát toàn quốc.</p></div>
+      <div class="tier"><b>Tầng 2 · Tỉnh / Thành phố</b><p>UBND tỉnh — Sở Nông nghiệp và Môi trường: quy hoạch, quyết định giá dịch vụ, lộ trình phân loại.</p></div>
+      <div class="tier"><b>Tầng 3 · Huyện / Xã</b><p>UBND huyện, xã, phường: tổ chức thu gom trên địa bàn, tiếp nhận phản ánh của dân.</p></div>
+      <div class="tier"><b>Thực thi</b><p>Đơn vị thu gom / xử lý: thu gom đúng lịch, vận chuyển, xử lý theo hợp đồng.</p></div>
+    </div>
+    <p class="small muted">Chủ nguồn thải phân loại tại nguồn và đóng phí theo quy định; khiếu nại vượt cấp được chuyển tự động khi quá hạn xử lý.</p>
+  </section>
+
+  <section class="card">
+    <h2>Tất cả các trang con của hệ thống</h2>
+    <div class="table-wrap"><table class="tbl">
+      <thead><tr><th>Đường dẫn</th><th>Trang</th><th>Nội dung chính</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">/nguoidan</td><td>Người dân</td><td>Sổ rác điện tử, mã QR hộ, Điểm xanh, tra cứu phân loại 41 vật phẩm, lịch &amp; điểm tập kết.</td></tr>
+        <tr><td class="mono">/dangky</td><td>Đăng ký một cửa</td><td>Đăng ký mới, báo dừng, tạm ngưng, chuyển địa chỉ, đổi loại thùng — một form, 5 thao tác.</td></tr>
+        <tr><td class="mono">/phi-lich</td><td>Phí &amp; lịch thu gom</td><td>Bảng giá 5 địa phương, lịch theo tuyến, máy tính phí khoán ↔ phí theo kg.</td></tr>
+        <tr><td class="mono">/khieunai</td><td>Khiếu nại, phản ánh</td><td>Gửi khiếu nại 5 loại, SLA công khai, bãi rác tự phát.</td></tr>
+        <tr><td class="mono">/nguyhai</td><td>Chất thải nguy hại</td><td>Đặt lịch thu CTNH tận nhà, rác cồng kềnh, cảnh báo ngập điểm tập kết.</td></tr>
+        <tr><td class="mono">/nongthon</td><td>Khu vực nông thôn</td><td>Điểm tập kết thôn/bản, tuyến xe lưu động, báo thôn chưa có dịch vụ.</td></tr>
+        <tr><td class="mono">/doanhnghiep</td><td>Doanh nghiệp</td><td>EPR, đăng ký chất thải công nghiệp, thuế TT 40/2021, sàn ve chai.</td></tr>
+        <tr><td class="mono">/quanly</td><td>Quản lý nhà nước</td><td>Dashboard 8 KPI, bảng chỉ tiêu 5 địa phương, quản lý nghiệp vụ, bảng thi đua.</td></tr>
+        <tr><td class="mono">/donvithugom</td><td>Đơn vị thu gom</td><td>6 đơn vị, nhân viên theo tuyến/ca, khối lượng theo tuyến, missed collection.</td></tr>
+        <tr><td class="mono">/baocao</td><td>Báo cáo &amp; bàn giao</td><td>14 báo cáo BC-01–BC-14 theo tuần/tháng, xuất CSV/JSON, từ điển dữ liệu, checklist.</td></tr>
+        <tr><td class="mono">/giaiphap</td><td>Giải pháp tổng thể</td><td>Hiện trạng &amp; pháp lý quốc gia, 10 vấn đề tồn đọng, 9 giải pháp, 3 kịch bản 2030.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <h2 class="mt">Tin tức địa phương</h2>
+  <div class="grid-3">
+    <div class="card news-card"><p class="meta">Cần Thơ · 08/12/2026</p>
+      <h3>Ninh Kiều áp dụng lịch thu tách 3 nhóm rác từ tháng 1/2027</h3>
+      <p>Rác tái chế, rác thực phẩm và rác sinh hoạt khác được thu vào các buổi riêng trong tuần.</p>
+      <p><a href="phi-lich.html">Xem lịch thu gom →</a></p></div>
+    <div class="card news-card"><p class="meta">Đồng Tháp · 05/12/2026</p>
+      <h3>Thêm 12 điểm tập kết thôn tại Cao Lãnh và Hồng Ngự</h3>
+      <p>Các điểm mới rút ngắn quãng đường dân mang rác ra điểm tập kết, giảm rác đổ ven đường.</p>
+      <p><a href="nongthon.html">Xem điểm tập kết nông thôn →</a></p></div>
+    <div class="card news-card"><p class="meta">Phú Quốc · 02/12/2026</p>
+      <h3>Thu gom pin và bóng đèn thải tận nhà mỗi tháng một đợt</h3>
+      <p>Hộ dân đăng ký trước qua trang chất thải nguy hại, đội thu gom đến tận nhà theo lịch hẹn.</p>
+      <p><a href="nguyhai.html">Đặt lịch thu CTNH →</a></p></div>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><h3>Quản lý chất thải rắn sinh hoạt</h3>
+      <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt.</p>
+      <p class="small">Số liệu 2025: Cục Môi trường — Bộ Nông nghiệp và Môi trường.</p></div>
+    <div><h3>Đơn vị quản lý hệ thống</h3>
+      <p>Cục Môi trường, Bộ Nông nghiệp và Môi trường (thông tin minh họa cho bản demo).<br>
+      Địa chỉ (mẫu): Số 10 Tôn Thất Thuyết, Nam Từ Liêm, Hà Nội.</p></div>
+    <div><h3>Liên hệ</h3>
+      <p>Đường dây (mẫu): 1900 0000<br>Email: hotro@ctrsinhhoat.vn<br>07:30–17:00, thứ 2–thứ 6<br><a href="khieunai.html">Gửi khiếu nại trực tuyến →</a></p></div>
+    <div><h3>Các trang con</h3>
+      <p><a href="nguoidan.html">Người dân</a> · <a href="dangky.html">Đăng ký</a> · <a href="phi-lich.html">Phí &amp; lịch</a><br>
+      <a href="khieunai.html">Khiếu nại</a> · <a href="nguyhai.html">Nguy hại</a> · <a href="nongthon.html">Nông thôn</a><br>
+      <a href="doanhnghiep.html">Doanh nghiệp</a> · <a href="quanly.html">Quản lý</a> · <a href="donvithugom.html">Đơn vị thu gom</a><br>
+      <a href="baocao.html">Báo cáo</a> · <a href="giaiphap.html">Giải pháp</a></p></div>
+  </div>
+  <div class="bottom">
+    © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
+    Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
+    Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
+  </div>
+</div></footer>
+<script src="assets/app.js"></script>
+<script>
+/* Tra cứu theo địa chỉ — dữ liệu mẫu hard-code, không API */
+(function(){
+  var AREAS = [
+    {keys:["ninh kieu","can tho"], name:"Ninh Kiều, Cần Thơ", fee:36000, dist:350, route:"NK-04", unit:"Đội thu gom Ninh Kiều"},
+    {keys:["cao lanh","dong thap"], name:"Cao Lãnh, Đồng Tháp", fee:30000, dist:500, route:"CL-02", unit:"Đội thu gom Cao Lãnh"},
+    {keys:["bien hoa","dong nai"], name:"Biên Hòa, Đồng Nai", fee:40000, dist:280, route:"BH-11", unit:"Đội thu gom Biên Hòa"},
+    {keys:["duong dong","phu quoc"], name:"Dương Đông, Phú Quốc", fee:45000, dist:420, route:"PQ-03", unit:"Đội thu gom Phú Quốc"},
+    {keys:["phu giao"], name:"Phú Giáo, TP.HCM", fee:32000, dist:600, route:"PG-01", unit:"Đội thu gom Phú Giáo"}
+  ];
+  var input = document.getElementById("addr"),
+      err = document.getElementById("addrErr"),
+      out = document.getElementById("lookupResult");
+  function lookup(q){
+    var v = (q || "").trim();
+    if(!v){ input.classList.add("err"); err.classList.add("show"); out.hidden = true; input.focus(); return; }
+    input.classList.remove("err"); err.classList.remove("show");
+    var n = normVN(v), found = null;
+    AREAS.forEach(function(a){
+      if(!found && a.keys.some(function(k){ return n.indexOf(normVN(k)) !== -1; })) found = a;
+    });
+    if(!found) found = {name:v, fee:35000, dist:450, route:"—", unit:"Đơn vị thu gom khu vực (mẫu mặc định)"};
+    out.innerHTML =
+      '<div class="grid-4" style="margin-top:14px">' +
+      '<div class="card"><b>Lịch thu gom</b><p>3 buổi/tuần (thứ 2, 4, 6)<br><span class="muted small">Tuyến ' + found.route + ' · ' + found.name + '</span></p></div>' +
+      '<div class="card"><b>Điểm tập kết gần nhất</b><p>Cách khoảng ' + found.dist + ' m<br><span class="muted small">Tuyến ' + found.route + '</span></p></div>' +
+      '<div class="card"><b>Giá dịch vụ</b><p>' + fmtVND(found.fee) + '/hộ/tháng<br><span class="muted small">Giá mẫu theo địa phương</span></p></div>' +
+      '<div class="card"><b>Đơn vị phụ trách</b><p>' + found.unit + '</p></div>' +
+      '</div>' +
+      '<p class="mt"><a class="btn btn-primary btn-sm" href="dangky.html">Đăng ký / thay đổi dịch vụ</a> ' +
+      '<a class="btn btn-ghost btn-sm" href="phi-lich.html">Xem chi tiết phí &amp; lịch theo tuyến</a> ' +
+      '<a class="btn btn-ghost btn-sm" href="khieunai.html">Gửi khiếu nại về thu gom</a></p>' +
+      '<p class="muted small">Kết quả minh họa từ dữ liệu mẫu.</p>';
+    out.hidden = false;
+  }
+  document.getElementById("btnLookup").addEventListener("click", function(){ lookup(input.value); });
+  input.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); lookup(input.value); } });
+  document.querySelectorAll("[data-area]").forEach(function(chip){
+    chip.addEventListener("click", function(){ input.value = chip.getAttribute("data-area"); lookup(input.value); });
+  });
+})();
+</script>
+</body>
+</html>
