@@ -4,14 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14532d">
+<meta name="description" content="Gửi khiếu nại, phản ánh về thu gom rác và báo điểm bãi rác tự phát; tra cứu tiến độ xử lý theo mã và thời hạn công khai.">
+<link rel="canonical" href="https://vienridehcm-art.github.io/quan-ly-chat-thai/khieunai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quản lý chất thải rắn sinh hoạt">
+<meta property="og:title" content="Khiếu nại, phản ánh | Quản lý chất thải rắn sinh hoạt">
+<meta property="og:description" content="Gửi khiếu nại, phản ánh về thu gom rác và báo điểm bãi rác tự phát; tra cứu tiến độ xử lý theo mã và thời hạn công khai.">
+<meta property="og:url" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/khieunai/">
+<meta property="og:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-home.webp">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Khiếu nại, phản ánh | Quản lý chất thải rắn sinh hoạt">
+<meta name="twitter:description" content="Gửi khiếu nại, phản ánh về thu gom rác và báo điểm bãi rác tự phát; tra cứu tiến độ xử lý theo mã và thời hạn công khai.">
+<meta name="twitter:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-home.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Khiếu nại, phản ánh | Quản lý chất thải rắn sinh hoạt</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261211c">
+<link rel="stylesheet" href="../assets/style.css?v=20261211d">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <style>
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}
-.stat-grid .stat{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.stat-grid .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
 .stat-grid .stat .num{font-size:1.7em;font-weight:800;line-height:1.1}
 .stat-grid .stat .lbl{color:var(--muted);font-size:.92em;margin-top:4px}
 .stat-grid .stat.alert .num{color:var(--red)}
@@ -19,7 +33,7 @@
 .field .err{display:none;color:var(--red);font-size:.88em;font-weight:600;margin-top:4px}
 .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red);outline:2px solid #f3c1bd}
 .field.invalid .err{display:block}
-.success-box{display:none;margin-top:16px;background:#dff2e3;border:1px solid #9ed2ab;border-radius:10px;padding:14px 16px}
+.success-box{display:none;margin-top:16px;background:#dff2e3;color:#0c4a2c;border:1px solid #9ed2ab;border-radius:10px;padding:14px 16px}
 .success-box.show{display:block}
 .success-box .big-code{font-size:1.25em;font-weight:800}
 .lookup-result{display:none;margin-top:14px;border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--card2)}
@@ -33,7 +47,7 @@
 .bar i.low{background:var(--red)}
 .bar i.mid{background:#d97706}
 .dump-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.dump{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.dump{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
 .dump h3{margin:8px 0 4px;font-size:1em}
 .dump p{margin:0 0 6px;color:var(--muted);font-size:.93em}
 .dump .meta{font-size:.9em;display:grid;gap:2px;margin-top:8px}
@@ -67,15 +81,15 @@
     <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
     <p class="brand-sub">Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
   </a>
-  <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
+  <button class="menu-toggle btn btn-ghost btn-sm" type="button" aria-expanded="false" aria-controls="mainnav-list">☰ Menu</button>
   <div class="header-actions">
     <a class="btn btn-ghost btn-sm btn-home" href="../">⌂ Trang chủ</a>
     <a class="btn btn-ghost" href="../nguoidan/#lich-thu-gom">Tra cứu theo địa chỉ</a>
     <a class="btn btn-primary" href="../dangky/"><span class="cta-full">Đăng ký dịch vụ</span><span class="cta-short">Đăng ký</span></a>
   </div>
 </div>
-<nav class="mainnav"><div class="wrap"><ul>
-  <li><a href=".././">Trang chủ</a></li>
+<nav class="mainnav"><div class="wrap"><ul id="mainnav-list">
+  <li><a href="../">Trang chủ</a></li>
   <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" class="current-parent">Người dân <span class="chev" aria-hidden="true">▾</span></a>
     <ul class="submenu">
       <li><a href="../nguoidan/">Người dân</a></li>
@@ -221,7 +235,8 @@
 
   <section class="card alt" id="bai-rac">
     <h2>Danh sách điểm báo bãi rác tự phát</h2>
-    <p class="muted small">8 điểm báo mẫu BR-202 – BR-209 do người dân báo. Hạn xử lý công khai: 72 giờ kể từ khi báo. Mỗi điểm có liên kết “Xem vị trí” mở đúng vị trí điểm báo trên bản đồ.</p>
+    <p class="muted small">8 điểm báo mẫu BR-202 – BR-209 do người dân báo (mẫu tại TP.HCM). Hạn xử lý công khai: 72 giờ kể từ khi báo. Mỗi điểm có liên kết “Xem vị trí” mở tìm kiếm vị trí theo địa chỉ trên Google Maps (chưa phải ghim tọa độ xác thực).</p>
+    <p class="muted small">Bản đồ ghim chỉ bật khi điểm báo có tọa độ GPS do người báo cung cấp hoặc đơn vị xác minh.</p>
     <div class="dump-list" id="dumpList"></div>
 
     <h3 class="mt">Báo một điểm bãi rác tự phát mới</h3>
@@ -242,6 +257,10 @@
         <label for="dDesc">Mô tả điểm bãi rác *</label>
         <textarea id="dDesc" placeholder="Loại rác (xà bần, rác sinh hoạt, cồng kềnh...), khối lượng ước tính, thời gian xuất hiện..."></textarea>
         <p class="err">Vui lòng mô tả ngắn gọn điểm bãi rác.</p>
+      </div>
+      <div class="field">
+        <label for="dGps">Tọa độ GPS (nếu có)</label>
+        <input type="text" id="dGps" placeholder="Ví dụ: 10.762622, 106.660172">
       </div>
       <div class="field">
         <label for="dPhoto">Ảnh chụp điểm bãi rác (không bắt buộc)</label>
@@ -272,7 +291,7 @@
       <p>Cục Môi trường, Bộ Nông nghiệp và Môi trường (thông tin minh họa cho bản demo).<br>
       Địa chỉ (mẫu): Số 10 Tôn Thất Thuyết, Nam Từ Liêm, Hà Nội.</p></div>
     <div><h3>Liên hệ</h3>
-      <p>Đường dây (mẫu): 1900 0000<br>Email: hotro@ctrsinhhoat.vn<br>07:30–17:00, thứ 2–thứ 6<br><a href="./">Gửi khiếu nại trực tuyến →</a></p></div>
+      <p>Đường dây (mẫu): 1900 0000<br>Email (mẫu): hotro@ctrsinhhoat.vn<br>07:30–17:00, thứ 2–thứ 6<br><a href="./">Gửi khiếu nại trực tuyến →</a></p></div>
     <div><h3>Các trang con</h3>
       <p><a href="../nguoidan/">Người dân</a> · <a href="../dangky/">Đăng ký</a> · <a href="../phi-lich/">Phí &amp; lịch</a><br>
       <a href="./">Khiếu nại</a> · <a href="../nguyhai/">Nguy hại</a> · <a href="../nongthon/">Nông thôn</a><br>
@@ -286,7 +305,7 @@
     Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
   </div>
 </div></footer>
-<script src="../assets/app.js?v=20261211c"></script>
+<script src="../assets/app.js?v=20261211d"></script>
 <script>
 (function(){
   "use strict";
@@ -461,6 +480,7 @@
         '<div><span class="mono"><b>' + esc(d.code) + "</b></span>" +
         (over ? ' <span class="badge bad">Quá hạn</span>' : "") + "</div>" +
         "<h3>" + esc(d.loc) + "</h3>" +
+        "<p class=\"muted small\">Chưa có tọa độ GPS xác thực — vị trí theo địa chỉ người báo.</p>" +
         "<p>" + esc(d.desc) + "</p>" +
         '<ol class="dsteps">' + steps + "</ol>" +
         '<div class="meta">' +
