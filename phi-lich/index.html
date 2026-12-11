@@ -4,11 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14532d">
+<meta name="description" content="Tra cứu phí thu gom và lịch thu gom theo địa phương: bảng giá theo quyết định UBND, máy tính phí theo hộ và theo khối lượng.">
+<link rel="canonical" href="https://vienridehcm-art.github.io/quan-ly-chat-thai/phi-lich/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quản lý chất thải rắn sinh hoạt">
+<meta property="og:title" content="Phí &amp; lịch thu gom | Quản lý chất thải rắn sinh hoạt">
+<meta property="og:description" content="Tra cứu phí thu gom và lịch thu gom theo địa phương: bảng giá theo quyết định UBND, máy tính phí theo hộ và theo khối lượng.">
+<meta property="og:url" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/phi-lich/">
+<meta property="og:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-community.webp">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phí &amp; lịch thu gom | Quản lý chất thải rắn sinh hoạt">
+<meta name="twitter:description" content="Tra cứu phí thu gom và lịch thu gom theo địa phương: bảng giá theo quyết định UBND, máy tính phí theo hộ và theo khối lượng.">
+<meta name="twitter:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-community.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Phí &amp; lịch thu gom | Quản lý chất thải rắn sinh hoạt</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261211c">
+<link rel="stylesheet" href="../assets/style.css?v=20261211d">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <style>
 .page-head{padding:24px 0 6px}
 .page-head h2{font-size:1.7em;margin:0 0 10px}
@@ -38,7 +52,7 @@ section.block{padding:24px 0 6px}
 .pill.bulky{background:var(--amber-bg);color:var(--amber)}
 .pill.teal{background:#e0f2f0;color:#0b6b5e}
 .route-head{margin-top:20px}
-.route-code{display:inline-block;background:var(--green-dark);color:#fff;font-weight:800;border-radius:8px;padding:6px 14px;margin-bottom:10px}
+.route-code{display:inline-block;background:var(--green-deep);color:#fff;font-weight:800;border-radius:8px;padding:6px 14px;margin-bottom:10px}
 .route-head dl{margin:0;display:grid;gap:4px}
 .route-head dl div{display:flex;gap:10px}
 .route-head dt{font-weight:700;color:var(--muted);min-width:170px}
@@ -83,15 +97,15 @@ section.block{padding:24px 0 6px}
     <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
     <p class="brand-sub">Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
   </a>
-  <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
+  <button class="menu-toggle btn btn-ghost btn-sm" type="button" aria-expanded="false" aria-controls="mainnav-list">☰ Menu</button>
   <div class="header-actions">
     <a class="btn btn-ghost btn-sm btn-home" href="../">⌂ Trang chủ</a>
     <a class="btn btn-ghost" href="../nguoidan/#lich-thu-gom">Tra cứu theo địa chỉ</a>
     <a class="btn btn-primary" href="../dangky/"><span class="cta-full">Đăng ký dịch vụ</span><span class="cta-short">Đăng ký</span></a>
   </div>
 </div>
-<nav class="mainnav"><div class="wrap"><ul>
-  <li><a href=".././">Trang chủ</a></li>
+<nav class="mainnav"><div class="wrap"><ul id="mainnav-list">
+  <li><a href="../">Trang chủ</a></li>
   <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" class="current-parent">Người dân <span class="chev" aria-hidden="true">▾</span></a>
     <ul class="submenu">
       <li><a href="../nguoidan/">Người dân</a></li>
@@ -198,7 +212,7 @@ section.block{padding:24px 0 6px}
         </table>
       </div>
       <p class="src-note" id="priceCount" role="status"></p>
-      <p class="src-note">Lưu ý khi đối chiếu: Hà Nội tính theo đầu người; TP. Hồ Chí Minh tính theo hộ; Tiền Giang tính theo hộ và phân biệt khu vực thị xã/thị trấn với xã thuộc huyện. Về TP. Hồ Chí Minh: Quyết định 67/2025 áp dụng từ 01/6/2025 — đơn giá danh nghĩa theo kg từ ~600 đ/kg (Củ Chi, Bình Chánh) đến 666 đ/kg (Thủ Đức, quận nội thành), nhưng vì chưa phân loại đồng bộ nên hộ dân thực tế đóng mức cố định theo khu vực (76.000 – 84.000 đ/hộ/tháng) và khối lượng được quy đổi từ bình quân đầu người, chưa cân từng hộ. Quyết định 65/2026 là mức áp dụng mới nhất trong dữ liệu mẫu của hệ thống.</p>
+      <p class="src-note">Lưu ý khi đối chiếu: Hà Nội tính theo đầu người; TP. Hồ Chí Minh tính theo hộ; Tiền Giang tính theo hộ và phân biệt khu vực thị xã/thị trấn với xã thuộc huyện. Về TP. Hồ Chí Minh: Quyết định 67/2025 áp dụng từ 01/6/2025 — QĐ 67/2025 không công bố đơn giá theo kg; mức thu thực tế là mức cố định theo khu vực (76.000–84.000 đ/hộ/tháng) và khối lượng được quy đổi từ bình quân đầu người, chưa cân từng hộ. Quyết định 65/2026 là mức áp dụng mới nhất trong dữ liệu mẫu của hệ thống.</p>
     </div>
   </section>
 
@@ -222,6 +236,8 @@ section.block{padding:24px 0 6px}
               <option value="hanoi">Hà Nội</option>
               <option value="hcm">TP. Hồ Chí Minh</option>
               <option value="tiengiang">Tiền Giang</option>
+              <option value="danang">Đà Nẵng</option>
+              <option value="cantho">Cần Thơ</option>
             </select>
           </div>
           <div>
@@ -423,7 +439,7 @@ section.block{padding:24px 0 6px}
       <p>Cục Môi trường, Bộ Nông nghiệp và Môi trường (thông tin minh họa cho bản demo).<br>
       Địa chỉ (mẫu): Số 10 Tôn Thất Thuyết, Nam Từ Liêm, Hà Nội.</p></div>
     <div><h3>Liên hệ</h3>
-      <p>Đường dây (mẫu): 1900 0000<br>Email: hotro@ctrsinhhoat.vn<br>07:30–17:00, thứ 2–thứ 6<br><a href="../khieunai/">Gửi khiếu nại trực tuyến →</a></p></div>
+      <p>Đường dây (mẫu): 1900 0000<br>Email (mẫu): hotro@ctrsinhhoat.vn<br>07:30–17:00, thứ 2–thứ 6<br><a href="../khieunai/">Gửi khiếu nại trực tuyến →</a></p></div>
     <div><h3>Các trang con</h3>
       <p><a href="../nguoidan/">Người dân</a> · <a href="../dangky/">Đăng ký</a> · <a href="./">Phí &amp; lịch</a><br>
       <a href="../khieunai/">Khiếu nại</a> · <a href="../nguyhai/">Nguy hại</a> · <a href="../nongthon/">Nông thôn</a><br>
@@ -437,7 +453,7 @@ section.block{padding:24px 0 6px}
     Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
   </div>
 </div></footer>
-<script src="../assets/app.js?v=20261211c"></script>
+<script src="../assets/app.js?v=20261211d"></script>
 <script>
 "use strict";
 /* Phí & lịch thu gom — dữ liệu mẫu theo phiên (không localStorage, không API thật).
@@ -451,15 +467,17 @@ var PRICES = [
   { province:"hanoi", provinceLabel:"Hà Nội", target:"Hộ gia đình — khu vực xã", price:23000, priceLabel:"23.000 đ", unit:"/ người / tháng", decision:"QĐ 5771/2025", note:"Mức áp dụng năm 2026, tính theo đầu người." },
   { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ gia đình ≤ 2 người", price:42000, priceLabel:"42.000 đ", unit:"/ hộ / tháng", decision:"QĐ 65/2026", note:"Phí khoán theo hộ, không theo đầu người." },
   { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ gia đình ≥ 3 người", price:84000, priceLabel:"84.000 đ", unit:"/ hộ / tháng", decision:"QĐ 65/2026", note:"Phí khoán theo hộ, không theo đầu người." },
-  { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ phân loại đúng — trả theo khối lượng", price:666, priceLabel:"666 đ", unit:"/ kg rác thực tế", decision:"QĐ 65/2026", note:"Chỉ áp dụng cho hộ phân loại đúng tại nguồn; cân khối lượng thực tế." },
+  { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ phân loại đúng — trả theo khối lượng", price:666, priceLabel:"666 đ", unit:"/ kg rác thực tế", decision:"QĐ 65/2026", note:"Chỉ áp dụng cho hộ phân loại đúng theo QĐ 65/2026; thực tế TP.HCM chưa cân từng hộ — xem ghi chú mô hình đề xuất." },
   { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ gia đình — TP. Thủ Đức và các quận (theo QĐ 67/2025)", price:84000, priceLabel:"84.000 đ", unit:"/ hộ / tháng", decision:"QĐ 67/2025", note:"Áp dụng từ 01/6/2025. Mức thu thực tế cố định theo khu vực vì chưa cân từng hộ." },
   { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ gia đình — Hóc Môn, Nhà Bè, Cần Giờ (theo QĐ 67/2025)", price:80000, priceLabel:"80.000 đ", unit:"/ hộ / tháng", decision:"QĐ 67/2025", note:"Áp dụng từ 01/6/2025. Mức thu thực tế cố định theo khu vực vì chưa cân từng hộ." },
   { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ gia đình — Củ Chi, Bình Chánh (theo QĐ 67/2025)", price:76000, priceLabel:"76.000 đ", unit:"/ hộ / tháng", decision:"QĐ 67/2025", note:"Áp dụng từ 01/6/2025. Mức thu thực tế cố định theo khu vực vì chưa cân từng hộ." },
-  { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Đơn giá danh nghĩa theo kg — khu vực thấp nhất (theo QĐ 67/2025)", price:600, priceLabel:"~600 đ", unit:"/ kg", decision:"QĐ 67/2025", note:"Đơn giá danh nghĩa cao nhất 666 đ/kg (Thủ Đức, quận nội thành); khối lượng được quy đổi từ bình quân đầu người, chưa cân từng hộ." },
   { province:"tiengiang", provinceLabel:"Tiền Giang", target:"Hộ gia đình — khu vực thị xã, thị trấn", price:27273, priceLabel:"27.273 đ", unit:"/ hộ / tháng", decision:"QĐ 38/2023", note:"Tính theo hộ." },
   { province:"tiengiang", provinceLabel:"Tiền Giang", target:"Hộ gia đình — xã thuộc huyện", price:18182, priceLabel:"18.182 đ", unit:"/ hộ / tháng", decision:"QĐ 38/2023", note:"Tính theo hộ." },
-  { province:"danang", provinceLabel:"Đà Nẵng", target:"Hộ gia đình — toàn thành phố", price:null, priceLabel:"Chưa có trong dữ liệu mẫu", unit:"", decision:"Quyết định giá của UBND TP. Đà Nẵng", note:"Địa phương đã triển khai hệ thống (thí điểm thùng rác theo giờ có mã QR tại phường Thanh Khê từ 25/9/2026); quyết định giá chưa được trích vào bản demo này." },
-  { province:"cantho", provinceLabel:"Cần Thơ", target:"Hộ gia đình — toàn thành phố", price:null, priceLabel:"Chưa có trong dữ liệu mẫu", unit:"", decision:"Quyết định giá của UBND TP. Cần Thơ", note:"Địa phương đã triển khai hệ thống theo hệ thống hiện có; quyết định giá chưa được trích vào bản demo này." }
+  { province:"danang", provinceLabel:"Đà Nẵng", target:"Hộ gia đình — nhà tập thể, ký túc xá", price:15000, priceLabel:"15.000 đ", unit:"/ hộ / tháng", decision:"QĐ 33/2017/QĐ-UBND", note:"Giá tối đa, đã gồm 10% VAT (QĐ 33/2017, hiệu lực 01/01/2018, còn hiệu lực)." },
+  { province:"danang", provinceLabel:"Đà Nẵng", target:"Hộ gia đình — nhà trong hẻm, ngõ", price:25000, priceLabel:"25.000 đ", unit:"/ hộ / tháng", decision:"QĐ 33/2017/QĐ-UBND", note:"Giá tối đa, đã gồm 10% VAT." },
+  { province:"danang", provinceLabel:"Đà Nẵng", target:"Hộ gia đình — nhà mặt đường, mặt phố", price:30000, priceLabel:"30.000 đ", unit:"/ hộ / tháng", decision:"QĐ 33/2017/QĐ-UBND", note:"Giá tối đa, đã gồm 10% VAT. Thành phố đang xây dựng định mức mới; chưa có quyết định giá mới." },
+  { province:"cantho", provinceLabel:"Cần Thơ", target:"Hộ gia đình — khu vực đô thị", price:48648, priceLabel:"48.648 đ", unit:"/ hộ / tháng", decision:"Số QĐ đang chờ xác nhận", note:"Mức áp dụng từ 01/01/2026 (theo họp báo UBND TP. Cần Thơ, 06/01/2026)." },
+  { province:"cantho", provinceLabel:"Cần Thơ", target:"Hộ gia đình — khu vực nông thôn", price:32351, priceLabel:"32.351 đ", unit:"/ hộ / tháng", decision:"Số QĐ đang chờ xác nhận", note:"Mức áp dụng từ 01/01/2026 (theo họp báo UBND TP. Cần Thơ, 06/01/2026)." }
 ];
 var priceBody = document.getElementById("priceBody");
 var priceCount = document.getElementById("priceCount");
@@ -575,6 +593,7 @@ function fillSelect(sel, items, placeholder){
   sel.innerHTML = '<option value="">' + placeholder + "</option>" + items.map(function(x){ return '<option value="' + x + '">' + x + "</option>"; }).join("");
 }
 schProvince.addEventListener("change", function(){
+  if(schProvince.value === "danang" || schProvince.value === "cantho"){ fillSelect(schDistrict, [], "— Chưa có lịch mẫu cho địa phương này —"); fillSelect(schWard, [], "— Chưa có lịch mẫu cho địa phương này —"); return; }
   var a = AREAS[schProvince.value];
   if(!a){ fillSelect(schDistrict, [], "— Chọn tỉnh/thành trước —"); fillSelect(schWard, [], "— Chọn quận/huyện trước —"); return; }
   fillSelect(schDistrict, Object.keys(a.districts), "— Chọn quận/huyện —");
@@ -596,6 +615,12 @@ document.getElementById("scheduleForm").addEventListener("submit", function(e){
   }
   msg.textContent = "";
   var prov = schProvince.value, pat = PATTERNS[prov], area = AREAS[prov];
+  if(!pat){
+    msg.textContent = "Chưa có lịch mẫu cho địa phương này. Lịch thu gom thực tế do UBND địa phương công bố; trang sẽ cập nhật khi có dữ liệu.";
+    document.getElementById("scheduleResult").hidden = true;
+    document.getElementById("scheduleEmpty").hidden = false;
+    return;
+  }
   var street = document.getElementById("schStreet").value.trim();
   var seed = (schDistrict.value + schWard.value).split("").reduce(function(s,c){ return s + c.charCodeAt(0); }, 0);
   var routeNo = String(1 + (seed % 12)).padStart(2, "0");
