@@ -70,17 +70,28 @@ p{margin:0 0 .8em}
 .mainnav a:hover{background:var(--green-soft);text-decoration:none}
 .mainnav a.current{background:var(--green);color:#fff}
 
+/* Nav nhóm có submenu (kiểu menu Lead-Free: mục cha có ▾, nhấp mới sổ ra) */
+.mainnav li{position:relative}
+.mainnav li>a{display:flex;align-items:center;gap:6px}
+.mainnav .chev{font-size:.75em;transition:transform .2s}
+.mainnav li.open>a .chev{transform:rotate(180deg)}
+.mainnav a.current-parent{background:var(--green-soft);color:var(--green)}
+.submenu{list-style:none;margin:0;padding:6px;position:absolute;top:100%;left:0;min-width:280px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 30px rgba(7,51,37,.18);display:none;z-index:70}
+.mainnav .submenu{display:none;flex-direction:column}
+.mainnav li:hover>.submenu,.mainnav li:focus-within>.submenu,.mainnav li.open>.submenu{display:block}
+.submenu a{border-radius:8px}
+
 /* Breadcrumb */
 .crumb{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 0 0;font-size:.92em;color:var(--muted)}
 .pill-amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--yellow);border-radius:999px;padding:3px 12px;font-weight:600}
 
 /* Hero toàn chiều rộng (Lead-Free: ảnh màu nước + phủ gradient xanh đậm) */
 .hero{position:relative;color:#fff;background-color:var(--green-deep);
+  background-size:cover;background-position:center;margin:0}
 .hero-home{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-home.webp)}
 .hero-rural{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-rural.webp)}
 .hero-business{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-business.webp)}
 .hero-community{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-community.webp)}
-  background-size:cover;background-position:center;margin:0}
 .hero .wrap{padding-top:72px;padding-bottom:110px}
 .hero-sub .wrap{padding-top:52px;padding-bottom:64px}
 .hero-eyebrow{margin:0 0 10px;font-size:.85em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
@@ -195,6 +206,9 @@ textarea{min-height:90px;resize:vertical}
     --border:#2a3d30;--border2:#3a5242;--green-soft:#1d3a28}
   .site-header,.mainnav{background:#0e1a12}
   .mainnav a{color:var(--text)}
+  .mainnav a.current-parent{background:#1d3a28;color:#8fd6ae}
+  .submenu{background:#122019;border-color:#2a3d30}
+  .submenu a{color:var(--text)}
   .btn-ghost{background:transparent;color:#dcefe2;border-color:var(--green-2)}
   .stat-card{background:#122019}
   .stat-card b{color:#8fd6ae}
@@ -223,6 +237,22 @@ textarea{min-height:90px;resize:vertical}
   .mainnav ul{display:none;flex-direction:column}
   .mainnav ul.open{display:flex}
   .mainnav a{border-radius:0}
+  /* Panel menu mobile kiểu Lead-Free: nền xanh đậm, chữ trắng, các mục
+     ngăn cách bằng đường đứt nét; submenu sổ xuống thụt vào trong. */
+  .mainnav{background:var(--green-deep)}
+  .mainnav .wrap{padding:0}
+  .mainnav li>a{justify-content:space-between}
+  .mainnav a{color:#fff;padding:12px 20px}
+  .mainnav a:hover{background:rgba(255,255,255,.08)}
+  .mainnav a.current{background:#146c50;color:#fff}
+  .mainnav a.current-parent{background:rgba(243,201,138,.18);color:var(--yellow)}
+  .mainnav ul>li{border-bottom:1px dashed rgba(255,255,255,.35)}
+  .mainnav ul>li:last-child{border-bottom:0}
+  .mainnav .submenu{position:static;display:none;box-shadow:none;border:0;border-radius:0;background:transparent;padding:0 0 6px;min-width:0}
+  .mainnav li.open>.submenu{display:block}
+  .mainnav .submenu a{padding:10px 20px 10px 36px;color:#dcefe2;font-weight:500}
+  .mainnav .submenu a:hover{background:rgba(255,255,255,.08)}
+  .mainnav .submenu li{border-bottom:1px dashed rgba(255,255,255,.22)}
   .grid-2,.grid-3,.grid-4,.tiers{grid-template-columns:1fr}
   .stats-strip{margin-top:-48px}
   .stats-strip .wrap{grid-template-columns:1fr}
