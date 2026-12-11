@@ -46,12 +46,21 @@ p{margin:0 0 .8em}
 .site-header{background:#fff;border-bottom:1px solid var(--border);position:-webkit-sticky;position:sticky;top:0;z-index:60}
 .site-header .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
+/* Brand là link về trang chủ (<a class="brand">): không gạch chân. */
+a.brand{text-decoration:none}
+a.brand:hover .brand-title{color:var(--green-2)}
 .brand svg{flex:none}
 .brand-title{font-family:"Fraunces",Georgia,serif;font-size:1.3em;line-height:1.2;margin:0;color:var(--green)}
 .brand p{margin:0;color:var(--muted);font-size:.9em}
 .header-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
-.header-actions .menu-toggle{display:none}
+/* Nút ☰ là con trực tiếp của .site-header .wrap (đứng sau brand, trước
+   .header-actions) để trên mobile hàng 1 = brand + ☰, hàng 2 = các nút.
+   Giữ độ đặc hiệu (0,2,0) để thắng .btn (0,1,0, đứng sau trong file). */
+.site-header .menu-toggle{display:none}
 .cta-short{display:none}
+/* Nút về trang chủ trong header — chỉ hiện trên mobile (desktop đã có
+   "Trang chủ" trong nav). Quy tắc hiện nằm trong khối @media ≤760px. */
+.btn-home{display:none}
 
 /* Nút */
 .btn{display:inline-block;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer;text-align:center}
@@ -78,7 +87,14 @@ p{margin:0 0 .8em}
 .mainnav a.current-parent{background:var(--green-soft);color:var(--green)}
 .submenu{list-style:none;margin:0;padding:6px;position:absolute;top:100%;left:0;min-width:280px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 30px rgba(7,51,37,.18);display:none;z-index:70}
 .mainnav .submenu{display:none;flex-direction:column}
-.mainnav li:hover>.submenu,.mainnav li:focus-within>.submenu,.mainnav li.open>.submenu{display:block}
+.mainnav li.open>.submenu{display:block}
+/* Mở submenu bằng :hover / :focus-within CHỈ trên thiết bị có chuột
+   (hover:hover + pointer:fine). Trên cảm ứng, :hover ở mọi khổ gây lỗi
+   chạm lần đầu chỉ kích hover mà không điều hướng — mobile chỉ mở/đóng
+   bằng class .open qua JS (xem app.js). */
+@media (hover:hover) and (pointer:fine){
+  .mainnav li:hover>.submenu,.mainnav li:focus-within>.submenu{display:block}
+}
 .submenu a{border-radius:8px}
 
 /* Breadcrumb */
@@ -229,20 +245,32 @@ textarea{min-height:90px;resize:vertical}
 }
 @media(max-width:760px){
   .brand .brand-sub{display:none}
-  .brand-title{font-size:1.05em}
+  .brand-title{font-size:1em}
+  .brand svg{width:36px;height:36px}
+  /* Header mobile gọn: hàng 1 = brand + ☰ (đẩy phải), hàng 2 = các nút. */
+  .site-header .wrap{padding-top:10px;padding-bottom:10px;padding-left:16px;padding-right:16px;gap:10px}
   .utilbar .wrap{flex-direction:column;align-items:flex-start;gap:2px}
   .utilbar .util-long{display:none}
+  /* Nhãn demo thu nhỏ để vừa cùng hàng với "Cổng thông tin quốc gia". */
+  .badge-demo{font-size:.78em;padding:1px 8px}
   .header-actions a.btn-ghost{display:none}
+  /* Nút "⌂ Trang chủ" (cũng là a.btn-ghost) được hiện lại: cùng độ đặc
+     hiệu (0,2,1) nhưng đứng SAU quy tắc ẩn nên thắng. */
+  .header-actions a.btn-home{display:inline-block}
   .cta-full{display:none}
   .cta-short{display:inline}
-  .header-actions .menu-toggle{display:inline-block}
-  .mainnav ul{display:none;flex-direction:column}
+  .site-header .menu-toggle{display:inline-block;margin-left:auto}
+  .mainnav ul{display:none;flex-direction:column;width:100%}
   .mainnav ul.open{display:flex}
   .mainnav a{border-radius:0}
   /* Panel menu mobile kiểu Lead-Free: nền xanh đậm, chữ trắng, các mục
      ngăn cách bằng đường đứt nét; submenu sổ xuống thụt vào trong. */
   .mainnav{background:var(--green-deep)}
-  .mainnav .wrap{padding:0}
+  /* Panel mobile full-width kiểu Lead-Free: .mainnav .wrap vốn thừa hưởng
+     display:flex từ .site-header .wrap (nav nằm trong header) nên <ul>
+     chỉ rộng bằng nội dung (~nửa màn hình) — ép về block để panel
+     tràn hết chiều ngang, các mục con thụt vào đúng mẫu. */
+  .mainnav .wrap{display:block;padding:0}
   .mainnav li>a{justify-content:space-between}
   .mainnav a{color:#fff;padding:12px 20px}
   .mainnav a:hover{background:rgba(255,255,255,.08)}

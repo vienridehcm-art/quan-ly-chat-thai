@@ -24,15 +24,29 @@
     toggle.addEventListener("click", function(){
       var willOpen = !navList.classList.contains("open");
       navList.classList.toggle("open", willOpen);
+      toggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
       if(!willOpen) closeSubmenus(null);
     });
   }
 
+  /* Bấm mục con trong submenu: điều hướng NGAY lần chạm đầu (không
+     preventDefault ở đây) và đóng panel menu để trang mới không bị
+     panel che. */
+  document.querySelectorAll(".mainnav .submenu a").forEach(function(a){
+    a.addEventListener("click", function(){
+      if(navList) navList.classList.remove("open");
+      if(toggle) toggle.setAttribute("aria-expanded", "false");
+      closeSubmenus(null);
+    });
+  });
+
   /* Submenu kiểu Lead-Free: nhấp mục cha thì sổ ra/thu lại.
      - Mobile (≤760px): nhấp vào chữ mục cha chỉ mở/đóng submenu, KHÔNG chuyển trang.
-     - Desktop: rê chuột mở dropdown (CSS :hover); nhấp vào dấu ▾ mở/đóng;
-       nhấp vào chữ mục cha vẫn đi tới trang của mục cha (trừ mục "Dịch vụ"
-       không có trang riêng — href="#" nên chỉ mở/đóng submenu).
+     - Desktop: rê chuột mở dropdown (CSS :hover — đã bọc trong
+       @media (hover:hover) and (pointer:fine) để cảm ứng không dính hover);
+       nhấp vào dấu ▾ mở/đóng; nhấp vào chữ mục cha vẫn đi tới trang của
+       mục cha (trừ mục "Dịch vụ" không có trang riêng — href="#" nên chỉ
+       mở/đóng submenu).
      Nhấp ra ngoài vùng menu thì đóng mọi submenu đang mở. */
   var isMobileMenu = function(){
     return window.matchMedia ? window.matchMedia("(max-width:760px)").matches : false;
