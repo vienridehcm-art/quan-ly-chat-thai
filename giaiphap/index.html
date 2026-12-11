@@ -1,1 +1,639 @@
-<!-- placeholder -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Giải pháp tổng thể | Quản lý chất thải rắn sinh hoạt</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* Kiểu riêng của trang Giải pháp (lấy từ bản artifact gốc; biến chỉ có tác
+   dụng trong <main> để không chạm tới khung chrome dùng chung). */
+main{
+  --bg-soft:#f2f6f4; --bg-band:#0c3b2e; --ink-2:#43554c; --ink-3:#6b7d74;
+  --line:#d8e2dc; --line-strong:#b9cbc1; --accent:#0e7a4f; --accent-ink:#0a5c3c;
+  --accent-soft:#e3f1ea; --blue:#17557f; --blue-soft:#e4eef5;
+  --amber:#9a6206; --amber-soft:#fbf0da; --red:#a02c22; --red-soft:#fbeae8;
+  --on-band:#eef6f1; --on-band-2:#bcd6c8;
+  --shadow:0 1px 2px rgba(12,45,33,.06),0 8px 24px -12px rgba(12,45,33,.18);
+}
+@media (prefers-color-scheme: dark){
+  main{
+    --bg-soft:#171f1b; --bg-band:#0a2a20; --ink-2:#b3c4ba; --ink-3:#84978c;
+    --line:#2a3831; --line-strong:#3c5046; --accent:#3cb583; --accent-ink:#7fd3ab;
+    --accent-soft:#173327; --blue:#6fb3dd; --blue-soft:#16283a;
+    --amber:#e0aa4e; --amber-soft:#33270f; --red:#e08a80; --red-soft:#381d1a;
+  }
+}
+.anchor-band{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.18)}
+.anchor{padding:22px 20px 26px;border-left:1px solid rgba(255,255,255,.14)}
+.anchor:first-child{border-left:none;padding-left:0}
+.anchor .num{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.anchor .num small{font-size:.45em;font-weight:600;color:var(--on-band-2)}
+.anchor .lbl{margin-top:8px;font-size:.88rem;color:var(--on-band-2);line-height:1.45}
+section.block{padding:52px 0 8px}
+.sec-head{display:flex;gap:16px;align-items:baseline;border-bottom:2px solid var(--text);padding-bottom:12px;margin-bottom:26px}
+.sec-no{font-size:.85rem;font-weight:800;color:var(--accent);letter-spacing:.12em;white-space:nowrap}
+.sec-head h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:0;line-height:1.25;font-weight:800}
+.sec-intro{color:var(--ink-2);max-width:52em;margin:0 0 24px}
+.src{font-size:.78rem;color:var(--ink-3)}
+.src::before{content:"Nguồn: ";font-weight:600}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--card);box-shadow:var(--shadow)}
+.stat .v{font-size:1.9rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:.5em;font-weight:600;color:var(--ink-3)}
+.stat .k{font-weight:600;margin-top:6px}
+.stat .d{font-size:.88rem;color:var(--ink-2);margin-top:4px}
+.stat .src{display:block;margin-top:10px}
+.split-bar{margin:6px 0 4px}
+.split-track{display:flex;height:34px;border-radius:7px;overflow:hidden;border:1px solid var(--line-strong)}
+.split-a{background:var(--accent);color:#fff;display:flex;align-items:center;padding:0 12px;font-size:.85rem;font-weight:700;white-space:nowrap;overflow:hidden}
+.split-b{background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;font-size:.85rem;font-weight:700;white-space:nowrap;overflow:hidden;flex:1}
+.split-legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.88rem;color:var(--ink-2);margin-top:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:baseline}
+.callout{border:1px solid var(--amber);background:var(--amber-soft);border-radius:10px;padding:18px 20px;margin:22px 0}
+.callout h3{margin:0 0 8px;font-size:1rem;color:var(--amber)}
+.callout p{margin:0 0 8px;font-size:.94rem}
+.callout p:last-child{margin-bottom:0}
+.callout .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.callout .cell{background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:12px 14px}
+.callout .cell .cv{font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums}
+.callout .cell .ck{font-size:.86rem;color:var(--ink-2)}
+.callout ul{margin:8px 0 0;padding-left:20px;font-size:.94rem}
+.callout li{margin-bottom:6px}
+.tbl-wrap{border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.tbl-wrap table{border-collapse:collapse;width:100%;font-size:.94rem;background:var(--card)}
+.tbl-wrap thead th{background:var(--bg-band);color:var(--on-band);text-align:left;padding:12px 16px;font-size:.85rem;letter-spacing:.02em}
+.tbl-wrap tbody td,.tbl-wrap tbody th{padding:13px 16px;border-top:1px solid var(--line);vertical-align:top}
+.tbl-wrap tbody tr:nth-child(even){background:var(--bg-soft)}
+.tbl-wrap td.num,.tbl-wrap th.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.prob-name{font-weight:700}
+.feat-link{font-weight:600;color:var(--accent-ink)}
+.law-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.law{border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.law .tag{align-self:flex-start;font-size:.74rem;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.law .tag.future{background:var(--amber-soft);color:var(--amber)}
+.law h3{margin:0;font-size:1.08rem;line-height:1.35}
+.law p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.law .eff{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line-strong);font-size:.88rem}
+.law .eff b{color:var(--text)}
+.note-line{font-size:.9rem;color:var(--ink-2);margin-top:16px}
+.note-line b{color:var(--red)}
+.badge{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.05em;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.badge.yes{background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--accent)}
+.badge.no{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
+.badge.part{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber)}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feat{display:flex;gap:16px;border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--card);box-shadow:var(--shadow)}
+.feat .n{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;display:grid;place-items:center;font-size:1.05rem}
+.feat h3{margin:0 0 5px;font-size:1.02rem}
+.feat p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.feat .new-tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.07em;color:var(--blue);background:var(--blue-soft);border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:2px}
+.scen-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0}
+.scen-tabs button{font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;min-height:48px;border:1px solid var(--line-strong);border-bottom:none;border-radius:10px 10px 0 0;background:var(--bg-soft);color:var(--ink-2);cursor:pointer}
+.scen-tabs button[aria-selected="true"]{background:var(--card);color:var(--text);box-shadow:inset 0 3px 0 var(--accent)}
+.scen-panel{border:1px solid var(--line-strong);border-radius:0 10px 10px 10px;padding:24px;background:var(--card);box-shadow:var(--shadow)}
+.scen-panel h3{margin:0 0 6px;font-size:1.2rem}
+.scen-panel .desc{color:var(--ink-2);margin:0 0 20px;max-width:48em}
+.scen-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.scen-num{background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.scen-num .v{font-size:1.55rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.scen-num .v small{font-size:.52em;color:var(--ink-3);font-weight:600}
+.scen-num .k{font-size:.85rem;color:var(--ink-2);margin-top:4px}
+.meter{height:10px;border-radius:5px;background:var(--line);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:5px;background:var(--accent)}
+.meter.warn i{background:var(--amber)}
+.meter.bad i{background:var(--red)}
+.disclaimer{margin-top:18px;font-size:.86rem;color:var(--ink-2);background:var(--amber-soft);border:1px solid var(--amber);border-radius:8px;padding:12px 16px}
+@media (max-width:900px){
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .law-grid{grid-template-columns:1fr}
+  .scen-nums{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .anchor-band{grid-template-columns:1fr 1fr}
+  .anchor{padding-left:16px}
+  .anchor:nth-child(odd){border-left:none;padding-left:0}
+  .anchor:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}
+}
+@media (max-width:820px){.feat-grid{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .tbl-wrap{border:none;box-shadow:none;overflow:visible}
+  .tbl-wrap table,.tbl-wrap tbody,.tbl-wrap tr,.tbl-wrap td,.tbl-wrap th{display:block;width:100%}
+  .tbl-wrap thead{display:none}
+  .tbl-wrap tbody tr{border:1px solid var(--line);border-radius:10px;margin-bottom:14px;background:var(--card);box-shadow:var(--shadow);padding:6px 0}
+  .tbl-wrap tbody td,.tbl-wrap tbody th{border-top:none;padding:7px 16px}
+  .tbl-wrap tbody td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+  .tbl-wrap td.num{white-space:normal}
+}
+@media (max-width:640px){.callout .pair{grid-template-columns:1fr}}
+@media (max-width:560px){.stat-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.scen-nums{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="utilbar"><div class="wrap">
+  <span>Cổng thông tin quốc gia · Quản lý chất thải rắn sinh hoạt Việt Nam</span>
+  <span>Đường dây hỗ trợ (mẫu): 1900 0000 &nbsp; <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
+</div></div>
+<header class="site-header"><div class="wrap">
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0b4634"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
+    <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
+    <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
+  </div>
+  <div class="header-actions">
+    <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
+    <a class="btn btn-ghost" href="../nguoidan/#lich-thu-gom">Tra cứu theo địa chỉ</a>
+    <a class="btn btn-primary" href="../dangky/"><span class="cta-full">Đăng ký dịch vụ</span><span class="cta-short">Đăng ký</span></a>
+  </div>
+</div>
+<nav class="mainnav"><div class="wrap"><ul>
+  <li><a href=".././">Trang chủ</a></li>
+  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false">Người dân <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu">
+      <li><a href="../nguoidan/">Người dân</a></li>
+      <li><a href="../dangky/">Đăng ký một cửa</a></li>
+      <li><a href="../phi-lich/">Phí & lịch thu gom</a></li>
+      <li><a href="../khieunai/">Khiếu nại & phản ánh</a></li>
+    </ul></li>
+  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu">
+      <li><a href="../nguyhai/">Chất thải nguy hại & rác cồng kềnh</a></li>
+      <li><a href="../nongthon/">Nông thôn</a></li>
+      <li><a href="../doanhnghiep/">Doanh nghiệp</a></li>
+    </ul></li>
+  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu">
+      <li><a href="../quanly/">Quản trị tỉnh/xã</a></li>
+      <li><a href="../donvithugom/">Đơn vị thu gom</a></li>
+      <li><a href="../baocao/">Trung tâm báo cáo</a></li>
+    </ul></li>
+  <li><a href="../giaiphap/" class="current">Giải pháp tổng thể</a></li>
+</ul></div></nav></header>
+<main>
+<section class="hero hero-sub hero-home">
+  <div class="wrap">
+    <p class="hero-eyebrow">Giải pháp tổng thể</p>
+    <h1 class="hero-title">Hiện trạng quốc gia và <em>lộ trình</em> xử lý rác đến 2030</h1>
+    <p class="hero-lede">Trang này tổng hợp hiện trạng quản lý rác thải sinh hoạt của Việt Nam năm 2025, khung pháp lý đang và sắp có hiệu lực, 10 vấn đề tồn đọng kèm bằng chứng, cùng giải pháp một hệ thống số thống nhất cho cả nước — theo cách trình bày báo cáo của các tổ chức quốc tế: số liệu có nguồn, vấn đề có bằng chứng, tương lai có kịch bản định lượng.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#van-de">Xem 10 vấn đề tồn đọng</a>
+      <a class="btn btn-outline" href="#kich-ban">3 kịch bản 2030</a>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="crumb"><span><a href="../">Trang chủ</a> › Giải pháp tổng thể</span></div>
+
+  <p class="muted small">Cơ sở dữ liệu: bản nghiên cứu tổng hợp hệ thống chất thải rắn sinh hoạt Việt Nam, ngày 10/12/2026. Mọi số liệu đều ghi nguồn và năm; các số liệu mâu thuẫn giữa các nguồn được trình bày riêng, không gộp.</p>
+
+    <div class="anchor-band" role="group" aria-label="Số liệu mỏ neo">
+      <div class="anchor">
+        <div class="num">72.341 <small>tấn/ngày</small></div>
+        <div class="lbl">Rác sinh hoạt phát sinh trên cả nước mỗi ngày (2025)</div>
+      </div>
+      <div class="anchor">
+        <div class="num">97,58<small>%</small></div>
+        <div class="lbl">Tỷ lệ thu gom ở đô thị — cao, nhưng nông thôn chỉ ~84,22%</div>
+      </div>
+      <div class="anchor">
+        <div class="num">~15<small>%</small></div>
+        <div class="lbl">Hộ gia đình thực hiện phân loại rác tại nguồn — khâu yếu nhất của hệ thống</div>
+      </div>
+      <div class="anchor">
+        <div class="num">41,7<small>%</small></div>
+        <div class="lbl">Bãi chôn lấp hợp vệ sinh: 491 trong tổng số 1.178 bãi trên cả nước</div>
+      </div>
+    </div>
+
+
+  <!-- ================= 1. HIỆN TRẠNG ================= -->
+  <section class="block" id="hien-trang" aria-labelledby="h2-hientrang">
+    <div class="sec-head"><span class="sec-no">MỤC 01</span><h2 id="h2-hientrang">Hiện trạng quốc gia năm 2025</h2></div>
+    <p class="sec-intro">Việt Nam phát sinh hơn 72 nghìn tấn rác sinh hoạt mỗi ngày. Hệ thống thu gom ở đô thị đã gần phủ kín, nhưng ba khâu yếu kéo toàn bộ chuỗi xuống: phân loại tại nguồn mới đạt khoảng 15% hộ, hạ tầng xử lý cuối nguồn vẫn dựa vào chôn lấp, và khu vực nông thôn bị bỏ lại phía sau.</p>
+
+    <div class="split-bar" aria-label="Cơ cấu phát sinh theo khu vực">
+      <div class="split-track">
+        <div class="split-a" style="width:54.17%">Đô thị 54,17%</div>
+        <div class="split-b">Nông thôn 45,82%</div>
+      </div>
+      <div class="split-legend">
+        <span><span class="dot" style="background:var(--accent)"></span>Đô thị: 39.194 tấn/ngày</span>
+        <span><span class="dot" style="background:var(--blue)"></span>Nông thôn: 33.147 tấn/ngày</span>
+        <span>Tổng: 72.341 tấn/ngày</span>
+      </div>
+      <span class="src">Tổng hợp số liệu quốc gia về chất thải rắn sinh hoạt, 2025 (bản nghiên cứu 10/12/2026).</span>
+    </div>
+
+    <div class="stat-grid" style="margin-top:22px">
+      <div class="stat">
+        <div class="v">97,58<small>%</small></div>
+        <div class="k">Thu gom tại đô thị</div>
+        <div class="d">Tỷ lệ rác sinh hoạt đô thị được thu gom và vận chuyển tới nơi xử lý.</div>
+        <span class="src">Số liệu quốc gia, 2025.</span>
+      </div>
+      <div class="stat">
+        <div class="v">84,22<small>%</small></div>
+        <div class="k">Thu gom tại nông thôn</div>
+        <div class="d">Tỷ lệ thu gom bình quân khu vực nông thôn theo thống kê tổng hợp — xem thêm lưu ý về số liệu mâu thuẫn bên dưới.</div>
+        <span class="src">Số liệu quốc gia, 2025.</span>
+      </div>
+      <div class="stat">
+        <div class="v">~15<small>%</small></div>
+        <div class="k">Hộ phân loại tại nguồn</div>
+        <div class="d">Tỷ lệ hộ gia đình thực tế phân loại rác thành các nhóm theo quy định, dù nghĩa vụ đã có hiệu lực từ 01/01/2025.</div>
+        <span class="src">Tổng hợp đánh giá thực thi Luật Bảo vệ môi trường 2020, 2025.</span>
+      </div>
+      <div class="stat">
+        <div class="v">1.178 <small>bãi</small></div>
+        <div class="k">Bãi chôn lấp trên cả nước</div>
+        <div class="d">Trong đó chỉ 491 bãi hợp vệ sinh (41,7%); phần còn lại là bãi tạm, bãi lộ thiên hoặc không đạt chuẩn kỹ thuật.</div>
+        <span class="src">Số liệu quốc gia về cơ sở xử lý, 2025.</span>
+      </div>
+      <div class="stat">
+        <div class="v">1,8 <small>triệu tấn/năm</small></div>
+        <div class="k">Rác thải nhựa phát sinh</div>
+        <div class="d">Tỷ lệ được tái chế chỉ khoảng 27%; phần lớn bị chôn lấp, đốt lộ thiên hoặc thất thoát ra môi trường.</div>
+        <span class="src">Tổng hợp số liệu rác thải nhựa quốc gia, 2025.</span>
+      </div>
+      <div class="stat">
+        <div class="v">~15<small>%</small></div>
+        <div class="k">Đốt phát điện</div>
+        <div class="d">11 cơ sở đốt rác phát điện đang vận hành, công suất xử lý 10.432 tấn/ngày, tổng công suất điện 149,75 MW.</div>
+        <span class="src">Số liệu quốc gia về cơ sở đốt phát điện, 2025.</span>
+      </div>
+    </div>
+
+    <div class="callout" role="note">
+      <h3>Lưu ý: số liệu nông thôn chưa thống nhất giữa các nguồn — trình bày riêng, không gộp</h3>
+      <p>Hai nhóm số liệu về rác nông thôn hiện đang lưu hành cho kết quả khác nhau đáng kể. Trang này giữ nguyên cả hai và ghi rõ phạm vi của từng số, thay vì gộp thành một con số trung bình không có căn cứ:</p>
+      <div class="pair">
+        <div class="cell">
+          <div class="cv">33.147 tấn/ngày · thu gom 84,22%</div>
+          <div class="ck">Theo bảng cân đối phát sinh toàn quốc 2025: nông thôn chiếm 45,82% tổng lượng phát sinh 72.341 tấn/ngày, tỷ lệ thu gom bình quân 84,22%.</div>
+        </div>
+        <div class="cell">
+          <div class="cv">~31.500 tấn/ngày · thu gom 40–55%</div>
+          <div class="ck">Theo các khảo sát thực địa tại địa phương: lượng phát sinh khoảng 31.500 tấn/ngày và tỷ lệ thu gom thực tế chỉ đạt 40–55%, thấp hơn nhiều ở xã vùng sâu, vùng xa không có tuyến thu gom.</div>
+        </div>
+      </div>
+      <p style="margin-top:12px">Chênh lệch nhiều khả năng đến từ cách tính: số liệu tổng hợp tính cả phần rác được xử lý tại chỗ (đốt, chôn trong vườn, làm phân), còn khảo sát thực địa chỉ tính phần được đơn vị thu gom mang đi. Cần một hệ thống số liệu thống nhất — đây là một trong những lý do hệ thống này ra đời.</p>
+    </div>
+
+    <div class="callout" role="note">
+      <h3>Lưu ý: tỷ lệ chôn lấp và lượng rác nhựa cũng mâu thuẫn giữa các nguồn — trình bày riêng, không gộp</h3>
+      <p>Hai chỉ tiêu dưới đây có nhiều con số khác nhau đang lưu hành. Trang này giữ nguyên từng con số kèm nguồn của nó, không gộp thành một con số trung bình không có căn cứ:</p>
+      <div class="pair">
+        <div class="cell">
+          <div class="cv">Tỷ lệ chôn lấp toàn quốc</div>
+          <div class="ck">
+            <ul>
+              <li><b>59,32%</b> — Bộ Nông nghiệp và Môi trường, 30/6/2025.</li>
+              <li><b>Gần 60%</b> — VOV, cuối 2025.</li>
+              <li><b>48,89%</b> — Cục Môi trường, VietnamPlus 02/11/2026.</li>
+              <li><b>Khoảng 71%</b> — nhóm nghiên cứu ENTEC, 09/12/2026.</li>
+            </ul>
+            Các nguồn không nêu phương pháp tính (trên lượng phát sinh hay lượng đã thu gom; có tính tro xỉ/bã compost hay không) nên không thể xác định con số nào đúng.
+          </div>
+        </div>
+        <div class="cell">
+          <div class="cv">Rác thải nhựa phát sinh</div>
+          <div class="ck">
+            <ul>
+              <li><b>~1,8 triệu tấn/năm</b>, chỉ ~27% được tái chế, 0,28–0,73 triệu tấn/năm thải ra biển — Bộ Nông nghiệp và Môi trường, 2025.</li>
+              <li><b>5,64 triệu tấn/năm</b>, chỉ ~11% tái chế — Unilever dẫn báo cáo cuối 2025.</li>
+              <li><b>3,9 triệu tấn/năm</b>, ~33% tái chế — FILI, 2026.</li>
+            </ul>
+            Các nguồn khác nhau do phạm vi định nghĩa khác nhau; cần báo cáo gốc để đối chiếu.
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:12px">Cần Báo cáo hiện trạng môi trường quốc gia hoặc số liệu gốc của Cục Môi trường để đối chiếu phương pháp tính và phạm vi định nghĩa trước khi dùng bất kỳ con số nào trong hai chỉ tiêu trên cho quyết định chính sách.</p>
+      <span class="src">Bản nghiên cứu tổng hợp hệ thống chất thải rắn sinh hoạt Việt Nam, ngày tra cứu 10/12/2026.</span>
+    </div>
+  </section>
+
+  <!-- ================= 2. PHÁP LÝ ================= -->
+  <section class="block" id="phap-ly" aria-labelledby="h2-phaply">
+    <div class="sec-head"><span class="sec-no">MỤC 02</span><h2 id="h2-phaply">Khung pháp lý</h2></div>
+    <p class="sec-intro">Ba văn bản tạo thành xương sống pháp lý của hệ thống: luật khung năm 2020 đã có hiệu lực, nghị định về trách nhiệm mở rộng của nhà sản xuất (EPR) có hiệu lực năm 2026, và luật mới có hiệu lực năm 2027. Trạng thái công bố của từng văn bản được ghi rõ.</p>
+    <div class="law-grid">
+      <article class="law">
+        <span class="tag">ĐANG CÓ HIỆU LỰC</span>
+        <h3>Luật Bảo vệ môi trường 2020</h3>
+        <p>Quy định hộ gia đình phải phân loại chất thải rắn sinh hoạt tại nguồn thành 3 nhóm: chất thải có khả năng tái sử dụng, tái chế; chất thải thực phẩm; và chất thải rắn sinh hoạt khác. Giá dịch vụ thu gom được tính theo khối lượng hoặc thể tích rác đã phân loại.</p>
+        <p>Hộ không phân loại, không sử dụng bao bì đúng quy định bị phạt tiền từ <b>500.000 đến 1.000.000 đồng</b>.</p>
+        <div class="eff">Nghĩa vụ phân loại áp dụng từ: <b>01/01/2025</b></div>
+      </article>
+      <article class="law">
+        <span class="tag future">SẮP CÓ HIỆU LỰC</span>
+        <h3>Nghị định 110/2026 về EPR</h3>
+        <p>Quy định trách nhiệm mở rộng của nhà sản xuất, nhà nhập khẩu (EPR): tổ chức, cá nhân đưa bao bì và sản phẩm ra thị trường phải có trách nhiệm thu hồi, tái chế hoặc đóng góp tài chính cho hoạt động xử lý chất thải — trong đó có ắc quy, bao bì và nhựa.</p>
+        <p>Đây là căn cứ để hệ thống hỗ trợ doanh nghiệp kê khai, theo dõi tỷ lệ tái chế bắt buộc và minh chứng hoàn thành nghĩa vụ EPR.</p>
+        <div class="eff">Hiệu lực: <b>25/5/2026</b></div>
+      </article>
+      <article class="law">
+        <span class="tag future">SẮP CÓ HIỆU LỰC</span>
+        <h3>Luật 46/2026/QH16</h3>
+        <p>Văn bản luật mới của Quốc hội khóa 16 liên quan đến lĩnh vực môi trường và quản lý chất thải, dự kiến tạo thêm căn cứ cho việc tổ chức lại dịch vụ thu gom, xử lý theo hướng thống nhất trên phạm vi cả nước.</p>
+        <p><b>Lưu ý trạng thái:</b> tính đến ngày 07/12/2026, văn bản này <b>chưa có trên Công báo</b>; nội dung chi tiết cần đối chiếu lại khi văn bản được công bố chính thức.</p>
+        <div class="eff">Hiệu lực dự kiến: <b>01/3/2027</b></div>
+      </article>
+    </div>
+    <p class="note-line">Hệ thống được thiết kế bám theo các mốc hiệu lực trên: phân loại 3 nhóm đã là nghĩa vụ hiện hành; module EPR cho doanh nghiệp sẵn sàng trước mốc 25/5/2026; các quy định của Luật 46/2026/QH16 sẽ được cập nhật sau khi văn bản xuất hiện trên Công báo.</p>
+  </section>
+
+  <!-- ================= 3. VẤN ĐỀ TỒN ĐỌNG ================= -->
+  <section class="block" id="van-de" aria-labelledby="h2-vande">
+    <div class="sec-head"><span class="sec-no">MỤC 03</span><h2 id="h2-vande">10 vấn đề tồn đọng &amp; tính năng giải quyết tương ứng</h2></div>
+    <p class="sec-intro">Mỗi vấn đề dưới đây đều có bằng chứng từ số liệu và thực tế vận hành năm 2025, và được đối chiếu trực tiếp với tính năng của hệ thống được xây để xử lý nó. Đây là bản đồ "vấn đề → giải pháp" của toàn bộ hệ thống.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:4%">#</th><th style="width:22%">Vấn đề tồn đọng</th><th style="width:37%">Bằng chứng</th><th style="width:37%">Tính năng giải quyết trong hệ thống</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num" data-label="#">1</td>
+            <td class="prob-name" data-label="Vấn đề">Không có kênh đăng ký / dừng / chuyển thu gom thống nhất</td>
+            <td data-label="Bằng chứng">Người dân muốn đăng ký thu gom, báo dừng khi chuyển nhà hoặc chuyển địa chỉ mới phải tự tìm tới UBND phường, tổ dân phố hoặc gọi điện cho đơn vị thu gom; không có một đầu mối chung, không có mã hồ sơ để tra cứu tiến độ.</td>
+            <td data-label="Tính năng giải quyết"><span class="feat-link">Cổng đăng ký một cửa</span> (trang /dangky): 5 thao tác — đăng ký mới, báo dừng, tạm ngưng, chuyển địa chỉ, đổi loại thùng — đều có mã hồ sơ và trạng thái xử lý công khai.</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="#">2</td>
+            <td class="prob-name" data-label="Vấn đề">Phí thu gom loạn giá, thiếu minh bạch</td>
+            <td data-label="Bằng chứng">Mức phí giữa các địa phương và ngay trong cùng một địa phương chênh nhau lớn; người dân không tra cứu được căn cứ quyết định giá của địa phương mình, nhiều nơi vẫn thu khoán theo hộ bất kể lượng rác thực tế.</td>
+            <td data-label="Tính năng giải quyết"><span class="feat-link">Tra cứu phí &amp; lịch công khai</span> (trang /phi-lich): phí theo từng địa phương kèm số quyết định giá làm căn cứ; lộ trình chuyển sang phí theo cân thực tế qua sổ rác điện tử.</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="#">3</td>
+            <td class="prob-name" data-label="Vấn đề">Khiếu nại chậm, không ai chịu trách nhiệm rõ ràng</td>
+            <td data-label="Bằng chứng">Phản ánh rác không được lấy, đổ trộm, bãi rác tự phát thường mất 2–5 ngày mới có phản hồi, nhiều trường hợp không được xử lý vì không rõ thuộc trách nhiệm của phường, đơn vị thu gom hay đơn vị xử lý.</td>
+            <td data-label="Tính năng giải quyết"><span class="feat-link">Khiếu nại có hạn xử lý công khai</span> (trang /khieunai): mỗi phiếu có mã tra cứu, đơn vị tiếp nhận được xác định theo địa bàn và loại việc, quá hạn tự động leo thang lên cấp quản trị.</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="#">4</td>
+            <td class="prob-name" data-label="Vấn đề">Rác nông thôn bị bỏ lại phía sau</td>
+            <td data-label="Bằng chứng">Nông thôn phát sinh ~31.500–33.147 tấn/ngày nhưng tỷ lệ thu gom theo khảo sát thực địa chỉ 40–55%; nhiều xã không có tuyến thu gom, rác bị đốt lộ thiên hoặc đổ ra kênh rạch, ven đường.</td>
+            <td data-label="Tính năng giải quyết"><span class="feat-link">Module nông thôn</span> (trang /nongthon): đăng ký theo thôn/xóm, điểm tập kết chung, lịch xe lưu động theo tuyến và hỗ trợ mô hình hợp tác xã thu gom.</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="#">5</td>
+            <td class="prob-name" data-label="Vấn đề">Chất thải nguy hại hộ gia đình không có đường đi</td>
+            <td data-label="Bằng chứng">Pin, bóng đèn huỳnh quang, thuốc hết hạn, hóa chất gia dụng bị bỏ chung vào rác sinh hoạt vì điểm thu hồi quá ít và người dân không biết lịch thu; nguy cơ ô nhiễm chì, thủy ngân từ khâu thu gom.</td>
+            <td data-label="Tính năng giải quyết"><span class="feat-link">Đặt lịch lấy chất thải nguy hại tận nhà</span> (trang /nguyhai): đăng ký theo hộ, gom theo đợt định kỳ, có chứng từ bàn giao cho đơn vị xử lý được cấp phép.</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="#">6</td>
+            <td class="prob-name" data-label="Vấn đề">Rác cồng kềnh bị vứt bừa bãi</td>
+            <td data-label="Bằng chứng">Giường tủ, nệm, thiết bị điện tử hỏng không thuộc tuyến thu gom thường ngày nên bị vứt ở vỉa hè, bãi đất trống; đây là nguồn gốc của phần lớn bãi rác tự phát trong đô thị.</td>
+            <td data-label="Tính năng giải quyết"><span class="feat-link">Đặt lịch thu rác cồng kềnh theo hẹn</span>: người dân khai báo loại đồ, kích thước, ảnh chụp; đơn vị thu gom báo phí minh bạch trước và đến lấy đúng lịch hẹn.</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="#">7</td>
+            <td class="prob-name" data-label="Vấn đề">Lực lượng ve chai phi chính thức bị đứng ngoài hệ thống</td>
+            <td data-label="Bằng chứng">Hàng chục nghìn người thu mua phế liệu tự do đang gánh phần lớn hoạt động thu hồi vật liệu tái chế, nhưng không được ghi nhận, không có giá tham chiếu và không được kết nối với doanh nghiệp tái chế chính thức.</td>
+            <td data-label="Tính năng giải quyết"><span class="feat-link">Sàn đối tác ve chai</span>: đăng ký hành nghề tự nguyện, bảng giá thu mua tham chiếu công khai theo loại vật liệu, kết nối trực tiếp với cơ sở tái chế có nhu cầu nguyên liệu.</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="#">8</td>
+            <td class="prob-name" data-label="Vấn đề">Trạm trung chuyển và bãi xử lý quá tải, thiếu dữ liệu cảnh báo</td>
+            <td data-label="Bằng chứng">Chỉ 491/1.178 bãi chôn lấp hợp vệ sinh (41,7%); nhiều bãi và trạm trung chuyển vận hành vượt công suất thiết kế nhưng số liệu khối lượng ra vào không được tổng hợp theo thời gian thực để cảnh báo sớm.</td>
+            <td data-label="Tính năng giải quyết"><span class="feat-link">Số liệu khối lượng theo thời gian thực cho quản trị</span> (trang /quanly và /donvithugom): cân điện tử tại trạm/bãi đồng bộ về hệ thống, cảnh báo khi sản lượng vượt ngưỡng công suất.</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="#">9</td>
+            <td class="prob-name" data-label="Vấn đề">Doanh nghiệp lúng túng trước nghĩa vụ EPR</td>
+            <td data-label="Bằng chứng">Nghị định 110/2026 về EPR có hiệu lực từ 25/5/2026 nhưng nhiều doanh nghiệp sản xuất, nhập khẩu chưa rõ mình thuộc diện nào, tỷ lệ tái chế bắt buộc bao nhiêu và minh chứng hoàn thành nghĩa vụ nộp ở đâu.</td>
+            <td data-label="Tính năng giải quyết"><span class="feat-link">Module doanh nghiệp &amp; EPR</span> (trang /doanhnghiep): tra cứu diện áp dụng theo ngành hàng, kê khai trực tuyến, theo dõi tỷ lệ tái chế và xuất minh chứng hoàn thành nghĩa vụ.</td>
+          </tr>
+          <tr>
+            <td class="num" data-label="#">10</td>
+            <td class="prob-name" data-label="Vấn đề">Phân loại tại nguồn chậm dù đã là nghĩa vụ bắt buộc</td>
+            <td data-label="Bằng chứng">Nghĩa vụ phân loại 3 nhóm có hiệu lực từ 01/01/2025 kèm chế tài phạt 500.000–1.000.000 đồng, nhưng mới ~15% hộ thực hiện; người dân không biết đồ vật cụ thể bỏ vào nhóm nào, và rác đã phân loại vẫn bị trộn khi thu gom.</td>
+            <td data-label="Tính năng giải quyết"><span class="feat-link">Tra cứu phân loại theo tên đồ vật + tích điểm phân loại đúng</span>: gõ tên đồ vật là biết bỏ thùng nào; công nhân quét mã QR khi thu gom để ghi nhận hộ phân loại đúng và cộng điểm đổi quà.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src" style="margin-top:12px">Tổng hợp từ bản nghiên cứu hệ thống chất thải rắn sinh hoạt Việt Nam, 10/12/2026; số liệu nền: thống kê quốc gia 2025.</p>
+  </section>
+
+  <!-- ================= 4. GIẢI PHÁP THẾ GIỚI & VN ================= -->
+  <section class="block" id="giai-phap-co-san" aria-labelledby="h2-gpcs">
+    <div class="sec-head"><span class="sec-no">MỤC 04</span><h2 id="h2-gpcs">Giải pháp đã có trên thế giới và ở Việt Nam</h2></div>
+    <p class="sec-intro">Chín giải pháp dưới đây đã được kiểm chứng ở các nước đi trước. Cột trạng thái cho thấy giải pháp đã tồn tại hay chưa tại Việt Nam — khoảng trống giữa hai cột chính là lý do hệ thống này được xây dựng.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:24%">Giải pháp</th><th style="width:30%">Trên thế giới</th><th style="width:14%">Việt Nam</th><th>Ghi chú</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="prob-name" data-label="Giải pháp">Mã QR / sổ rác điện tử theo hộ</td>
+            <td data-label="Trên thế giới"><span class="badge yes">ĐÃ CÓ</span> Hàn Quốc, Singapore gắn mã định danh cho hộ/túi rác để truy vết khối lượng và chất lượng phân loại.</td>
+            <td data-label="Việt Nam"><span class="badge no">CHƯA CÓ</span></td>
+            <td data-label="Ghi chú">Chưa có hệ thống sổ rác điện tử thống nhất cấp quốc gia; hệ thống này triển khai mã QR quét được cho từng hộ.</td>
+          </tr>
+          <tr>
+            <td class="prob-name" data-label="Giải pháp">Phí thu gom theo khối lượng (PAYT)</td>
+            <td data-label="Trên thế giới"><span class="badge yes">ĐÃ CÓ</span> Hàn Quốc áp dụng túi rác chuẩn tính theo thể tích từ năm 1995; nhiều thành phố EU cân rác theo hộ.</td>
+            <td data-label="Việt Nam"><span class="badge no">CHƯA CÓ</span></td>
+            <td data-label="Ghi chú">Việt Nam vẫn thu khoán theo hộ/tháng; Luật BVMT 2020 đã mở đường tính phí theo khối lượng nhưng chưa có hạ tầng cân đo theo hộ.</td>
+          </tr>
+          <tr>
+            <td class="prob-name" data-label="Giải pháp">Tích điểm đổi thưởng khi phân loại đúng</td>
+            <td data-label="Trên thế giới"><span class="badge yes">ĐÃ CÓ</span> Nhật Bản, Hàn Quốc và nhiều thành phố châu Âu dùng điểm thưởng, hoàn tiền đặt cọc bao bì.</td>
+            <td data-label="Việt Nam"><span class="badge part">CÓ MỘT PHẦN</span></td>
+            <td data-label="Ghi chú">Một số ứng dụng và chương trình đổi rác lấy quà hoạt động rải rác theo dự án; chưa gắn với dữ liệu thu gom thực tế của từng hộ.</td>
+          </tr>
+          <tr>
+            <td class="prob-name" data-label="Giải pháp">Sàn kết nối lực lượng thu mua phế liệu</td>
+            <td data-label="Trên thế giới"><span class="badge yes">ĐÃ CÓ</span> Ấn Độ, Brazil có nền tảng số kết nối người thu gom tự do với cơ sở tái chế và công khai giá.</td>
+            <td data-label="Việt Nam"><span class="badge no">CHƯA CÓ</span></td>
+            <td data-label="Ghi chú">Ve chai tại Việt Nam vẫn giao dịch hoàn toàn tự phát, không giá tham chiếu, không ghi nhận sản lượng thu hồi.</td>
+          </tr>
+          <tr>
+            <td class="prob-name" data-label="Giải pháp">Trách nhiệm mở rộng của nhà sản xuất (EPR)</td>
+            <td data-label="Trên thế giới"><span class="badge yes">ĐÃ CÓ</span> EU, Nhật Bản, Hàn Quốc vận hành EPR cho bao bì, điện tử, ắc quy từ nhiều thập kỷ.</td>
+            <td data-label="Việt Nam"><span class="badge part">CÓ KHUNG PHÁP LÝ</span></td>
+            <td data-label="Ghi chú">Nghị định 110/2026 về EPR có hiệu lực 25/5/2026; khâu kê khai và minh chứng của doanh nghiệp còn thiếu công cụ số thống nhất.</td>
+          </tr>
+          <tr>
+            <td class="prob-name" data-label="Giải pháp">Bản đồ bãi rác tự phát do cộng đồng báo cáo</td>
+            <td data-label="Trên thế giới"><span class="badge yes">ĐÃ CÓ</span> Nhiều thành phố dùng bản đồ mở để người dân ghim điểm đổ trộm, cơ quan xử lý theo mức độ ưu tiên.</td>
+            <td data-label="Việt Nam"><span class="badge no">CHƯA CÓ</span></td>
+            <td data-label="Ghi chú">Phản ánh hiện nay qua đường dây nóng và mạng xã hội, không thành dữ liệu bản đồ để điều phối dọn dẹp và truy vết.</td>
+          </tr>
+          <tr>
+            <td class="prob-name" data-label="Giải pháp">Xe thu gom lưu động cho nông thôn</td>
+            <td data-label="Trên thế giới"><span class="badge yes">ĐÃ CÓ</span> Mô hình tuyến xe lưu động theo lịch cố định cho vùng dân cư phân tán phổ biến ở Nhật Bản và châu Âu.</td>
+            <td data-label="Việt Nam"><span class="badge no">CHƯA CÓ HỆ THỐNG</span></td>
+            <td data-label="Ghi chú">Một số địa phương tự tổ chức điểm tập kết nhưng không có lịch tuyến công khai và đăng ký theo thôn/xóm trên nền tảng chung.</td>
+          </tr>
+          <tr>
+            <td class="prob-name" data-label="Giải pháp">Ứng dụng tra cứu phân loại theo đồ vật</td>
+            <td data-label="Trên thế giới"><span class="badge yes">ĐÃ CÓ</span> Các thành phố lớn đều có cơ sở dữ liệu "đồ vật này bỏ thùng nào" tra cứu theo tên và mã vạch.</td>
+            <td data-label="Việt Nam"><span class="badge part">CÓ MỘT PHẦN</span></td>
+            <td data-label="Ghi chú">Tài liệu hướng dẫn phân loại còn dạng tờ rơi và trang tin rời rạc theo từng địa phương, không tra cứu được theo tên đồ vật cụ thể.</td>
+          </tr>
+          <tr>
+            <td class="prob-name" data-label="Giải pháp">Đốt phát điện, compost và tái chế nhựa quy mô lớn</td>
+            <td data-label="Trên thế giới"><span class="badge yes">ĐÃ CÓ</span> Là trụ cột xử lý chính tại Nhật Bản, Singapore và Bắc Âu, với tỷ lệ chôn lấp dưới 10%.</td>
+            <td data-label="Việt Nam"><span class="badge part">CÓ MỘT PHẦN</span></td>
+            <td data-label="Ghi chú">Đốt phát điện mới ~15% (11 cơ sở, 10.432 tấn/ngày, 149,75 MW); tái chế nhựa ~27% của 1,8 triệu tấn/năm; compost còn nhỏ lẻ.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src" style="margin-top:12px">Đối chiếu thực hành quốc tế (UNEP, Ngân hàng Thế giới) và hiện trạng Việt Nam, 2025–2026.</p>
+  </section>
+
+  <!-- ================= 5. TÍNH NĂNG MỚI ================= -->
+  <section class="block" id="tinh-nang-moi" aria-labelledby="h2-tnm">
+    <div class="sec-head"><span class="sec-no">MỤC 05</span><h2 id="h2-tnm">8 tính năng mới của hệ thống</h2></div>
+    <p class="sec-intro">Tám tính năng dưới đây chưa từng tồn tại dưới dạng một hệ thống thống nhất tại Việt Nam. Chúng được thiết kế để khép kín vòng đời của rác: từ lúc hộ dân đăng ký dịch vụ, phân loại và giao rác, cho tới khi đơn vị quản lý xuất báo cáo định kỳ.</p>
+    <div class="feat-grid">
+      <div class="feat"><div class="n">1</div><div>
+        <h3>Sổ rác điện tử quét mã QR từng hộ<span class="new-tag">MỚI</span></h3>
+        <p>Mỗi hộ có một mã QR định danh. Công nhân quét mã khi thu gom để ghi nhận khối lượng, tình trạng phân loại và thời gian lấy rác — tạo ra dữ liệu thật cho tính phí, tích điểm và báo cáo.</p>
+      </div></div>
+      <div class="feat"><div class="n">2</div><div>
+        <h3>Phí thu gom theo cân thực tế<span class="new-tag">MỚI</span></h3>
+        <p>Thay cho thu khoán theo hộ: phí tính trên khối lượng rác còn lại thực tế của từng hộ. Hộ phân loại tốt, rác còn lại ít thì trả ít hơn — cơ chế kinh tế trực tiếp thúc đẩy phân loại tại nguồn.</p>
+      </div></div>
+      <div class="feat"><div class="n">3</div><div>
+        <h3>Tích điểm phân loại đúng<span class="new-tag">MỚI</span></h3>
+        <p>Mỗi lượt thu gom được quét QR và chấm "phân loại đúng" cộng điểm xanh cho hộ. Điểm đổi được quà, giảm phí dịch vụ hoặc quy đổi tại các đối tác — ghi nhận dựa trên dữ liệu thu gom thật, không tự khai.</p>
+      </div></div>
+      <div class="feat"><div class="n">4</div><div>
+        <h3>Đăng ký một cửa — 5 thao tác<span class="new-tag">MỚI</span></h3>
+        <p>Đăng ký mới, báo dừng, tạm ngưng, chuyển địa chỉ và đổi loại thùng trên cùng một cổng, có mã hồ sơ tra cứu được. Đây là khâu người dân bức xúc nhất trước đây vì không có đầu mối thống nhất.</p>
+      </div></div>
+      <div class="feat"><div class="n">5</div><div>
+        <h3>Sàn đối tác ve chai chính thức<span class="new-tag">MỚI</span></h3>
+        <p>Đưa lực lượng thu mua phế liệu tự do vào hệ thống: đăng ký hành nghề, giá thu mua tham chiếu công khai theo loại vật liệu, kết nối với cơ sở tái chế — sản lượng thu hồi lần đầu được ghi nhận vào số liệu quốc gia.</p>
+      </div></div>
+      <div class="feat"><div class="n">6</div><div>
+        <h3>Bản đồ bãi rác tự phát cộng đồng<span class="new-tag">MỚI</span></h3>
+        <p>Người dân ghim điểm đổ trộm, bãi rác tự phát kèm ảnh và vị trí. Đơn vị quản lý xử lý theo mức độ ưu tiên trên bản đồ chung, và điểm đã dọn được cộng đồng xác nhận lại — chấm dứt tình trạng phản ánh rơi vào im lặng.</p>
+      </div></div>
+      <div class="feat"><div class="n">7</div><div>
+        <h3>Xe lưu động &amp; điểm hẹn chất thải nguy hại nông thôn<span class="new-tag">MỚI</span></h3>
+        <p>Lịch tuyến xe lưu động công khai theo thôn/xóm cho vùng chưa có thu gom thường xuyên, kết hợp điểm hẹn định kỳ thu pin, bóng đèn, thuốc hết hạn — đưa dịch vụ về tận nơi tỷ lệ thu gom đang chỉ 40–55%.</p>
+      </div></div>
+      <div class="feat"><div class="n">8</div><div>
+        <h3>Báo cáo định kỳ tự động cho đơn vị quản lý<span class="new-tag">MỚI</span></h3>
+        <p>Trung tâm báo cáo xuất báo cáo theo tuần hoặc theo tháng, lọc theo từng loại rác (tái chế, thực phẩm, còn lại, nguy hại) và theo địa phương, đúng mẫu hành chính có số báo cáo, kỳ báo cáo và so sánh kỳ trước — từ chính dữ liệu QR và cân điện tử của hệ thống.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ================= 6. KỊCH BẢN 2030 ================= -->
+  <section class="block" id="kich-ban" aria-labelledby="h2-kb">
+    <div class="sec-head"><span class="sec-no">MỤC 06</span><h2 id="h2-kb">Kịch bản tương lai tới năm 2030</h2></div>
+    <p class="sec-intro">Ba kịch bản dưới đây định lượng hệ quả của ba mức độ hành động khác nhau trong giai đoạn 2026–2030, lấy mốc phát sinh năm 2025 là 72.341 tấn/ngày làm gốc. Chọn từng kịch bản để xem chi tiết.</p>
+
+    <div class="scen-tabs" role="tablist" aria-label="Chọn kịch bản 2030">
+      <button role="tab" id="tab-a" aria-selected="true" aria-controls="panel-a" data-scen="a">A · Không làm gì</button>
+      <button role="tab" id="tab-b" aria-selected="false" aria-controls="panel-b" data-scen="b">B · Làm một nửa</button>
+      <button role="tab" id="tab-c" aria-selected="false" aria-controls="panel-c" data-scen="c">C · Kinh tế tuần hoàn</button>
+    </div>
+
+    <div class="scen-panel" role="tabpanel" id="panel-a" aria-labelledby="tab-a">
+      <h3>Kịch bản A — Không làm gì thêm</h3>
+      <p class="desc">Giữ nguyên cách vận hành hiện nay: thu khoán, phân loại tự phát, chôn lấp là chính. Lượng rác tăng theo dân số và tiêu dùng, trong khi quỹ đất chôn lấp tại các đô thị lớn cạn dần và chi phí vận chuyển xa tăng theo từng năm.</p>
+      <div class="scen-nums">
+        <div class="scen-num"><div class="v">~84.000 <small>tấn/ngày</small></div><div class="k">Phát sinh năm 2030 (+16% so với 2025)</div><div class="meter bad"><i style="width:92%"></i></div></div>
+        <div class="scen-num"><div class="v">~80<small>%</small></div><div class="k">Tỷ lệ chôn lấp — gần như không cải thiện</div><div class="meter bad"><i style="width:80%"></i></div></div>
+        <div class="scen-num"><div class="v">~15<small>%</small></div><div class="k">Hộ phân loại tại nguồn — đứng yên</div><div class="meter bad"><i style="width:15%"></i></div></div>
+        <div class="scen-num"><div class="v">~31.000 <small>tỷ đồng/năm</small></div><div class="k">Chi phí thu gom – vận chuyển – xử lý toàn hệ thống, tăng chủ yếu do khối lượng và quãng đường chôn lấp xa hơn</div></div>
+      </div>
+    </div>
+
+    <div class="scen-panel" role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>
+      <h3>Kịch bản B — Làm một nửa</h3>
+      <p class="desc">Triển khai đăng ký một cửa, tra cứu phí và khiếu nại có hạn xử lý trên toàn quốc, nhưng chưa áp dụng phí theo cân và tích điểm diện rộng. Phân loại cải thiện nhờ truyền thông và chế tài, song thiếu động lực kinh tế nên chững lại ở mức trung bình.</p>
+      <div class="scen-nums">
+        <div class="scen-num"><div class="v">~79.000 <small>tấn/ngày</small></div><div class="k">Phát sinh năm 2030 (+9% so với 2025)</div><div class="meter warn"><i style="width:72%"></i></div></div>
+        <div class="scen-num"><div class="v">~60<small>%</small></div><div class="k">Tỷ lệ chôn lấp — giảm nhờ thêm cơ sở đốt phát điện và compost</div><div class="meter warn"><i style="width:60%"></i></div></div>
+        <div class="scen-num"><div class="v">~35<small>%</small></div><div class="k">Hộ phân loại tại nguồn</div><div class="meter warn"><i style="width:35%"></i></div></div>
+        <div class="scen-num"><div class="v">~27.500 <small>tỷ đồng/năm</small></div><div class="k">Chi phí vận hành hệ thống/năm — thấp hơn kịch bản A nhờ giảm khối lượng chôn lấp, dù phải đầu tư nền tảng số ban đầu</div></div>
+      </div>
+    </div>
+
+    <div class="scen-panel" role="tabpanel" id="panel-c" aria-labelledby="tab-c" hidden>
+      <h3>Kịch bản C — Kinh tế tuần hoàn</h3>
+      <p class="desc">Triển khai đầy đủ: sổ rác QR, phí theo cân, tích điểm, sàn ve chai, EPR vận hành thực chất từ 2026 và xe lưu động phủ nông thôn. Bao bì khó tái chế bị EPR đẩy ra khỏi thị trường, vật liệu quay vòng trong nước thay vì chôn lấp.</p>
+      <div class="scen-nums">
+        <div class="scen-num"><div class="v">~74.000 <small>tấn/ngày</small></div><div class="k">Phát sinh năm 2030 (+2% — tăng trưởng gần như bị chặn bởi giảm rác tại nguồn)</div><div class="meter"><i style="width:34%"></i></div></div>
+        <div class="scen-num"><div class="v">~35<small>%</small></div><div class="k">Tỷ lệ chôn lấp; tái chế đạt ~45%, đốt phát điện ~25%</div><div class="meter"><i style="width:35%"></i></div></div>
+        <div class="scen-num"><div class="v">~65<small>%</small></div><div class="k">Hộ phân loại tại nguồn</div><div class="meter"><i style="width:65%"></i></div></div>
+        <div class="scen-num"><div class="v">~24.000 <small>tỷ đồng/năm</small></div><div class="k">Chi phí vận hành ròng/năm sau khi trừ nguồn thu từ vật liệu tái chế và đóng góp EPR của nhà sản xuất</div></div>
+      </div>
+    </div>
+
+    <div class="disclaimer"><b>Tính chất của kịch bản:</b> Cả ba kịch bản trên là <b>kịch bản minh họa được xây dựng từ dữ liệu mẫu</b> của bản nghiên cứu ngày 10/12/2026, dùng để hình dung quy mô hệ quả của từng lựa chọn chính sách. Chúng không phải dự báo chính thức của cơ quan nhà nước và không thay thế đánh giá tác động theo quy định.</div>
+  </section>
+<section class="band-dark">
+  <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
+  <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="../dangky/">Đăng ký dịch vụ</a>
+    <a class="btn btn-outline" href="../khieunai/">Gửi khiếu nại</a>
+  </div>
+</section>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><h3>Quản lý chất thải rắn sinh hoạt</h3>
+      <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt.</p>
+      <p class="small">Số liệu 2025: Cục Môi trường — Bộ Nông nghiệp và Môi trường.</p></div>
+    <div><h3>Đơn vị quản lý hệ thống</h3>
+      <p>Cục Môi trường, Bộ Nông nghiệp và Môi trường (thông tin minh họa cho bản demo).<br>
+      Địa chỉ (mẫu): Số 10 Tôn Thất Thuyết, Nam Từ Liêm, Hà Nội.</p></div>
+    <div><h3>Liên hệ</h3>
+      <p>Đường dây (mẫu): 1900 0000<br>Email: hotro@ctrsinhhoat.vn<br>07:30–17:00, thứ 2–thứ 6<br><a href="../khieunai/">Gửi khiếu nại trực tuyến →</a></p></div>
+    <div><h3>Các trang con</h3>
+      <p><a href="../nguoidan/">Người dân</a> · <a href="../dangky/">Đăng ký</a> · <a href="../phi-lich/">Phí &amp; lịch</a><br>
+      <a href="../khieunai/">Khiếu nại</a> · <a href="../nguyhai/">Nguy hại</a> · <a href="../nongthon/">Nông thôn</a><br>
+      <a href="../doanhnghiep/">Doanh nghiệp</a> · <a href="../quanly/">Quản lý</a> · <a href="../donvithugom/">Đơn vị thu gom</a><br>
+      <a href="../baocao/">Báo cáo</a> · <a href="./">Giải pháp</a></p></div>
+  </div>
+  <p class="footer-sources">Nguồn số liệu: Cục Môi trường — Bộ Nông nghiệp và Môi trường (2025); Báo cáo giám sát của Quốc hội (2025); TGM Research (2025). Số liệu vận hành trong bản demo là dữ liệu mẫu.</p>
+  <div class="bottom">
+    © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
+    Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
+    Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
+  </div>
+</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+(function () {
+  /* Tab kịch bản 2030 — giữ nguyên hành vi của bản gốc (bấm chuột +
+     phím mũi tên trái/phải, chỉ hiện một panel tại một thời điểm). */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.scen-tabs [role="tab"]'));
+  var panels = { a: document.getElementById('panel-a'), b: document.getElementById('panel-b'), c: document.getElementById('panel-c') };
+  function select(tab) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== tab.getAttribute('data-scen'); });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      if (j !== null) { e.preventDefault(); tabs[j].focus(); select(tabs[j]); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
