@@ -1,1 +1,594 @@
-<!-- placeholder -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Khiếu nại, phản ánh | Quản lý chất thải rắn sinh hoạt</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}
+.stat-grid .stat{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.stat-grid .stat .num{font-size:1.7em;font-weight:800;line-height:1.1}
+.stat-grid .stat .lbl{color:var(--muted);font-size:.92em;margin-top:4px}
+.stat-grid .stat.alert .num{color:var(--red)}
+.field{margin-bottom:14px}
+.field .err{display:none;color:var(--red);font-size:.88em;font-weight:600;margin-top:4px}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red);outline:2px solid #f3c1bd}
+.field.invalid .err{display:block}
+.success-box{display:none;margin-top:16px;background:#dff2e3;border:1px solid #9ed2ab;border-radius:10px;padding:14px 16px}
+.success-box.show{display:block}
+.success-box .big-code{font-size:1.25em;font-weight:800}
+.lookup-result{display:none;margin-top:14px;border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--card2)}
+.lookup-result.show{display:block}
+.lookup-result dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px}
+.lookup-result dt{color:var(--muted);font-size:.9em}
+.lookup-result dd{margin:0;font-weight:600}
+.notfound{color:var(--red);font-weight:600}
+.bar{height:9px;border-radius:99px;background:var(--border);overflow:hidden;min-width:110px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.bar i.low{background:var(--red)}
+.bar i.mid{background:#d97706}
+.dump-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dump{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.dump h3{margin:8px 0 4px;font-size:1em}
+.dump p{margin:0 0 6px;color:var(--muted);font-size:.93em}
+.dump .meta{font-size:.9em;display:grid;gap:2px;margin-top:8px}
+.dsteps{display:flex;gap:0;margin:12px 0 4px;padding:0}
+.dsteps li{list-style:none;flex:1;text-align:center;font-size:.72em;color:var(--muted);position:relative;padding-top:16px}
+.dsteps li::before{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:var(--border);border:2px solid #fff;z-index:1}
+.dsteps li::after{content:"";position:absolute;top:9px;left:calc(-50% + 8px);width:calc(100% - 16px);height:2px;background:var(--border)}
+.dsteps li:first-child::after{display:none}
+.dsteps li.on{color:var(--green);font-weight:700}
+.dsteps li.on::before{background:var(--green)}
+.dsteps li.passed::before{background:var(--green)}
+.dsteps li.passed::after,.dsteps li.on::after{background:var(--green)}
+.photo-preview{display:none;margin-top:8px}
+.photo-preview img{max-width:100%;max-height:180px;border-radius:8px;border:1px solid var(--border)}
+.remain{font-size:.85em;color:var(--muted);display:block;margin-top:3px}
+.remain.over{color:var(--red);font-weight:700}
+@media(max-width:760px){
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .dump-list{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="utilbar"><div class="wrap">
+  <span>Cổng thông tin quốc gia · Quản lý chất thải rắn sinh hoạt Việt Nam</span>
+  <span>Đường dây hỗ trợ (mẫu): 1900 0000 &nbsp; <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
+</div></div>
+<header class="site-header"><div class="wrap">
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0b4634"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
+    <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
+    <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
+  </div>
+  <div class="header-actions">
+    <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
+    <a class="btn btn-ghost" href="../nguoidan/#lich-thu-gom">Tra cứu theo địa chỉ</a>
+    <a class="btn btn-primary" href="../dangky/"><span class="cta-full">Đăng ký dịch vụ</span><span class="cta-short">Đăng ký</span></a>
+  </div>
+</div>
+<nav class="mainnav"><div class="wrap"><ul>
+  <li><a href=".././">Trang chủ</a></li>
+  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" class="current-parent">Người dân <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu">
+      <li><a href="../nguoidan/">Người dân</a></li>
+      <li><a href="../dangky/">Đăng ký một cửa</a></li>
+      <li><a href="../phi-lich/">Phí & lịch thu gom</a></li>
+      <li><a href="../khieunai/" class="current">Khiếu nại & phản ánh</a></li>
+    </ul></li>
+  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu">
+      <li><a href="../nguyhai/">Chất thải nguy hại & rác cồng kềnh</a></li>
+      <li><a href="../nongthon/">Nông thôn</a></li>
+      <li><a href="../doanhnghiep/">Doanh nghiệp</a></li>
+    </ul></li>
+  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu">
+      <li><a href="../quanly/">Quản trị tỉnh/xã</a></li>
+      <li><a href="../donvithugom/">Đơn vị thu gom</a></li>
+      <li><a href="../baocao/">Trung tâm báo cáo</a></li>
+    </ul></li>
+  <li><a href="../giaiphap/">Giải pháp tổng thể</a></li>
+</ul></div></nav></header>
+<main>
+<section class="hero hero-sub hero-home">
+  <div class="wrap">
+    <p class="hero-eyebrow">Khiếu nại · Phản ánh</p>
+    <h1 class="hero-title">Phản ánh của bạn được xử lý <em>đúng hạn</em>, công khai</h1>
+    <p class="hero-lede">Gửi phản ánh về việc thu gom rác thải sinh hoạt — xe không đến thu, rác ùn ứ, mùi hôi, điểm tập kết bẩn, hành vi đổ trộm — nhận mã theo dõi ngay khi gửi và tự tra cứu tiến độ xử lý. Mọi phản ánh đều có hạn xử lý công khai và được cảnh báo tự động khi quá hạn.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#gui-khieu-nai">Gửi khiếu nại</a>
+      <a class="btn btn-outline" href="#so-khieu-nai">Xem sổ phản ánh</a>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="crumb"><span><a href="../">Trang chủ</a> › Khiếu nại, phản ánh</span></div>
+  <p class="muted small"><b>Lưu ý:</b> Đây là trang demo. Toàn bộ hồ sơ, số liệu và hạn xử lý trên trang là <b>dữ liệu mẫu</b> phục vụ trình diễn, chưa phải quy định pháp luật và không kết nối hệ thống thật. Dữ liệu bạn nhập chỉ lưu trong phiên trình duyệt này.</p>
+
+  <div class="stat-grid" id="statStrip" aria-label="Số liệu tổng quan (dữ liệu mẫu)"></div>
+
+  <section class="card" id="han-xu-ly">
+    <h2>Hạn xử lý công khai theo loại phản ánh</h2>
+    <p class="muted small">Hạn mẫu đề xuất dùng trong bản demo — chưa phải quy định pháp luật.</p>
+    <div class="table-wrap"><table class="tbl">
+      <thead><tr><th>Loại phản ánh</th><th>Hạn xử lý</th><th>Cách tính &amp; cảnh báo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Xe không đến thu gom / rác ùn ứ không được thu</strong></td><td><strong>24 giờ</strong></td><td>Tính từ thời điểm hệ thống ghi nhận phản ánh. Quá hạn chưa xử lý xong, hồ sơ tự gắn nhãn đỏ “Quá hạn”.</td></tr>
+        <tr><td><strong>Mùi hôi / điểm tập kết bẩn, mất vệ sinh</strong></td><td><strong>48 giờ</strong></td><td>Tính từ thời điểm ghi nhận. Đơn vị phụ trách phải dọn vệ sinh và khử mùi trong hạn.</td></tr>
+        <tr><td><strong>Đổ trộm rác thải / bãi rác tự phát</strong></td><td><strong>72 giờ</strong></td><td>Tính từ thời điểm ghi nhận. Áp dụng chung cho điểm bãi rác tự phát do người dân báo ở mục dưới.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card" id="gui-khieu-nai">
+      <h2>Gửi khiếu nại / phản ánh</h2>
+      <form id="complaintForm" novalidate>
+        <div class="form-row">
+          <div class="field" id="f-name">
+            <label for="cName">Họ và tên *</label>
+            <input type="text" id="cName" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A">
+            <p class="err">Vui lòng nhập họ và tên.</p>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="cPhone">Số điện thoại *</label>
+            <input type="tel" id="cPhone" autocomplete="tel" placeholder="Ví dụ: 09xx xxx xxx">
+            <p class="err">Vui lòng nhập số điện thoại để đơn vị xử lý liên hệ lại.</p>
+          </div>
+        </div>
+        <div class="field" id="f-type">
+          <label for="cType">Loại phản ánh *</label>
+          <select id="cType">
+            <option value="xe-khong-thu">Xe không đến thu gom (hạn 24 giờ)</option>
+            <option value="rac-un-u">Rác ùn ứ không được thu (hạn 24 giờ)</option>
+            <option value="mui-hoi">Mùi hôi tại điểm tập kết (hạn 48 giờ)</option>
+            <option value="diem-tap-ket">Điểm tập kết bẩn, mất vệ sinh (hạn 48 giờ)</option>
+            <option value="do-trom">Đổ trộm rác thải (hạn 72 giờ)</option>
+          </select>
+        </div>
+        <div class="field" id="f-loc">
+          <label for="cLoc">Địa điểm xảy ra *</label>
+          <input type="text" id="cLoc" placeholder="Số nhà, đường, phường/xã, quận/huyện">
+          <p class="err">Vui lòng nhập địa điểm để đơn vị thu gom đến xử lý.</p>
+        </div>
+        <div class="field">
+          <label for="cUnit">Đơn vị thu gom phụ trách khu vực</label>
+          <select id="cUnit"></select>
+        </div>
+        <div class="field">
+          <label for="cDesc">Mô tả chi tiết</label>
+          <textarea id="cDesc" placeholder="Mô tả tình trạng: rác tồn từ khi nào, khối lượng ước tính, ảnh hưởng xung quanh..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Gửi phản ánh &amp; nhận mã theo dõi</button>
+        <div class="success-box" id="complaintSuccess" role="status"></div>
+      </form>
+    </section>
+
+    <section class="card" id="tra-cuu">
+      <h2>Tra cứu trạng thái</h2>
+      <form id="lookupForm" novalidate>
+        <div class="field" style="margin-bottom:10px">
+          <label for="lookupCode">Mã theo dõi</label>
+          <input type="text" id="lookupCode" placeholder="Ví dụ: PA-1040 hoặc BR-205">
+          <p class="muted small">Nhập mã PA-xxxx của khiếu nại hoặc BR-xxxx của điểm bãi rác tự phát.</p>
+        </div>
+        <button type="submit" class="btn btn-ghost">Tra cứu</button>
+      </form>
+      <div class="lookup-result" id="lookupResult" role="status"></div>
+      <h3 class="mt">Quy trình xử lý</h3>
+      <ol class="muted small">
+        <li>Người dân gửi phản ánh, nhận mã theo dõi PA-xxxx.</li>
+        <li>Hệ thống chuyển hồ sơ tới đơn vị thu gom phụ trách khu vực.</li>
+        <li>Đơn vị xử lý trong hạn công khai theo loại phản ánh; quá hạn hệ thống tự cảnh báo.</li>
+        <li>Người dân tra cứu trạng thái bất cứ lúc nào bằng mã theo dõi.</li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="card alt" id="so-khieu-nai">
+    <h2>Sổ khiếu nại &amp; phản ánh</h2>
+    <p class="muted small">Hồ sơ mẫu PA-1035 – PA-1042. Hồ sơ bạn vừa gửi trong phiên này cũng xuất hiện tại đây.</p>
+    <div class="tabs" id="ledgerFilters" role="group" aria-label="Lọc theo trạng thái">
+      <button type="button" class="tab-btn on" data-filter="all">Tất cả</button>
+      <button type="button" class="tab-btn" data-filter="wait">Chờ xử lý</button>
+      <button type="button" class="tab-btn" data-filter="doing">Đang xử lý</button>
+      <button type="button" class="tab-btn" data-filter="done">Đã xử lý</button>
+      <button type="button" class="tab-btn" data-filter="over">Quá hạn</button>
+    </div>
+    <div class="table-wrap"><table class="tbl">
+      <thead><tr><th>Mã</th><th>Loại phản ánh</th><th>Địa điểm</th><th>Đơn vị phụ trách</th><th>Thời điểm gửi</th><th>Hạn xử lý</th><th>Trạng thái</th></tr></thead>
+      <tbody id="ledgerBody"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="thong-ke">
+    <h2>Tỷ lệ xử lý đúng hạn theo đơn vị thu gom</h2>
+    <p class="muted small">Tự động tính từ sổ khiếu nại mẫu ở trên; cập nhật ngay khi có hồ sơ mới trong phiên.</p>
+    <div class="table-wrap"><table class="tbl">
+      <thead><tr><th>Đơn vị thu gom</th><th>Tổng hồ sơ</th><th>Đã xử lý</th><th>Đúng hạn / đã xử lý</th><th>Tỷ lệ đúng hạn</th><th>Đang quá hạn</th></tr></thead>
+      <tbody id="unitStatsBody"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card alt" id="bai-rac">
+    <h2>Danh sách điểm báo bãi rác tự phát</h2>
+    <p class="muted small">8 điểm báo mẫu BR-202 – BR-209 do người dân báo. Hạn xử lý công khai: 72 giờ kể từ khi báo. Mỗi điểm có liên kết “Xem vị trí” mở đúng vị trí điểm báo trên bản đồ.</p>
+    <div class="dump-list" id="dumpList"></div>
+
+    <h3 class="mt">Báo một điểm bãi rác tự phát mới</h3>
+    <p class="muted small">Điểm báo mới nhận mã BR-xxxx nối tiếp (bắt đầu từ BR-210). Ảnh đính kèm chỉ hiển thị trong phiên trình duyệt này.</p>
+    <form id="dumpForm" novalidate>
+      <div class="form-row">
+        <div class="field" id="f-dloc">
+          <label for="dLoc">Vị trí điểm bãi rác *</label>
+          <input type="text" id="dLoc" placeholder="Đường, phường/xã, quận/huyện">
+          <p class="err">Vui lòng nhập vị trí điểm bãi rác.</p>
+        </div>
+        <div class="field">
+          <label for="dUnit">Đơn vị phụ trách</label>
+          <select id="dUnit"></select>
+        </div>
+      </div>
+      <div class="field" id="f-ddesc">
+        <label for="dDesc">Mô tả điểm bãi rác *</label>
+        <textarea id="dDesc" placeholder="Loại rác (xà bần, rác sinh hoạt, cồng kềnh...), khối lượng ước tính, thời gian xuất hiện..."></textarea>
+        <p class="err">Vui lòng mô tả ngắn gọn điểm bãi rác.</p>
+      </div>
+      <div class="field">
+        <label for="dPhoto">Ảnh chụp điểm bãi rác (không bắt buộc)</label>
+        <input type="file" id="dPhoto" accept="image/*">
+        <div class="photo-preview" id="photoPreview"><img id="photoImg" alt="Ảnh điểm bãi rác tự phát vừa đính kèm"></div>
+      </div>
+      <button type="submit" class="btn btn-primary">Gửi báo điểm &amp; nhận mã BR</button>
+      <div class="success-box" id="dumpSuccess" role="status"></div>
+    </form>
+  </section>
+<section class="band-dark">
+  <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
+  <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="../dangky/">Đăng ký dịch vụ</a>
+    <a class="btn btn-outline" href="./">Gửi khiếu nại</a>
+  </div>
+</section>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><h3>Quản lý chất thải rắn sinh hoạt</h3>
+      <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt.</p>
+      <p class="small">Số liệu 2025: Cục Môi trường — Bộ Nông nghiệp và Môi trường.</p></div>
+    <div><h3>Đơn vị quản lý hệ thống</h3>
+      <p>Cục Môi trường, Bộ Nông nghiệp và Môi trường (thông tin minh họa cho bản demo).<br>
+      Địa chỉ (mẫu): Số 10 Tôn Thất Thuyết, Nam Từ Liêm, Hà Nội.</p></div>
+    <div><h3>Liên hệ</h3>
+      <p>Đường dây (mẫu): 1900 0000<br>Email: hotro@ctrsinhhoat.vn<br>07:30–17:00, thứ 2–thứ 6<br><a href="./">Gửi khiếu nại trực tuyến →</a></p></div>
+    <div><h3>Các trang con</h3>
+      <p><a href="../nguoidan/">Người dân</a> · <a href="../dangky/">Đăng ký</a> · <a href="../phi-lich/">Phí &amp; lịch</a><br>
+      <a href="./">Khiếu nại</a> · <a href="../nguyhai/">Nguy hại</a> · <a href="../nongthon/">Nông thôn</a><br>
+      <a href="../doanhnghiep/">Doanh nghiệp</a> · <a href="../quanly/">Quản lý</a> · <a href="../donvithugom/">Đơn vị thu gom</a><br>
+      <a href="../baocao/">Báo cáo</a> · <a href="../giaiphap/">Giải pháp</a></p></div>
+  </div>
+  <p class="footer-sources">Nguồn số liệu: Cục Môi trường — Bộ Nông nghiệp và Môi trường (2025); Báo cáo giám sát của Quốc hội (2025); TGM Research (2025). Số liệu vận hành trong bản demo là dữ liệu mẫu.</p>
+  <div class="bottom">
+    © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
+    Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
+    Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
+  </div>
+</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+(function(){
+  "use strict";
+  var HOUR = 3600 * 1000;
+  var now = Date.now();
+
+  var TYPE_LABEL = {
+    "xe-khong-thu": "Xe không đến thu gom",
+    "rac-un-u": "Rác ùn ứ không được thu",
+    "mui-hoi": "Mùi hôi tại điểm tập kết",
+    "diem-tap-ket": "Điểm tập kết bẩn, mất vệ sinh",
+    "do-trom": "Đổ trộm rác thải"
+  };
+  var SLA = { "xe-khong-thu": 24, "rac-un-u": 24, "mui-hoi": 48, "diem-tap-ket": 48, "do-trom": 72 };
+  var STATUS_LABEL = { wait: "Chờ xử lý", doing: "Đang xử lý", done: "Đã xử lý" };
+
+  var UNITS = [
+    { id: "u1", name: "Công ty CP Môi trường Đô thị — Chi nhánh Quận 1" },
+    { id: "u2", name: "Hợp tác xã Dịch vụ Vệ sinh Tân Phú" },
+    { id: "u3", name: "Công ty TNHH Môi trường Xanh Bình Thạnh" },
+    { id: "u4", name: "Đội Vệ sinh Môi trường Gò Vấp" }
+  ];
+  function unitName(id){
+    for(var i = 0; i < UNITS.length; i++) if(UNITS[i].id === id) return UNITS[i].name;
+    return id;
+  }
+
+  /* Hồ sơ mẫu PA-1035 – PA-1042. receivedAgo/resolvedAgo tính bằng giờ so với lúc mở trang,
+     để cảnh báo quá hạn luôn minh họa đúng ở mọi thời điểm xem. */
+  var complaints = [
+    { code: "PA-1035", type: "xe-khong-thu", loc: "Hẻm 58 Nguyễn Thái Bình, P. Nguyễn Thái Bình, Q.1, TP.HCM", unit: "u1", receivedAgo: 30, status: "doing", resolvedAgo: null, desc: "Xe bỏ một lượt thu buổi sáng, rác của 12 hộ tồn trước cửa." },
+    { code: "PA-1036", type: "rac-un-u", loc: "Chung cư 4S Linh Đông, P. Linh Đông, TP. Thủ Đức", unit: "u3", receivedAgo: 10, status: "doing", resolvedAgo: null, desc: "Rác ùn tại khu vực thùng chung tầng trệt từ tối hôm trước." },
+    { code: "PA-1037", type: "mui-hoi", loc: "Điểm tập kết cuối đường Tân Kỳ Tân Quý, Q. Tân Phú", unit: "u2", receivedAgo: 52, status: "done", resolvedAgo: 6, desc: "Mùi hôi nồng vào buổi chiều, nước rỉ rác chảy ra mặt đường." },
+    { code: "PA-1038", type: "diem-tap-ket", loc: "Điểm tập kết 214 Quang Trung, P.10, Q. Gò Vấp", unit: "u4", receivedAgo: 60, status: "wait", resolvedAgo: null, desc: "Điểm tập kết bẩn, rác vương vãi ngoài thùng, chưa được dọn vệ sinh." },
+    { code: "PA-1039", type: "do-trom", loc: "Ven kênh Nhiêu Lộc, P.3, Q. Phú Nhuận, TP.HCM", unit: "u3", receivedAgo: 26, status: "doing", resolvedAgo: null, desc: "Phát hiện đống xà bần và rác sinh hoạt đổ trộm trong đêm." },
+    { code: "PA-1040", type: "rac-un-u", loc: "Số 87 Lý Thường Kiệt, P.7, Q. Tân Bình, TP.HCM", unit: "u2", receivedAgo: 40, status: "done", resolvedAgo: 20, desc: "Hai ngày liên tiếp rác không được thu gom trước nhà." },
+    { code: "PA-1041", type: "mui-hoi", loc: "Điểm tập kết chợ Bà Chiểu, Q. Bình Thạnh, TP.HCM", unit: "u3", receivedAgo: 30, status: "done", resolvedAgo: 5, desc: "Mùi hôi từ điểm tập kết sau chợ, ảnh hưởng các hộ xung quanh." },
+    { code: "PA-1042", type: "xe-khong-thu", loc: "Đường số 8, P. Linh Trung, TP. Thủ Đức", unit: "u1", receivedAgo: 5, status: "wait", resolvedAgo: null, desc: "Xe chưa đến thu theo lịch buổi sáng nay." }
+  ];
+  complaints.forEach(function(c){
+    c.receivedAt = now - c.receivedAgo * HOUR;
+    c.resolvedAt = c.resolvedAgo === null ? null : now - c.resolvedAgo * HOUR;
+    delete c.receivedAgo; delete c.resolvedAgo;
+  });
+  var nextPA = 1043;
+
+  var DUMP_STEPS = ["Mới báo", "Đã tiếp nhận", "Đang dọn", "Đã dọn"];
+  var dumps = [
+    { code: "BR-202", loc: "Bãi đất trống cuối hẻm 214 Nguyễn Văn Linh, Q.7, TP.HCM", desc: "Đống xà bần trộn rác sinh hoạt, ước khoảng 2 tấn, xuất hiện khoảng 1 tuần.", unit: "u1", receivedAgo: 90, step: 1 },
+    { code: "BR-203", loc: "Ven kênh Nhiêu Lộc, P.3, Q. Phú Nhuận, TP.HCM", desc: "Rác cồng kềnh (nệm, tủ gỗ) và bao tải xà bần dọc bờ kênh.", unit: "u3", receivedAgo: 50, step: 2 },
+    { code: "BR-204", loc: "Gầm cầu vượt Quang Trung, Q. Gò Vấp, TP.HCM", desc: "Nhiều bao rác sinh hoạt đổ trộm ban đêm, bốc mùi hôi.", unit: "u4", receivedAgo: 30, step: 1 },
+    { code: "BR-205", loc: "Khu đất trống cạnh KCN Tân Phú, Q. Tân Phú, TP.HCM", desc: "Đống rác thải xây dựng khoảng 3 m³, có dấu hiệu đổ lặp lại nhiều lần.", unit: "u2", receivedAgo: 100, step: 3 },
+    { code: "BR-206", loc: "Đường đất ven sông Sài Gòn, P. Thảo Điền, TP. Thủ Đức", desc: "Rác sinh hoạt và thùng xốp vương vãi dài khoảng 30 m ven đường.", unit: "u1", receivedAgo: 20, step: 0 },
+    { code: "BR-207", loc: "Chân cầu Bình Triệu, Q. Bình Thạnh, TP.HCM", desc: "Xà bần và rác cồng kềnh đổ thành đống, chắn một phần lối đi bộ.", unit: "u3", receivedAgo: 66, step: 2 },
+    { code: "BR-208", loc: "Bãi đất dự án chậm triển khai, P.12, Q. Gò Vấp, TP.HCM", desc: "Bãi rác tự phát lớn, rác sinh hoạt lẫn rác xây dựng, dân xung quanh phản ánh nhiều lần.", unit: "u4", receivedAgo: 120, step: 1 },
+    { code: "BR-209", loc: "Hẻm 102 Âu Cơ, Q. Tân Phú, TP.HCM", desc: "Đống rác mới xuất hiện 2 ngày, chủ yếu bao bì và rác sinh hoạt.", unit: "u2", receivedAgo: 8, step: 0 }
+  ];
+  dumps.forEach(function(d){ d.receivedAt = now - d.receivedAgo * HOUR; delete d.receivedAgo; });
+  var nextBR = 210;
+
+  function fmtDT(ts){
+    return new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(ts));
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(ch){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function deadlineOf(c){ return c.receivedAt + SLA[c.type] * HOUR; }
+  function isOverdue(c){ return c.status !== "done" && Date.now() > deadlineOf(c); }
+  function remainText(c){
+    if(c.status === "done"){
+      var dur = Math.round((c.resolvedAt - c.receivedAt) / HOUR);
+      var ok = (c.resolvedAt - c.receivedAt) <= SLA[c.type] * HOUR;
+      return "Đã xử lý sau " + dur + " giờ — " + (ok ? "đúng hạn" : "quá hạn");
+    }
+    var diff = deadlineOf(c) - Date.now();
+    if(diff < 0) return "Quá hạn " + Math.max(1, Math.round(-diff / HOUR)) + " giờ";
+    return "Còn " + Math.max(1, Math.round(diff / HOUR)) + " giờ trong hạn";
+  }
+  function statusChip(c){
+    var cls = c.status === "done" ? "ok" : (c.status === "doing" ? "info" : "warn");
+    var chip = '<span class="badge ' + cls + '">' + STATUS_LABEL[c.status] + "</span>";
+    if(isOverdue(c)) chip += ' <span class="badge bad">Quá hạn</span>';
+    return chip;
+  }
+
+  function renderStats(){
+    var total = complaints.length;
+    var openOver = complaints.filter(isOverdue).length;
+    var done = complaints.filter(function(c){ return c.status === "done"; });
+    var onTime = done.filter(function(c){ return (c.resolvedAt - c.receivedAt) <= SLA[c.type] * HOUR; }).length;
+    var rate = done.length ? Math.round(onTime / done.length * 100) : 0;
+    var dumpsOpen = dumps.filter(function(d){ return d.step < 3; }).length;
+    document.getElementById("statStrip").innerHTML =
+      '<div class="stat"><div class="num">' + total + '</div><div class="lbl">Hồ sơ khiếu nại trong sổ mẫu</div></div>' +
+      '<div class="stat"><div class="num">' + rate + '%</div><div class="lbl">Tỷ lệ xử lý đúng hạn (hồ sơ đã xử lý)</div></div>' +
+      '<div class="stat' + (openOver ? " alert" : "") + '"><div class="num">' + openOver + '</div><div class="lbl">Hồ sơ đang quá hạn chưa xử lý xong</div></div>' +
+      '<div class="stat"><div class="num">' + dumpsOpen + '</div><div class="lbl">Điểm bãi rác tự phát chưa dọn xong</div></div>';
+  }
+
+  var currentFilter = "all";
+  function renderLedger(){
+    var rows = complaints.filter(function(c){
+      if(currentFilter === "all") return true;
+      if(currentFilter === "over") return isOverdue(c);
+      return c.status === currentFilter;
+    });
+    var body = document.getElementById("ledgerBody");
+    if(!rows.length){
+      body.innerHTML = '<tr><td colspan="7" class="muted">Không có hồ sơ nào thuộc nhóm này trong sổ mẫu.</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.map(function(c){
+      return "<tr>" +
+        '<td class="mono">' + esc(c.code) + "</td>" +
+        "<td>" + esc(TYPE_LABEL[c.type]) + "</td>" +
+        "<td>" + esc(c.loc) + "</td>" +
+        "<td>" + esc(unitName(c.unit)) + "</td>" +
+        "<td>" + fmtDT(c.receivedAt) + "</td>" +
+        '<td>' + fmtDT(deadlineOf(c)) + '<span class="remain' + (isOverdue(c) ? " over" : "") + '">' + esc(remainText(c)) + "</span></td>" +
+        "<td>" + statusChip(c) + "</td>" +
+        "</tr>";
+    }).join("");
+  }
+  document.getElementById("ledgerFilters").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-filter]");
+    if(!btn) return;
+    currentFilter = btn.getAttribute("data-filter");
+    this.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b === btn); });
+    renderLedger();
+  });
+
+  function renderUnitStats(){
+    var body = document.getElementById("unitStatsBody");
+    body.innerHTML = UNITS.map(function(u){
+      var list = complaints.filter(function(c){ return c.unit === u.id; });
+      var done = list.filter(function(c){ return c.status === "done"; });
+      var onTime = done.filter(function(c){ return (c.resolvedAt - c.receivedAt) <= SLA[c.type] * HOUR; }).length;
+      var over = list.filter(isOverdue).length;
+      var rate = done.length ? Math.round(onTime / done.length * 100) : null;
+      var barCls = rate === null ? "" : (rate >= 80 ? "" : (rate >= 50 ? "mid" : "low"));
+      var bar = rate === null
+        ? '<span class="muted">Chưa có hồ sơ đã xử lý</span>'
+        : '<div class="bar" role="img" aria-label="Tỷ lệ đúng hạn ' + rate + '%"><i class="' + barCls + '" style="width:' + rate + '%"></i></div>';
+      return "<tr>" +
+        "<td><strong>" + esc(u.name) + "</strong></td>" +
+        "<td>" + list.length + "</td>" +
+        "<td>" + done.length + "</td>" +
+        "<td>" + (done.length ? onTime + " / " + done.length : "—") + "</td>" +
+        "<td>" + bar + (rate === null ? "" : '<span class="remain">' + rate + "%</span>") + "</td>" +
+        "<td>" + (over ? '<span class="badge bad">' + over + " hồ sơ</span>" : "0") + "</td>" +
+        "</tr>";
+    }).join("");
+  }
+
+  function dumpOverdue(d){ return d.step < 3 && Date.now() > d.receivedAt + 72 * HOUR; }
+  function renderDumps(){
+    var list = document.getElementById("dumpList");
+    list.innerHTML = dumps.map(function(d){
+      var steps = DUMP_STEPS.map(function(s, i){
+        var cls = i < d.step ? "passed" : (i === d.step ? "on" : "");
+        return '<li class="' + cls + '">' + s + "</li>";
+      }).join("");
+      var over = dumpOverdue(d);
+      var dl = d.receivedAt + 72 * HOUR;
+      var remain = d.step >= 3 ? "Đã dọn xong" :
+        (over ? "Quá hạn " + Math.max(1, Math.round((Date.now() - dl) / HOUR)) + " giờ" :
+                "Còn " + Math.max(1, Math.round((dl - Date.now()) / HOUR)) + " giờ trong hạn");
+      var q = encodeURIComponent(d.loc);
+      return '<article class="dump">' +
+        '<div><span class="mono"><b>' + esc(d.code) + "</b></span>" +
+        (over ? ' <span class="badge bad">Quá hạn</span>' : "") + "</div>" +
+        "<h3>" + esc(d.loc) + "</h3>" +
+        "<p>" + esc(d.desc) + "</p>" +
+        '<ol class="dsteps">' + steps + "</ol>" +
+        '<div class="meta">' +
+        "<span>Trạng thái: <b>" + DUMP_STEPS[d.step] + "</b></span>" +
+        "<span>Đơn vị phụ trách: <b>" + esc(unitName(d.unit)) + "</b></span>" +
+        "<span>Báo lúc: <b>" + fmtDT(d.receivedAt) + "</b> · Hạn dọn: <b>" + fmtDT(dl) + "</b> (72 giờ)</span>" +
+        '<span class="remain' + (over ? " over" : "") + '" style="margin-top:0">' + esc(remain) + "</span>" +
+        "</div>" +
+        '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + q + '" target="_blank" rel="noopener">Xem vị trí trên bản đồ ↗</a>' +
+        "</article>";
+    }).join("");
+  }
+
+  function fillUnits(sel){
+    sel.innerHTML = UNITS.map(function(u){ return '<option value="' + u.id + '">' + esc(u.name) + "</option>"; }).join("");
+  }
+  fillUnits(document.getElementById("cUnit"));
+  fillUnits(document.getElementById("dUnit"));
+
+  function setInvalid(id, bad){ document.getElementById(id).classList.toggle("invalid", !!bad); return !bad; }
+  document.getElementById("complaintForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("cName").value.trim();
+    var phone = document.getElementById("cPhone").value.trim();
+    var loc = document.getElementById("cLoc").value.trim();
+    var ok = true;
+    ok = setInvalid("f-name", !name) && ok;
+    ok = setInvalid("f-phone", !phone) && ok;
+    ok = setInvalid("f-loc", !loc) && ok;
+    if(!ok) return;
+    var type = document.getElementById("cType").value;
+    var code = "PA-" + nextPA++;
+    var rec = {
+      code: code, type: type, loc: loc,
+      unit: document.getElementById("cUnit").value,
+      receivedAt: Date.now(), status: "wait", resolvedAt: null,
+      desc: document.getElementById("cDesc").value.trim()
+    };
+    complaints.unshift(rec);
+  renderStats(); renderLedger(); renderUnitStats();
+    var box = document.getElementById("complaintSuccess");
+    box.innerHTML = "Đã ghi nhận phản ánh. Mã theo dõi của bạn: <span class='big-code'>" + code + "</span><br>" +
+      "Loại: " + esc(TYPE_LABEL[type]) + " · Hạn xử lý: " + SLA[type] + " giờ, trước " + fmtDT(deadlineOf(rec)) + ". " +
+      "Hồ sơ đã xuất hiện ở đầu sổ khiếu nại bên dưới với trạng thái “Chờ xử lý”. Dữ liệu chỉ lưu trong phiên này.";
+    box.classList.add("show");
+    this.reset();
+    document.getElementById("lookupCode").value = code;
+    showToast("Đã ghi nhận phản ánh " + code + ".");
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  ["cName", "cPhone", "cLoc"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){
+      document.getElementById("f-" + id.slice(1).toLowerCase()).classList.remove("invalid");
+    });
+  });
+
+  var photoInput = document.getElementById("dPhoto");
+  photoInput.addEventListener("change", function(){
+    var prev = document.getElementById("photoPreview");
+    if(this.files && this.files[0]){
+      document.getElementById("photoImg").src = URL.createObjectURL(this.files[0]);
+      prev.style.display = "block";
+    } else { prev.style.display = "none"; }
+  });
+  document.getElementById("dumpForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var loc = document.getElementById("dLoc").value.trim();
+    var desc = document.getElementById("dDesc").value.trim();
+    var ok = true;
+    ok = setInvalid("f-dloc", !loc) && ok;
+    ok = setInvalid("f-ddesc", !desc) && ok;
+    if(!ok) return;
+    var code = "BR-" + nextBR++;
+    dumps.unshift({ code: code, loc: loc, desc: desc, unit: document.getElementById("dUnit").value, receivedAt: Date.now(), step: 0 });
+    renderDumps(); renderStats();
+    var box = document.getElementById("dumpSuccess");
+    box.innerHTML = "Đã ghi nhận điểm báo. Mã theo dõi: <span class='big-code'>" + code + "</span><br>" +
+      "Trạng thái: Mới báo · Hạn dọn: 72 giờ, trước " + fmtDT(Date.now() + 72 * HOUR) + ". Điểm báo đã xuất hiện ở đầu danh sách bên trên. Dữ liệu chỉ lưu trong phiên này.";
+    box.classList.add("show");
+    this.reset();
+    document.getElementById("photoPreview").style.display = "none";
+    showToast("Đã ghi nhận điểm rác tự phát " + code + ".");
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  document.getElementById("lookupForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var code = document.getElementById("lookupCode").value.trim().toUpperCase();
+    var box = document.getElementById("lookupResult");
+    box.classList.add("show");
+    var c = null, d = null, i;
+    for(i = 0; i < complaints.length; i++) if(complaints[i].code === code) c = complaints[i];
+    for(i = 0; i < dumps.length; i++) if(dumps[i].code === code) d = dumps[i];
+    if(c){
+      box.innerHTML = "<strong>" + esc(c.code) + "</strong> — " + esc(TYPE_LABEL[c.type]) + " " + statusChip(c) +
+        "<dl>" +
+        "<dt>Địa điểm</dt><dd>" + esc(c.loc) + "</dd>" +
+        "<dt>Đơn vị phụ trách</dt><dd>" + esc(unitName(c.unit)) + "</dd>" +
+        "<dt>Thời điểm gửi</dt><dd>" + fmtDT(c.receivedAt) + "</dd>" +
+        "<dt>Hạn xử lý</dt><dd>" + fmtDT(deadlineOf(c)) + " (" + SLA[c.type] + " giờ)</dd>" +
+        "<dt>Tiến độ</dt><dd>" + esc(remainText(c)) + "</dd>" +
+        "</dl>";
+    } else if(d){
+      var dl = d.receivedAt + 72 * HOUR;
+      box.innerHTML = "<strong>" + esc(d.code) + "</strong> — Điểm bãi rác tự phát " +
+        (dumpOverdue(d) ? '<span class="badge bad">Quá hạn</span>' : "") +
+        "<dl>" +
+        "<dt>Vị trí</dt><dd>" + esc(d.loc) + "</dd>" +
+        "<dt>Mô tả</dt><dd>" + esc(d.desc) + "</dd>" +
+        "<dt>Đơn vị phụ trách</dt><dd>" + esc(unitName(d.unit)) + "</dd>" +
+        "<dt>Trạng thái</dt><dd>" + DUMP_STEPS[d.step] + "</dd>" +
+        "<dt>Hạn dọn</dt><dd>" + fmtDT(dl) + " (72 giờ)</dd>" +
+        "</dl>";
+    } else {
+      box.innerHTML = '<span class="notfound">Không tìm thấy hồ sơ với mã “' + esc(code) + "”.</span> Kiểm tra lại mã trên phiếu tiếp nhận (PA-xxxx cho khiếu nại, BR-xxxx cho điểm bãi rác).";
+    }
+  });
+
+  /* Điền sẵn loại phản ánh khi đi từ trang khác (?loai=xe-khong-thu) */
+  var loaiParam = new URLSearchParams(location.search).get("loai");
+  if(loaiParam){
+    var typeSel = document.getElementById("cType");
+    if(typeSel && typeSel.querySelector('option[value="' + loaiParam + '"]')) typeSel.value = loaiParam;
+  }
+
+  renderStats();
+  renderLedger();
+  renderUnitStats();
+  renderDumps();
+})();
+</script>
+</body>
+</html>
