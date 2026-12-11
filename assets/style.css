@@ -12,8 +12,8 @@
   --bg:#ffffff; --bg-soft:#f2f6f1; --card:#ffffff; --card2:#f2f6f1;
   --text:#14231c; --muted:#4e6156;
   --border:#dde7dc; --border2:#c3d2c2;
-  --green:#0b4634; --green-deep:#073325; --green-2:#146c50;
-  --green-soft:#e6f0e8; --teal:#0e7c7b;
+  --green:#0b4634; --green-deep:#073325; --green-dark:#0b4634; --green-2:#146c50;
+  --green-soft:#e6f0e8;
   --amber:#b25e00; --amber-bg:#fdf2df; --yellow:#f3c98a;
   --red:#b3261e; --red-bg:#fdecea;
   --radius:14px; --radius-lg:18px; --wrap:1240px;
@@ -66,8 +66,7 @@ a.brand:hover .brand-title{color:var(--green-2)}
 .btn{display:inline-block;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer;text-align:center}
 .btn:hover{text-decoration:none;filter:brightness(.96)}
 .btn-primary{background:var(--amber);color:#fff}
-.btn-ghost{background:#fff;color:var(--green);border:1px solid var(--green-2)}
-.btn-white{background:#fff;color:var(--green-deep)}
+.btn-ghost{background:var(--card);color:var(--green);border:1px solid var(--green-2)}
 .btn-outline{background:transparent;color:#fff;border:1.5px solid #fff}
 .btn-sm{padding:6px 12px;font-size:.9em}
 .btn-block{width:100%}
@@ -85,7 +84,7 @@ a.brand:hover .brand-title{color:var(--green-2)}
 .mainnav .chev{font-size:.75em;transition:transform .2s}
 .mainnav li.open>a .chev{transform:rotate(180deg)}
 .mainnav a.current-parent{background:var(--green-soft);color:var(--green)}
-.submenu{list-style:none;margin:0;padding:6px;position:absolute;top:100%;left:0;min-width:280px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 30px rgba(7,51,37,.18);display:none;z-index:70}
+.submenu{list-style:none;margin:0;padding:6px;position:absolute;top:100%;left:0;min-width:280px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 30px rgba(7,51,37,.18);display:none;z-index:70}
 .mainnav .submenu{display:none;flex-direction:column}
 .mainnav li.open>.submenu{display:block}
 /* Mở submenu bằng :hover / :focus-within CHỈ trên thiết bị có chuột
@@ -123,7 +122,7 @@ a.brand:hover .brand-title{color:var(--green-2)}
 /* Dải 4 số liệu chồng lên hero (chỉ trang chủ) */
 .stats-strip{margin-top:-64px;position:relative;z-index:5}
 .stats-strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.stat-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:0 10px 30px rgba(7,51,37,.12)}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:0 10px 30px rgba(7,51,37,.12)}
 .stat-card b{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.85em;line-height:1.15;color:var(--green)}
 .stat-card span{color:var(--muted);font-size:.92em}
 .stat-card small{display:block;color:var(--muted);font-size:.8em;margin-top:6px}
@@ -186,7 +185,7 @@ textarea{min-height:90px;resize:vertical}
 
 /* Tabs */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.tab-btn{border:1px solid var(--border2);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.tab-btn{border:1px solid var(--border2);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
 .tab-btn.on{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
 
 /* Tin tức */
@@ -211,7 +210,7 @@ textarea{min-height:90px;resize:vertical}
 @media(max-width:760px){
   .table-as-cards{display:none}
   .mobile-cards{display:block}
-  .mobile-cards .mcard{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin:10px 0}
+  .mobile-cards .mcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin:10px 0}
   .mobile-cards .mcard h4{margin:0 0 6px}
   .mobile-cards .mrow{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:.95em}
   .mobile-cards .mrow span:first-child{color:var(--muted)}
@@ -221,7 +220,7 @@ textarea{min-height:90px;resize:vertical}
 /* Dark mode (theo bảng Lead-Free) */
 @media(prefers-color-scheme:dark){
   :root{--bg:#0a1410;--bg-soft:#101f16;--card:#122019;--card2:#1a2c21;--text:#e6efe8;--muted:#a9bfae;
-    --border:#2a3d30;--border2:#3a5242;--green-soft:#1d3a28}
+    --border:#2a3d30;--border2:#3a5242;--green-soft:#1d3a28;--green-dark:#7fd3ab}
   .site-header,.mainnav{background:#0e1a12}
   .mainnav a{color:var(--text)}
   .mainnav a.current-parent{background:#1d3a28;color:#8fd6ae}
@@ -235,6 +234,12 @@ textarea{min-height:90px;resize:vertical}
   table.tbl{background:var(--card)}
   .tbl tr:nth-child(even) td{background:#182619}
   .tbl th{background:#1d3a28}
+  a{color:#6fc79f}
+  .brand-title{color:#7fd3ab}
+  a.brand:hover .brand-title{color:#6fc79f}
+  .eyebrow{color:#6fc79f}
+  .tier b{color:#7fd3ab}
+  body .notice{background:#33270f;border-color:var(--border)}
 }
 
 /* Responsive */
