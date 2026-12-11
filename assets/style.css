@@ -101,14 +101,16 @@ a.brand:hover .brand-title{color:var(--green-2)}
 .crumb{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 0 0;font-size:.92em;color:var(--muted)}
 .pill-amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--yellow);border-radius:999px;padding:3px 12px;font-weight:600}
 
-/* Hero toàn chiều rộng (Lead-Free: ảnh màu nước + phủ gradient xanh đậm) */
-.hero{position:relative;color:#fff;background-color:var(--green-deep);
-  background-size:cover;background-position:center;margin:0}
-.hero-home{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-home.webp)}
-.hero-rural{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-rural.webp)}
-.hero-business{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-business.webp)}
-.hero-community{background-image:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-community.webp)}
-.hero .wrap{padding-top:72px;padding-bottom:110px}
+/* Hero toàn chiều rộng (Lead-Free: ảnh màu nước + phủ gradient xanh đậm).
+   Ảnh hero là thẻ <img class="hero-img"> thật trong section (không dùng
+   background-image nữa — background-image đã chứng minh không vẽ ra được
+   trên trình duyệt điện thoại thầy, dù file ảnh mở trực tiếp vẫn hiện).
+   Lớp phủ gradient là .hero::before; thứ tự z-index: ảnh 0, phủ 1, nội
+   dung .wrap 2. Màu nền xanh đậm giữ làm nền dự phòng khi ảnh chưa tải. */
+.hero{position:relative;color:#fff;background-color:var(--green-deep);margin:0;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(7,51,37,.78) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%);z-index:1}
+.hero .wrap{position:relative;z-index:2;padding-top:72px;padding-bottom:110px}
 .hero-sub .wrap{padding-top:52px;padding-bottom:64px}
 .hero-eyebrow{margin:0 0 10px;font-size:.85em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
 .hero-title{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.15;margin:0 0 .5em;max-width:760px;text-shadow:0 1px 12px rgba(7,51,37,.45)}
@@ -290,11 +292,9 @@ textarea{min-height:90px;resize:vertical}
      (gốc: .94 → .82 → .38; mobile: .72 → .55 → .18). Chữ trắng vẫn đọc
      được: ngay cả trên vùng ảnh trắng nhất, nền sau phủ vẫn đạt ~5,8:1;
      text-shadow nhẹ là lưới an toàn thêm. Áp dụng cho cả hero trang chủ
-     và .hero-sub (cùng dùng quy tắc .hero). */
-  .hero-home{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-home.webp)}
-  .hero-rural{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-rural.webp)}
-  .hero-business{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-business.webp)}
-  .hero-community{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-community.webp)}
+     và .hero-sub (cùng dùng quy tắc .hero). Ảnh là thẻ <img> nên không
+     còn quy tắc background-image nào cho hero ở đây. */
+  .hero::before{background:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%)}
   .hero-title,.hero-lede{text-shadow:0 1px 12px rgba(7,51,37,.45)}
   .hero .wrap{padding-top:48px;padding-bottom:72px;padding-left:20px;padding-right:20px}
   .hero-eyebrow{letter-spacing:.08em;overflow-wrap:break-word}
