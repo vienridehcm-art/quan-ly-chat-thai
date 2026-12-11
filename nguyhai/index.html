@@ -4,11 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14532d">
+<meta name="description" content="Chất thải nguy hại hộ gia đình và rác cồng kềnh: điểm thu gom, lịch hẹn, cảnh báo ngập điểm tập kết và điểm dự phòng gần nhất.">
+<link rel="canonical" href="https://vienridehcm-art.github.io/quan-ly-chat-thai/nguyhai/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quản lý chất thải rắn sinh hoạt">
+<meta property="og:title" content="Chất thải nguy hại &amp; rác cồng kềnh | Quản lý chất thải rắn sinh hoạt">
+<meta property="og:description" content="Chất thải nguy hại hộ gia đình và rác cồng kềnh: điểm thu gom, lịch hẹn, cảnh báo ngập điểm tập kết và điểm dự phòng gần nhất.">
+<meta property="og:url" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/nguyhai/">
+<meta property="og:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-community.webp">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chất thải nguy hại &amp; rác cồng kềnh | Quản lý chất thải rắn sinh hoạt">
+<meta name="twitter:description" content="Chất thải nguy hại hộ gia đình và rác cồng kềnh: điểm thu gom, lịch hẹn, cảnh báo ngập điểm tập kết và điểm dự phòng gần nhất.">
+<meta name="twitter:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-community.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Chất thải nguy hại &amp; rác cồng kềnh | Quản lý chất thải rắn sinh hoạt</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261211c">
+<link rel="stylesheet" href="../assets/style.css?v=20261211d">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <style>
 .field{margin-bottom:14px}
 .field .err{display:none;color:var(--red);font-size:.88em;margin-top:4px;font-weight:500}
@@ -41,7 +55,7 @@
 .points-note{margin-top:16px;background:#e8f0fe;border:1px solid #175cd3;border-radius:10px;padding:13px 15px;font-size:.9rem}
 .points-note b{color:#175cd3}
 .sched-list{display:grid;gap:12px}
-.sched-item{border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff}
+.sched-item{border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--card)}
 .sched-item .code{font-weight:800;font-size:1.02rem}
 .sched-item .meta{font-size:.88rem;color:var(--muted)}
 .sched-item .price{margin-left:auto;font-weight:700;color:var(--green);white-space:nowrap}
@@ -53,7 +67,7 @@
 .alert-banner b{display:block;font-size:1.02rem}
 .alert-banner p{font-size:.92rem;color:var(--muted)}
 .point-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.point-card{border:1px solid var(--border);border-radius:10px;padding:15px 16px;background:#fff}
+.point-card{border:1px solid var(--border);border-radius:10px;padding:15px 16px;background:var(--card)}
 .point-card h3{font-size:1rem;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .point-card p{font-size:.88rem;color:var(--muted);margin-top:5px}
 .point-card .backup{margin-top:9px;font-size:.88rem}
@@ -62,7 +76,7 @@
 .notice-box .nh{font-weight:800;text-transform:uppercase;font-size:.8rem;letter-spacing:.05em;color:var(--green);margin-bottom:8px}
 .notice-box p+p{margin-top:8px}
 .quick-jump{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
-.quick-jump a{font-weight:600;font-size:.92rem;background:#fff;border:1px solid var(--border);border-radius:999px;padding:9px 16px;color:var(--text);display:inline-flex;align-items:center;min-height:40px}
+.quick-jump a{font-weight:600;font-size:.92rem;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:9px 16px;color:var(--text);display:inline-flex;align-items:center;min-height:40px}
 .quick-jump a:hover{border-color:var(--green);color:var(--green);text-decoration:none}
 @media(max-width:760px){
   .point-list{grid-template-columns:1fr}
@@ -81,15 +95,15 @@
     <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
     <p class="brand-sub">Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
   </a>
-  <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
+  <button class="menu-toggle btn btn-ghost btn-sm" type="button" aria-expanded="false" aria-controls="mainnav-list">☰ Menu</button>
   <div class="header-actions">
     <a class="btn btn-ghost btn-sm btn-home" href="../">⌂ Trang chủ</a>
     <a class="btn btn-ghost" href="../nguoidan/#lich-thu-gom">Tra cứu theo địa chỉ</a>
     <a class="btn btn-primary" href="../dangky/"><span class="cta-full">Đăng ký dịch vụ</span><span class="cta-short">Đăng ký</span></a>
   </div>
 </div>
-<nav class="mainnav"><div class="wrap"><ul>
-  <li><a href=".././">Trang chủ</a></li>
+<nav class="mainnav"><div class="wrap"><ul id="mainnav-list">
+  <li><a href="../">Trang chủ</a></li>
   <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false">Người dân <span class="chev" aria-hidden="true">▾</span></a>
     <ul class="submenu">
       <li><a href="../nguoidan/">Người dân</a></li>
@@ -371,7 +385,7 @@
       <span class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19Z"/><path d="M12 9.5V14M12 17.2v.3"/></svg></span>
       <div>
         <b>Cảnh báo mẫu — đợt mưa lớn dự kiến 12–15/12/2026</b>
-        <p>4 điểm tập kết dưới đây có nguy cơ ngập từ 0,3–0,6 m khi mưa lớn kết hợp triều cường. Hộ dân trong các tuyến này vui lòng mang rác tới điểm dự phòng hoặc giữ rác tại nhà theo lịch điều chỉnh, không để rác xuống lòng đường.</p>
+        <p>4 điểm tập kết dưới đây có nguy cơ ngập khi mưa lớn kết hợp triều cường: sâu nhất 0,4–0,6 m (ĐTK-01); ĐTK-03 ngập 0,2–0,3 m; ĐTK-02 và ĐTK-04 chưa đo độ sâu. Hộ dân trong các tuyến này vui lòng mang rác tới điểm dự phòng hoặc giữ rác tại nhà theo lịch điều chỉnh, không để rác xuống lòng đường.</p>
       </div>
     </div>
 
@@ -384,7 +398,7 @@
       </article>
       <article class="point-card">
         <h3>ĐTK-02 • Ven kênh Nhiêu Lộc, Phường 8 <span class="tag tag-high">Nguy cơ cao</span></h3>
-        <p>Sát bờ kênh, nước dâng nhanh khi triều cường. Tuyến thu gom: 410 hộ.</p>
+        <p>Sát bờ kênh, nước dâng nhanh khi triều cường (chưa đo độ sâu). Tuyến thu gom: 410 hộ.</p>
         <p class="backup">Điểm dự phòng gần nhất: <b>Nhà văn hóa phường — cách 500 m</b></p>
       </article>
       <article class="point-card">
@@ -394,7 +408,7 @@
       </article>
       <article class="point-card">
         <h3>ĐTK-04 • Cuối đường số 7, Khu dân cư mới <span class="tag tag-mid">Nguy cơ trung bình</span></h3>
-        <p>Đường chưa hoàn thiện hệ thống thoát nước, đọng nước kéo dài sau mưa. Tuyến thu gom: 190 hộ.</p>
+        <p>Đường chưa hoàn thiện hệ thống thoát nước, đọng nước kéo dài sau mưa (chưa đo độ sâu). Tuyến thu gom: 190 hộ.</p>
         <p class="backup">Điểm dự phòng gần nhất: <b>Trạm y tế xã — cách 420 m</b></p>
       </article>
     </div>
@@ -466,7 +480,7 @@
       <p>Cục Môi trường, Bộ Nông nghiệp và Môi trường (thông tin minh họa cho bản demo).<br>
       Địa chỉ (mẫu): Số 10 Tôn Thất Thuyết, Nam Từ Liêm, Hà Nội.</p></div>
     <div><h3>Liên hệ</h3>
-      <p>Đường dây (mẫu): 1900 0000<br>Email: hotro@ctrsinhhoat.vn<br>07:30–17:00, thứ 2–thứ 6<br><a href="../khieunai/">Gửi khiếu nại trực tuyến →</a></p></div>
+      <p>Đường dây (mẫu): 1900 0000<br>Email (mẫu): hotro@ctrsinhhoat.vn<br>07:30–17:00, thứ 2–thứ 6<br><a href="../khieunai/">Gửi khiếu nại trực tuyến →</a></p></div>
     <div><h3>Các trang con</h3>
       <p><a href="../nguoidan/">Người dân</a> · <a href="../dangky/">Đăng ký</a> · <a href="../phi-lich/">Phí &amp; lịch</a><br>
       <a href="../khieunai/">Khiếu nại</a> · <a href="./">Nguy hại</a> · <a href="../nongthon/">Nông thôn</a><br>
@@ -480,7 +494,7 @@
     Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
   </div>
 </div></footer>
-<script src="../assets/app.js?v=20261211c"></script>
+<script src="../assets/app.js?v=20261211d"></script>
 <script>
 (function(){
   "use strict";
