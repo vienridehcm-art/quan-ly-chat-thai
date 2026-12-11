@@ -1,1 +1,800 @@
-<!-- placeholder -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Trung tâm báo cáo | Quản lý chất thải rắn sinh hoạt</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* Kiểu riêng của trang Báo cáo (lấy từ bản artifact gốc; biến chỉ có tác
+   dụng trong <main> để không chạm tới khung chrome dùng chung). */
+main{
+  --surface:#ffffff; --surface-2:#f5f8f6; --ink:#15251e; --muted:#55665d;
+  --faint:#82958a; --brand:#0b5d43; --brand-deep:#07402f; --brand-soft:#e3efe9;
+  --gold:#b8862e; --gold-soft:#f7ecd4; --line:#d8e2dc; --line-strong:#b9cbc1;
+  --danger:#b3372e; --ok:#1c7a4d; --paper:#ffffff;
+  --shadow:0 1px 2px rgba(10,40,28,.06),0 8px 24px -12px rgba(10,40,28,.18);
+}
+@media (prefers-color-scheme: dark){
+  main{
+    --surface:#15211b; --surface-2:#1a2921; --ink:#e7f0ea; --muted:#a3b8ab;
+    --faint:#7e9487; --brand:#43b285; --brand-deep:#0a2e22; --brand-soft:#1d332a;
+    --gold:#d9ab55; --gold-soft:#38301c; --line:#27392f; --line-strong:#3a5546;
+    --danger:#e08a83; --ok:#5cc78f; --paper:#182620;
+  }
+}
+.page-head{padding:26px 0 8px}
+.page-head h1{font-size:1.9em;margin:0 0 10px}
+.page-head .lede{max-width:820px;color:var(--muted);margin:0;font-size:1.02em}
+.sample-note{margin-top:16px;display:flex;gap:10px;align-items:flex-start;background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:12px 16px;font-size:.92em;max-width:820px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.subnav a{text-decoration:none;font-size:.9em;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:999px;padding:8px 15px;display:inline-flex;align-items:center;min-height:36px}
+.subnav a:hover{border-color:var(--brand);color:var(--brand)}
+.subnav a .n{color:var(--gold);font-weight:800;margin-right:6px}
+section.block{padding:30px 0 6px}
+.block-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.block-head .idx{font-family:"Noto Serif",serif;font-size:.95em;font-weight:700;color:var(--gold);border:1.5px solid var(--gold);border-radius:8px;padding:2px 9px}
+.block-head h2{font-size:1.45em;margin:0}
+.block-desc{color:var(--muted);max-width:860px;margin:4px 0 20px}
+.catalog{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.bc-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.bc-card .top{display:flex;align-items:center;gap:10px}
+.bc-code{font-weight:800;font-size:.82em;letter-spacing:.04em;color:#fff;background:var(--brand);border-radius:6px;padding:3px 9px}
+.bc-card.periodic .bc-code{background:var(--gold);color:#2b1f05}
+.bc-cycle{margin-left:auto;font-size:.82em;color:var(--muted);font-weight:600}
+.bc-card h3{margin:0;font-size:1.05em;line-height:1.35}
+.bc-card p{margin:0;color:var(--muted);font-size:.9em;flex:1}
+.bc-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85em;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.bc-meta b{color:var(--ink);font-weight:600}
+.bc-open{align-self:flex-start;margin-top:4px;border:1px solid var(--brand);color:var(--brand);background:transparent;font:inherit;font-size:.9em;font-weight:700;border-radius:8px;padding:8px 16px;cursor:pointer;min-height:40px}
+.bc-open:hover{background:var(--brand);color:#fff}
+.controls{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:20px;display:grid;gap:18px}
+.ctl-row{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 24px}
+.ctl label,.ctl .lbl{display:block;font-size:.82em;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:9px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.92em;font-weight:600;padding:7px 16px;border-radius:7px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:.9em;font-weight:600;border-radius:999px;padding:7px 15px;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;gap:7px}
+.chips button .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.chips button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.export-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+.export-row .hint{font-size:.88em;color:var(--muted);margin-right:auto}
+.export-status{font-size:.88em;color:var(--ok);font-weight:600;min-height:1.4em}
+.doc-scroll{margin-top:22px}
+.report-doc{background:var(--paper);border:1px solid var(--line-strong);border-radius:6px;box-shadow:var(--shadow);padding:40px 46px 34px;font-family:"Noto Serif","Times New Roman",serif;color:var(--ink)}
+.doc-top{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;font-size:.88em}
+.doc-top .org{text-transform:uppercase;font-weight:600;line-height:1.5}
+.doc-top .org .sys{font-weight:700}
+.doc-top .motto{text-align:center;line-height:1.5}
+.doc-top .motto .nation{text-transform:uppercase;font-weight:700}
+.doc-top .motto .indep{font-weight:600}
+.doc-top .rule{width:46%;height:1px;background:currentColor;margin:6px auto 0;opacity:.7}
+.doc-top .org .rule-l{width:40%;height:1px;background:currentColor;margin-top:6px;opacity:.7}
+.doc-meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:20px;font-size:.92em}
+.doc-meta .place{font-style:italic}
+.report-doc h2.doc-title{text-align:center;font-size:1.32em;text-transform:uppercase;line-height:1.4;margin:26px 0 4px;font-weight:700;letter-spacing:.01em}
+.doc-period{text-align:center;font-size:1em;margin:0 0 4px}
+.doc-scope{text-align:center;font-size:.9em;font-style:italic;color:var(--muted);margin:0 0 22px;font-family:"Be Vietnam Pro",sans-serif}
+.doc-sec-title{font-weight:700;font-size:1.02em;margin:24px 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-family:"Be Vietnam Pro",sans-serif}
+.kpi{border:1px solid var(--line-strong);border-radius:8px;padding:13px 15px;background:var(--surface-2)}
+.kpi .k-lbl{font-size:.78em;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.kpi .k-val{font-size:1.45em;font-weight:800;margin-top:3px;letter-spacing:-.01em}
+.kpi .k-val small{font-size:.55em;font-weight:600;color:var(--muted)}
+.kpi .k-sub{font-size:.8em;color:var(--muted);margin-top:2px}
+.delta-up{color:var(--danger);font-weight:700}
+.delta-down{color:var(--ok);font-weight:700}
+table.data{width:100%;border-collapse:collapse;font-size:.92em;font-family:"Be Vietnam Pro",sans-serif}
+table.data th,table.data td{border:1px solid var(--line-strong);padding:8px 10px}
+table.data thead th{background:var(--brand-soft);font-weight:700;text-align:center;font-size:.88em}
+table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums}
+table.data td.ctr{text-align:center}
+table.data tr.total td{font-weight:800;background:var(--surface-2);border-top:2px solid var(--ink)}
+.doc-note{font-size:.88em;margin-top:14px}
+.doc-note li{margin-bottom:3px}
+.sign-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px;font-size:.92em;text-align:center}
+.sign-row .role{text-transform:uppercase;font-weight:700}
+.sign-row .hint{font-style:italic;font-size:.88em;color:var(--muted)}
+.sign-row .space{height:64px}
+.doc-foot{margin-top:28px;border-top:1px dashed var(--line-strong);padding-top:12px;font-size:.8em;color:var(--muted);font-family:"Be Vietnam Pro",sans-serif}
+.table-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+table.plain{width:100%;border-collapse:collapse;font-size:.92em}
+table.plain th,table.plain td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.plain thead th{background:var(--surface-2);font-size:.8em;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+table.plain tbody tr:last-child td{border-bottom:0}
+table.plain td.stt{color:var(--faint);font-weight:700;width:44px}
+table.plain td.ent{font-weight:700;white-space:nowrap}
+table.plain td .fields{color:var(--muted);font-size:.88em;display:block;margin-top:2px}
+table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
+.check-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.check-group{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:18px 20px}
+.check-group h3{margin:0 0 4px;font-size:1em;display:flex;align-items:center;gap:10px}
+.check-group h3 .g-badge{font-size:.78em;font-weight:800;background:var(--brand-soft);color:var(--brand);border-radius:6px;padding:2px 8px}
+.check-group ul{list-style:none;margin:10px 0 0;padding:0}
+.check-group li{display:flex;gap:11px;padding:8px 0;border-top:1px dashed var(--line);font-size:.92em;align-items:flex-start}
+.check-group li:first-child{border-top:0}
+.box{flex:0 0 auto;width:17px;height:17px;border:1.6px solid var(--line-strong);border-radius:4px;margin-top:3px}
+.check-group li .no{color:var(--faint);font-weight:700;font-size:.88em;min-width:22px}
+.legal-list{display:grid;gap:12px}
+.legal-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px 20px;display:grid;grid-template-columns:210px 1fr;gap:6px 22px}
+.legal-item .doc-no{font-weight:800;color:var(--brand);font-size:.92em}
+.legal-item .doc-date{font-size:.85em;color:var(--muted)}
+.legal-item h3{margin:0 0 3px;font-size:1em}
+.legal-item p{margin:0;color:var(--muted);font-size:.9em}
+@media (max-width:900px){
+  .catalog,.check-groups{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .legal-item{grid-template-columns:1fr}
+  .report-doc{padding:28px 20px 24px}
+  .doc-top{grid-template-columns:1fr}
+  .doc-top .motto{text-align:left}
+  .doc-top .motto .rule{margin-left:0}
+  .page-head h1{font-size:1.6em}
+}
+@media (max-width:760px){
+  .ctl-row{grid-template-columns:1fr}
+  table.data thead,table.plain thead{display:none}
+  table.data,table.data tbody,table.data tr,table.data td,
+  table.plain,table.plain tbody,table.plain tr,table.plain td{display:block;width:100%}
+  table.data tr,table.plain tbody tr{border-bottom:2px solid var(--line-strong);padding:8px 0}
+  table.data td,table.plain td{border:0;padding:5px 10px;display:flex;justify-content:space-between;gap:16px;text-align:right}
+  table.data td::before,table.plain td::before{content:attr(data-label);font-weight:700;text-align:left;color:var(--muted);font-size:.8em;text-transform:uppercase;letter-spacing:.03em;padding-top:2px}
+  table.data td.ctr{text-align:right}
+  table.plain td.ent{white-space:normal}
+  table.plain td.stt{width:auto}
+  table.plain td .fields{text-align:right}
+  table.data tr.total td{background:transparent}
+  .sign-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="utilbar"><div class="wrap">
+  <span>Cổng thông tin quốc gia · Quản lý chất thải rắn sinh hoạt Việt Nam</span>
+  <span>Đường dây hỗ trợ (mẫu): 1900 0000 &nbsp; <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
+</div></div>
+<header class="site-header"><div class="wrap">
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0b4634"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
+    <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
+    <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
+  </div>
+  <div class="header-actions">
+    <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
+    <a class="btn btn-ghost" href="../nguoidan/#lich-thu-gom">Tra cứu theo địa chỉ</a>
+    <a class="btn btn-primary" href="../dangky/"><span class="cta-full">Đăng ký dịch vụ</span><span class="cta-short">Đăng ký</span></a>
+  </div>
+</div>
+<nav class="mainnav"><div class="wrap"><ul>
+  <li><a href=".././">Trang chủ</a></li>
+  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false">Người dân <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu">
+      <li><a href="../nguoidan/">Người dân</a></li>
+      <li><a href="../dangky/">Đăng ký một cửa</a></li>
+      <li><a href="../phi-lich/">Phí & lịch thu gom</a></li>
+      <li><a href="../khieunai/">Khiếu nại & phản ánh</a></li>
+    </ul></li>
+  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu">
+      <li><a href="../nguyhai/">Chất thải nguy hại & rác cồng kềnh</a></li>
+      <li><a href="../nongthon/">Nông thôn</a></li>
+      <li><a href="../doanhnghiep/">Doanh nghiệp</a></li>
+    </ul></li>
+  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false" class="current-parent">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu">
+      <li><a href="../quanly/">Quản trị tỉnh/xã</a></li>
+      <li><a href="../donvithugom/">Đơn vị thu gom</a></li>
+      <li><a href="../baocao/" class="current">Trung tâm báo cáo</a></li>
+    </ul></li>
+  <li><a href="../giaiphap/">Giải pháp tổng thể</a></li>
+</ul></div></nav></header>
+<main>
+<section class="hero hero-sub hero-home">
+  <div class="wrap">
+    <p class="hero-eyebrow">Báo cáo & bàn giao</p>
+    <h1 class="hero-title">14 báo cáo chuẩn, xuất file <em>theo tuần, theo tháng</em></h1>
+    <p class="hero-lede">Nơi cơ quan quản lý và đơn vị vận hành tra cứu danh mục báo cáo chuẩn, lập báo cáo định kỳ theo tuần hoặc theo tháng cho từng loại chất thải và từng địa phương, đối chiếu từ điển dữ liệu, checklist bàn giao và căn cứ pháp lý của hệ thống.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#trung-tam">Xem báo cáo tuần</a>
+      <a class="btn btn-outline" href="#trung-tam">Xuất CSV/JSON</a>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="crumb"><span><a href="../">Trang chủ</a> › Trung tâm báo cáo</span></div>
+
+  <p class="muted small"><b>Lưu ý:</b> Đây là trang trình diễn tĩnh. Toàn bộ số liệu trong các báo cáo dưới đây là <b>dữ liệu mẫu</b> được suy ra từ bộ dữ liệu mẫu của hệ thống, không phải số liệu thống kê chính thức và không kết nối API thật.</p>
+
+    <nav class="subnav" aria-label="Mục lục trang">
+      <a href="#danh-muc"><span class="n">01</span>Danh mục báo cáo chuẩn</a>
+      <a href="#trung-tam"><span class="n">02</span>Báo cáo định kỳ tuần / tháng</a>
+      <a href="#tu-dien"><span class="n">03</span>Từ điển dữ liệu</a>
+      <a href="#ban-giao"><span class="n">04</span>Checklist bàn giao</a>
+      <a href="#phap-ly"><span class="n">05</span>Căn cứ pháp lý</a>
+    </nav>
+
+
+
+  <!-- ============ 01 · DANH MỤC BÁO CÁO CHUẨN ============ -->
+  <section class="block" id="danh-muc" aria-labelledby="h-danhmuc">
+    <div class="block-head">
+      <span class="idx">01</span>
+      <h2 id="h-danhmuc">Danh mục 14 báo cáo chuẩn</h2>
+    </div>
+    <p class="block-desc">Hệ thống chuẩn hóa 14 mẫu báo cáo dùng thống nhất cho cấp xã/phường, quận/huyện, tỉnh/thành phố và cấp quốc gia. Hai mẫu BC-13 và BC-14 là báo cáo định kỳ theo tuần và theo tháng — lập trực tiếp tại Trung tâm báo cáo định kỳ ở mục 02 bên dưới.</p>
+    <div class="catalog" id="catalog"></div>
+  </section>
+
+  <!-- ============ 02 · TRUNG TÂM BÁO CÁO ĐỊNH KỲ ============ -->
+  <section class="block" id="trung-tam" aria-labelledby="h-trungtam">
+    <div class="block-head">
+      <span class="idx">02</span>
+      <h2 id="h-trungtam">Trung tâm báo cáo định kỳ — theo tuần / theo tháng</h2>
+    </div>
+    <p class="block-desc">Chọn chu kỳ (tuần 48–52 hoặc tháng 9–12/2026), lọc theo từng loại chất thải và theo địa phương. Báo cáo được trình bày theo mẫu hành chính: số báo cáo, kỳ báo cáo, chỉ số KPI, bảng khối lượng theo địa phương có dòng tổng cộng và bảng so sánh với kỳ trước. File xuất ra khớp đúng bảng đang hiển thị.</p>
+
+    <div class="controls" role="group" aria-label="Bộ lọc báo cáo">
+      <div class="ctl-row">
+        <div class="ctl">
+          <span class="lbl" id="lbl-mode">Chu kỳ báo cáo</span>
+          <div class="seg" role="group" aria-labelledby="lbl-mode">
+            <button type="button" id="modeWeek" aria-pressed="true">Theo tuần · BC-13</button>
+            <button type="button" id="modeMonth" aria-pressed="false">Theo tháng · BC-14</button>
+          </div>
+        </div>
+        <div class="ctl">
+          <label for="periodSel">Kỳ báo cáo</label>
+          <select id="periodSel"></select>
+        </div>
+      </div>
+      <div class="ctl-row">
+        <div class="ctl">
+          <span class="lbl" id="lbl-type">Loại chất thải</span>
+          <div class="chips" role="group" aria-labelledby="lbl-type" id="typeChips">
+            <button type="button" data-type="all" aria-pressed="true">Tất cả các loại</button>
+            <button type="button" data-type="taiche" aria-pressed="false"><span class="dot" style="background:#2e8b57"></span>Rác tái chế</button>
+            <button type="button" data-type="thucpham" aria-pressed="false"><span class="dot" style="background:#c07a1e"></span>Rác thực phẩm</button>
+            <button type="button" data-type="conlai" aria-pressed="false"><span class="dot" style="background:#5b6b8c"></span>Rác còn lại</button>
+            <button type="button" data-type="nguyhai" aria-pressed="false"><span class="dot" style="background:#b3372e"></span>Chất thải nguy hại</button>
+          </div>
+        </div>
+        <div class="ctl">
+          <label for="locSel">Địa phương</label>
+          <select id="locSel"></select>
+        </div>
+      </div>
+      <div class="export-row">
+        <span class="hint">Xuất file theo đúng bộ lọc và bảng đang hiển thị:</span>
+        <button type="button" class="btn btn-primary" id="btnCsv">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v10m0 0 3.5-3.5M10 12 6.5 8.5M3 15.5V17a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 17 17v-1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Xuất CSV
+        </button>
+        <button type="button" class="btn btn-ghost" id="btnJson">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v10m0 0 3.5-3.5M10 12 6.5 8.5M3 15.5V17a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 17 17v-1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Xuất JSON
+        </button>
+        <span class="export-status" id="exportStatus" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="doc-scroll">
+      <article class="report-doc" id="reportDoc" aria-label="Văn bản báo cáo"></article>
+    </div>
+  </section>
+
+  <!-- ============ 03 · TỪ ĐIỂN DỮ LIỆU ============ -->
+  <section class="block" id="tu-dien" aria-labelledby="h-tudien">
+    <div class="block-head">
+      <span class="idx">03</span>
+      <h2 id="h-tudien">Từ điển dữ liệu — 18 nhóm thực thể</h2>
+    </div>
+    <p class="block-desc">Chuẩn dữ liệu dùng chung cho toàn hệ thống: mọi báo cáo, màn hình quản trị và file xuất đều lấy trường dữ liệu từ 18 nhóm thực thể dưới đây, bảo đảm cùng một khái niệm chỉ có một định nghĩa duy nhất.</p>
+    <div class="table-card">
+      <table class="plain" id="dictTable">
+        <thead>
+          <tr><th scope="col">STT</th><th scope="col">Nhóm thực thể</th><th scope="col">Mô tả &amp; trường dữ liệu chính</th><th scope="col">Nguồn cập nhật</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 04 · CHECKLIST BÀN GIAO ============ -->
+  <section class="block" id="ban-giao" aria-labelledby="h-bangiao">
+    <div class="block-head">
+      <span class="idx">04</span>
+      <h2 id="h-bangiao">Checklist bàn giao — 30 đầu mục</h2>
+    </div>
+    <p class="block-desc">Danh mục kiểm tra khi bàn giao vận hành hệ thống giữa đơn vị quản lý và đơn vị thu gom (khi thay đổi nhà thầu, hết hạn hợp đồng hoặc chuyển giao địa bàn). Hai bên đối chiếu từng đầu mục và ký biên bản bàn giao theo nhóm F — Pháp lý &amp; lưu trữ.</p>
+    <div class="check-groups" id="checkGroups"></div>
+  </section>
+
+  <!-- ============ 05 · CĂN CỨ PHÁP LÝ ============ -->
+  <section class="block" id="phap-ly" aria-labelledby="h-phaply">
+    <div class="block-head">
+      <span class="idx">05</span>
+      <h2 id="h-phaply">Căn cứ pháp lý</h2>
+    </div>
+    <p class="block-desc">Các văn bản làm căn cứ xây dựng danh mục báo cáo, chỉ tiêu KPI và quy trình vận hành của hệ thống. Danh mục mang tính tham khảo phục vụ vận hành; hiệu lực từng văn bản cần được đối chiếu tại thời điểm áp dụng.</p>
+    <div class="legal-list">
+      <div class="legal-item">
+        <div><div class="doc-no">Luật số 72/2020/QH14</div><div class="doc-date">Quốc hội · ban hành 17/11/2020 · hiệu lực 01/01/2022</div></div>
+        <div><h3>Luật Bảo vệ môi trường 2020</h3><p>Điều 75 quy định phân loại chất thải rắn sinh hoạt tại nguồn thành 3 nhóm (tái sử dụng/tái chế; thực phẩm; còn lại); Điều 79 quy định chi phí thu gom, vận chuyển và xử lý do chủ nguồn thải chi trả theo khối lượng — căn cứ cho cấu trúc báo cáo theo loại rác và báo cáo phí.</p></div>
+      </div>
+      <div class="legal-item">
+        <div><div class="doc-no">Nghị định 08/2022/NĐ-CP</div><div class="doc-date">Chính phủ · ban hành 10/01/2022</div></div>
+        <div><h3>Quy định chi tiết một số điều của Luật Bảo vệ môi trường</h3><p>Quy định lộ trình và trách nhiệm phân loại chất thải rắn sinh hoạt tại nguồn của hộ gia đình, cá nhân; yêu cầu UBND cấp tỉnh ban hành quy định phân loại và giá dịch vụ — căn cứ cho chỉ tiêu tỷ lệ phân loại và báo cáo theo địa phương.</p></div>
+      </div>
+      <div class="legal-item">
+        <div><div class="doc-no">Thông tư 02/2022/TT-BTNMT</div><div class="doc-date">Bộ Tài nguyên và Môi trường · ban hành 10/01/2022</div></div>
+        <div><h3>Quy định chi tiết thi hành một số điều của Luật Bảo vệ môi trường</h3><p>Hướng dẫn kỹ thuật về phân loại, lưu chứa, thu gom chất thải rắn sinh hoạt và chất thải nguy hại hộ gia đình — căn cứ cho nhóm báo cáo BC-04 (khối lượng theo nhóm chất thải) và BC-08 (chất thải nguy hại hộ gia đình).</p></div>
+      </div>
+      <div class="legal-item">
+        <div><div class="doc-no">Nghị định 45/2022/NĐ-CP</div><div class="doc-date">Chính phủ · ban hành 07/7/2022</div></div>
+        <div><h3>Xử phạt vi phạm hành chính trong lĩnh vực bảo vệ môi trường</h3><p>Quy định mức phạt đối với hành vi không phân loại chất thải rắn sinh hoạt tại nguồn, vứt rác không đúng nơi quy định — căn cứ cho báo cáo khiếu nại, vi phạm và điểm bãi rác tự phát (BC-07, BC-11).</p></div>
+      </div>
+      <div class="legal-item">
+        <div><div class="doc-no">Quyết định 491/QĐ-TTg</div><div class="doc-date">Thủ tướng Chính phủ · ban hành 07/5/2018</div></div>
+        <div><h3>Chiến lược quốc gia về quản lý tổng hợp chất thải rắn đến 2025, tầm nhìn đến 2050</h3><p>Đặt mục tiêu thu gom, xử lý chất thải rắn sinh hoạt đô thị và nông thôn theo từng giai đoạn — căn cứ xây dựng bộ chỉ tiêu KPI (tỷ lệ thu gom, tỷ lệ phân loại, tỷ lệ xử lý) dùng trong báo cáo định kỳ BC-13 và BC-14.</p></div>
+      </div>
+      <div class="legal-item">
+        <div><div class="doc-no">Chỉ thị 41/CT-TTg</div><div class="doc-date">Thủ tướng Chính phủ · ban hành 01/12/2020</div></div>
+        <div><h3>Một số giải pháp cấp bách tăng cường quản lý chất thải rắn</h3><p>Yêu cầu các địa phương rà soát, xử lý bãi rác tự phát, nâng cao năng lực thu gom và công khai thông tin quản lý chất thải — căn cứ cho báo cáo điểm bãi rác tự phát (BC-11) và yêu cầu công khai số liệu tại Trung tâm báo cáo.</p></div>
+      </div>
+    </div>
+  </section>
+<section class="band-dark">
+  <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
+  <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="../dangky/">Đăng ký dịch vụ</a>
+    <a class="btn btn-outline" href="../khieunai/">Gửi khiếu nại</a>
+  </div>
+</section>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><h3>Quản lý chất thải rắn sinh hoạt</h3>
+      <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt.</p>
+      <p class="small">Số liệu 2025: Cục Môi trường — Bộ Nông nghiệp và Môi trường.</p></div>
+    <div><h3>Đơn vị quản lý hệ thống</h3>
+      <p>Cục Môi trường, Bộ Nông nghiệp và Môi trường (thông tin minh họa cho bản demo).<br>
+      Địa chỉ (mẫu): Số 10 Tôn Thất Thuyết, Nam Từ Liêm, Hà Nội.</p></div>
+    <div><h3>Liên hệ</h3>
+      <p>Đường dây (mẫu): 1900 0000<br>Email: hotro@ctrsinhhoat.vn<br>07:30–17:00, thứ 2–thứ 6<br><a href="../khieunai/">Gửi khiếu nại trực tuyến →</a></p></div>
+    <div><h3>Các trang con</h3>
+      <p><a href="../nguoidan/">Người dân</a> · <a href="../dangky/">Đăng ký</a> · <a href="../phi-lich/">Phí &amp; lịch</a><br>
+      <a href="../khieunai/">Khiếu nại</a> · <a href="../nguyhai/">Nguy hại</a> · <a href="../nongthon/">Nông thôn</a><br>
+      <a href="../doanhnghiep/">Doanh nghiệp</a> · <a href="../quanly/">Quản lý</a> · <a href="../donvithugom/">Đơn vị thu gom</a><br>
+      <a href="./">Báo cáo</a> · <a href="../giaiphap/">Giải pháp</a></p></div>
+  </div>
+  <p class="footer-sources">Nguồn số liệu: Cục Môi trường — Bộ Nông nghiệp và Môi trường (2025); Báo cáo giám sát của Quốc hội (2025); TGM Research (2025). Số liệu vận hành trong bản demo là dữ liệu mẫu.</p>
+  <div class="bottom">
+    © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
+    Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
+    Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
+  </div>
+</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ================= DỮ LIỆU MẪU =================
+     Khối lượng cơ sở = tấn/tháng của từng địa phương theo từng loại rác.
+     Số liệu tuần suy ra từ cơ sở tháng (chia 4,33 tuần) nhân hệ số tuần;
+     số liệu tháng nhân hệ số tháng. Mọi số liệu đều là DỮ LIỆU MẪU. */
+  var TYPES = [
+    { id: "taiche",   name: "Rác tái chế" },
+    { id: "thucpham", name: "Rác thực phẩm" },
+    { id: "conlai",   name: "Rác còn lại" },
+    { id: "nguyhai",  name: "Chất thải nguy hại" }
+  ];
+  var LOCS = [
+    { name: "TP. Hồ Chí Minh",  base: { taiche: 32400, thucpham: 121500, conlai: 113400, nguyhai: 2700 }, rate: 97.2 },
+    { name: "Hà Nội",           base: { taiche: 23100, thucpham: 92400,  conlai: 92400,  nguyhai: 2100 }, rate: 96.5 },
+    { name: "Bình Dương",       base: { taiche: 7800,  thucpham: 25200,  conlai: 26400,  nguyhai: 600 },  rate: 95.8 },
+    { name: "Đồng Nai",         base: { taiche: 6840,  thucpham: 24510,  conlai: 25080,  nguyhai: 570 },  rate: 94.9 },
+    { name: "Hải Phòng",        base: { taiche: 6120,  thucpham: 21930,  conlai: 22440,  nguyhai: 510 },  rate: 95.4 },
+    { name: "Đà Nẵng",          base: { taiche: 5040,  thucpham: 15840,  conlai: 14760,  nguyhai: 360 },  rate: 98.1 },
+    { name: "Cần Thơ",          base: { taiche: 3960,  thucpham: 14850,  conlai: 13860,  nguyhai: 330 },  rate: 93.6 },
+    { name: "Khánh Hòa",        base: { taiche: 3510,  thucpham: 11610,  conlai: 11610,  nguyhai: 270 },  rate: 92.8 },
+    { name: "Nghệ An",          base: { taiche: 2640,  thucpham: 10800,  conlai: 10320,  nguyhai: 240 },  rate: 88.4 },
+    { name: "Thừa Thiên Huế",   base: { taiche: 2340,  thucpham: 7920,   conlai: 7560,   nguyhai: 180 },  rate: 91.7 }
+  ];
+  var WEEK_FACTOR  = { 47: 0.97, 48: 0.99, 49: 1.00, 50: 1.02, 51: 1.05, 52: 1.08 };
+  var MONTH_FACTOR = { 8: 0.96, 9: 0.99, 10: 1.01, 11: 1.00, 12: 1.04 };
+  var WEEKS = [
+    { n: 48, label: "Tuần 48/2026", range: "23/11/2026 – 29/11/2026", end: "2026-11-29" },
+    { n: 49, label: "Tuần 49/2026", range: "30/11/2026 – 06/12/2026", end: "2026-12-06" },
+    { n: 50, label: "Tuần 50/2026", range: "07/12/2026 – 13/12/2026", end: "2026-12-13" },
+    { n: 51, label: "Tuần 51/2026", range: "14/12/2026 – 20/12/2026", end: "2026-12-20" },
+    { n: 52, label: "Tuần 52/2026", range: "21/12/2026 – 27/12/2026", end: "2026-12-27" }
+  ];
+  var MONTHS = [
+    { n: 9,  label: "Tháng 9/2026",  range: "01/09/2026 – 30/09/2026", end: "2026-09-30" },
+    { n: 10, label: "Tháng 10/2026", range: "01/10/2026 – 31/10/2026", end: "2026-10-31" },
+    { n: 11, label: "Tháng 11/2026", range: "01/11/2026 – 30/11/2026", end: "2026-11-30" },
+    { n: 12, label: "Tháng 12/2026", range: "01/12/2026 – 31/12/2026", end: "2026-12-31" }
+  ];
+
+  function jitter(li, ti, p) {
+    var h = (li * 31 + ti * 17 + p * 7) % 11;
+    return 1 + (h - 5) * 0.004;
+  }
+  function valueAt(li, ti, mode, p) {
+    var t = TYPES[ti].id;
+    var base = LOCS[li].base[t];
+    var v = mode === "week" ? base / 4.33 * WEEK_FACTOR[p] : base * MONTH_FACTOR[p];
+    return Math.round(v * jitter(li, ti, p));
+  }
+  function rateAt(li, mode, p) {
+    var d = ((p + li) % 5 - 2) * 0.15;
+    var r = LOCS[li].rate + d;
+    return Math.min(99.5, Math.max(80, r));
+  }
+
+  /* ================= TRẠNG THÁI ================= */
+  var state = { mode: "week", period: 49, type: "all", loc: "all" };
+
+  function periods() { return state.mode === "week" ? WEEKS : MONTHS; }
+  function prevPeriodN() { return state.mode === "week" ? state.period - 1 : state.period - 1; }
+  function periodObj() {
+    var list = periods();
+    for (var i = 0; i < list.length; i++) if (list[i].n === state.period) return list[i];
+    return list[0];
+  }
+  function shownTypeIdx() {
+    if (state.type === "all") return [0, 1, 2, 3];
+    for (var i = 0; i < TYPES.length; i++) if (TYPES[i].id === state.type) return [i];
+    return [0, 1, 2, 3];
+  }
+  function shownLocIdx() {
+    if (state.loc === "all") { var a = []; for (var i = 0; i < LOCS.length; i++) a.push(i); return a; }
+    return [parseInt(state.loc, 10)];
+  }
+
+  /* Tính một kỳ: trả về rows [{loc, vals{typeIdx:val}, total, rate}], tong, avgRate, sortRate */
+  function compute(periodN) {
+    var tis = shownTypeIdx(), lis = shownLocIdx();
+    var rows = [], grand = 0, wRate = 0, full = 0, sorted = 0;
+    lis.forEach(function (li) {
+      var vals = {}, tot = 0;
+      tis.forEach(function (ti) { var v = valueAt(li, ti, state.mode, periodN); vals[ti] = v; tot += v; });
+      var rate = rateAt(li, state.mode, periodN);
+      rows.push({ loc: LOCS[li].name, vals: vals, total: tot, rate: rate });
+      grand += tot; wRate += rate * tot;
+      /* Tỷ lệ phân loại tính trên đủ 4 loại của địa phương, bất kể bộ lọc loại rác */
+      var f = 0, s = 0;
+      for (var ti2 = 0; ti2 < 4; ti2++) { var vv = valueAt(li, ti2, state.mode, periodN); f += vv; if (ti2 === 0 || ti2 === 1) s += vv; }
+      full += f; sorted += s;
+    });
+    return {
+      rows: rows, grand: grand,
+      avgRate: grand ? wRate / grand : 0,
+      sortRate: full ? sorted / full * 100 : 0
+    };
+  }
+
+  /* ================= ĐỊNH DẠNG ================= */
+  function fmtNum(n) { return Math.round(n).toLocaleString("vi-VN"); }
+  function fmtPct(x) { return x.toFixed(1).replace(".", ",") + "%"; }
+  function fmtDelta(cur, prev) {
+    if (!prev) return "—";
+    var d = (cur - prev) / prev * 100;
+    var sign = d > 0 ? "+" : "";
+    return sign + d.toFixed(1).replace(".", ",") + "%";
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function issueDateStr(endIso) {
+    var d = new Date(endIso + "T00:00:00");
+    d.setDate(d.getDate() + 1);
+    return "ngày " + ("0" + d.getDate()).slice(-2) + " tháng " + ("0" + (d.getMonth() + 1)).slice(-2) + " năm " + d.getFullYear();
+  }
+
+  /* ================= RENDER BÁO CÁO ================= */
+  var reportDoc = document.getElementById("reportDoc");
+  var currentExport = null; /* {meta, headers, rows, totalRow} — dùng cho CSV/JSON */
+
+  function reportNo() {
+    return state.mode === "week"
+      ? state.period + "/BC13-CTRSH"
+      : state.period + "/BC14-CTRSH";
+  }
+
+  function renderReport() {
+    var p = periodObj();
+    var cur = compute(state.period);
+    var prev = compute(prevPeriodN());
+    var tis = shownTypeIdx();
+    var typeName = state.type === "all" ? "Tất cả các loại chất thải" :
+      TYPES.filter(function (t) { return t.id === state.type; })[0].name;
+    var locName = state.loc === "all" ? "Toàn quốc (" + LOCS.length + " địa phương có số liệu)" : LOCS[parseInt(state.loc, 10)].name;
+    var prevLabel = state.mode === "week" ? "Tuần " + prevPeriodN() + "/2026" : "Tháng " + prevPeriodN() + "/2026";
+    var grandDelta = fmtDelta(cur.grand, prev.grand);
+
+    /* --- Bảng chính --- */
+    var headCells = '<th scope="col">STT</th><th scope="col" style="text-align:left">Địa phương</th>';
+    tis.forEach(function (ti) { headCells += '<th scope="col" class="num">' + TYPES[ti].name + " (tấn)</th>"; });
+    headCells += '<th scope="col" class="num">Tổng cộng (tấn)</th><th scope="col">Tỷ lệ thu gom (%)</th>';
+
+    var bodyRows = "";
+    cur.rows.forEach(function (r, i) {
+      bodyRows += "<tr><td class=\"ctr\" data-label=\"STT\">" + (i + 1) + "</td><td data-label=\"Địa phương\"><strong>" + esc(r.loc) + "</strong></td>";
+      tis.forEach(function (ti) { bodyRows += '<td class="num" data-label="' + TYPES[ti].name + ' (tấn)">' + fmtNum(r.vals[ti]) + "</td>"; });
+      bodyRows += '<td class="num" data-label="Tổng cộng (tấn)"><strong>' + fmtNum(r.total) + "</strong></td>";
+      bodyRows += '<td class="ctr" data-label="Tỷ lệ thu gom (%)">' + fmtPct(r.rate) + "</td></tr>";
+    });
+    var totals = {};
+    tis.forEach(function (ti) { totals[ti] = cur.rows.reduce(function (s, r) { return s + r.vals[ti]; }, 0); });
+    var totalRowHtml = '<tr class="total"><td class="ctr" data-label="STT"></td><td data-label="Địa phương">TỔNG CỘNG</td>';
+    tis.forEach(function (ti) { totalRowHtml += '<td class="num" data-label="' + TYPES[ti].name + ' (tấn)">' + fmtNum(totals[ti]) + "</td>"; });
+    totalRowHtml += '<td class="num" data-label="Tổng cộng (tấn)">' + fmtNum(cur.grand) + "</td>";
+    totalRowHtml += '<td class="ctr" data-label="Tỷ lệ thu gom (%)">' + fmtPct(cur.avgRate) + "</td></tr>";
+
+    /* --- Bảng so sánh kỳ trước --- */
+    function cmpRow(label, c, pr, format, invert) {
+      var d = pr ? (c - pr) : 0;
+      var cls = Math.abs(d) < 0.0001 ? "" : ((d > 0) !== !!invert ? "delta-up" : "delta-down");
+      var txt = format === "num" ? fmtDelta(c, pr) : ((d > 0 ? "+" : "") + d.toFixed(1).replace(".", ",") + " điểm %");
+      return "<tr><td data-label=\"Chỉ tiêu\">" + label + "</td>" +
+        '<td class="num" data-label="Kỳ này">' + (format === "num" ? fmtNum(c) : fmtPct(c)) + "</td>" +
+        '<td class="num" data-label="' + prevLabel + '">' + (format === "num" ? fmtNum(pr) : fmtPct(pr)) + "</td>" +
+        '<td class="ctr ' + cls + '" data-label="Chênh lệch">' + txt + "</td></tr>";
+    }
+    var cmpRows =
+      cmpRow("Tổng khối lượng (tấn)", cur.grand, prev.grand, "num", false) +
+      cmpRow("Tỷ lệ thu gom bình quân", cur.avgRate, prev.avgRate, "pct", true) +
+      cmpRow("Tỷ lệ phân loại tại nguồn", cur.sortRate, prev.sortRate, "pct", true);
+
+    var title = state.mode === "week"
+      ? "Báo cáo định kỳ theo tuần<br/>khối lượng chất thải rắn sinh hoạt"
+      : "Báo cáo định kỳ theo tháng<br/>khối lượng chất thải rắn sinh hoạt";
+
+    reportDoc.innerHTML =
+      '<div class="doc-top">' +
+        '<div class="org">Hệ thống Quản lý chất thải rắn sinh hoạt<br/><span class="sys">Trung tâm báo cáo · lll.vn/baocao</span><div class="rule-l"></div></div>' +
+        '<div class="motto"><div class="nation">Cộng hòa xã hội chủ nghĩa Việt Nam</div><div class="indep">Độc lập – Tự do – Hạnh phúc</div><div class="rule"></div></div>' +
+      "</div>" +
+      '<div class="doc-meta"><span>Số: ' + reportNo() + "</span><span class=\"place\">Hà Nội, " + issueDateStr(p.end) + "</span></div>" +
+      '<h2 class="doc-title">' + title + "</h2>" +
+      '<p class="doc-period">Kỳ báo cáo: ' + p.label + " (" + p.range + ")</p>" +
+      '<p class="doc-scope">Phạm vi số liệu: ' + esc(typeName) + " · " + esc(locName) + " · Mẫu báo cáo " + (state.mode === "week" ? "BC-13" : "BC-14") + "</p>" +
+
+      '<div class="doc-sec-title">I. Chỉ số tổng hợp (KPI)</div>' +
+      '<div class="kpis">' +
+        '<div class="kpi"><div class="k-lbl">Tổng khối lượng kỳ này</div><div class="k-val">' + fmtNum(cur.grand) + " <small>tấn</small></div>" + '<div class="k-sub">So kỳ trước: <span class="' + (cur.grand >= prev.grand ? "delta-up" : "delta-down") + '">' + grandDelta + "</span></div></div>" +
+        '<div class="kpi"><div class="k-lbl">Tỷ lệ thu gom bình quân</div><div class="k-val">' + fmtPct(cur.avgRate) + '</div><div class="k-sub">Gia quyền theo khối lượng từng địa phương</div></div>' +
+        '<div class="kpi"><div class="k-lbl">Tỷ lệ phân loại tại nguồn</div><div class="k-val">' + fmtPct(cur.sortRate) + '</div><div class="k-sub">Phần tái chế + thực phẩm trên tổng phát sinh</div></div>' +
+        '<div class="kpi"><div class="k-lbl">Địa phương trong báo cáo</div><div class="k-val">' + cur.rows.length + " <small>/ " + LOCS.length + '</small></div><div class="k-sub">Đủ số liệu kỳ ' + p.label.toLowerCase() + "</div></div>" +
+      "</div>" +
+
+      '<div class="doc-sec-title">II. Khối lượng theo địa phương</div>' +
+      '<table class="data"><thead><tr>' + headCells + "</tr></thead><tbody>" + bodyRows + totalRowHtml + "</tbody></table>" +
+
+      '<div class="doc-sec-title">III. So sánh với kỳ trước (' + prevLabel + ")</div>" +
+      '<table class="data"><thead><tr><th scope="col" style="text-align:left">Chỉ tiêu</th><th scope="col" class="num">Kỳ này</th><th scope="col" class="num">' + prevLabel + '</th><th scope="col">Chênh lệch</th></tr></thead><tbody>' + cmpRows + "</tbody></table>" +
+
+      '<div class="doc-sec-title">IV. Ghi chú</div>' +
+      '<ul class="doc-note">' +
+        "<li>Khối lượng tính theo phiếu cân tại điểm tập kết và trạm trung chuyển, tổng hợp từ báo cáo của các địa phương trong kỳ.</li>" +
+        "<li>Tỷ lệ thu gom bình quân được gia quyền theo khối lượng của từng địa phương; tỷ lệ phân loại tại nguồn tính trên đủ 4 nhóm chất thải.</li>" +
+        "<li>Báo cáo do Trung tâm báo cáo của hệ thống lập tự động từ dữ liệu các địa phương gửi về; số liệu được khóa khi hết hạn gửi của kỳ.</li>" +
+      "</ul>" +
+      '<div class="sign-row">' +
+        '<div><div class="role">Người lập báo cáo</div><div class="hint">(Ký, ghi rõ họ tên)</div><div class="space"></div></div>' +
+        '<div><div class="role">Trưởng đơn vị quản lý</div><div class="hint">(Ký, đóng dấu)</div><div class="space"></div></div>' +
+      "</div>" +
+      '<div class="doc-foot">Nguồn số liệu: bộ dữ liệu mẫu của hệ thống Quản lý chất thải rắn sinh hoạt (bản trình diễn). Toàn bộ số liệu trong báo cáo này là <strong>dữ liệu mẫu</strong>, suy ra từ khối lượng cơ sở tháng của từng địa phương, không phải số liệu thống kê chính thức. · Mẫu ' + (state.mode === "week" ? "BC-13" : "BC-14") + " · Trung tâm báo cáo — lll.vn/baocao</div>";
+
+    /* Dữ liệu xuất file — khớp đúng bảng II đang hiển thị */
+    var headers = ["STT", "Địa phương"];
+    tis.forEach(function (ti) { headers.push(TYPES[ti].name + " (tấn)"); });
+    headers.push("Tổng cộng (tấn)", "Tỷ lệ thu gom (%)");
+    var expRows = cur.rows.map(function (r, i) {
+      var row = [i + 1, r.loc];
+      tis.forEach(function (ti) { row.push(r.vals[ti]); });
+      row.push(r.total, Math.round(r.rate * 10) / 10);
+      return row;
+    });
+    var expTotal = ["", "TỔNG CỘNG"];
+    tis.forEach(function (ti) { expTotal.push(totals[ti]); });
+    expTotal.push(cur.grand, Math.round(cur.avgRate * 10) / 10);
+    currentExport = {
+      meta: {
+        soBaoCao: reportNo(),
+        mauBaoCao: state.mode === "week" ? "BC-13" : "BC-14",
+        kyBaoCao: p.label,
+        khoangThoiGian: p.range,
+        loaiChatThai: typeName,
+        diaPhuong: locName,
+        ghiChu: "Dữ liệu mẫu — bản trình diễn, không phải số liệu thống kê chính thức."
+      },
+      headers: headers, rows: expRows, totalRow: expTotal,
+      fileBase: (state.mode === "week" ? "baocao-tuan-" + state.period : "baocao-thang-" + state.period) + "-2026"
+    };
+  }
+
+  /* ================= XUẤT FILE =================
+     Dùng helper chung downloadCSV/downloadJSON (assets/app.js). Lưu ý: helper
+     chung phân cách CSV bằng dấu phẩy; bản artifact gốc dùng dấu chấm phẩy.
+     Nội dung file tải về chưa kiểm chứng được bằng bấm live. */
+  var exportStatus = document.getElementById("exportStatus");
+  document.getElementById("btnCsv").addEventListener("click", function () {
+    if (!currentExport) return;
+    downloadCSV(currentExport.fileBase + ".csv", currentExport.headers,
+      currentExport.rows.concat([currentExport.totalRow]));
+    exportStatus.textContent = "Đã xuất file " + currentExport.fileBase + ".csv";
+  });
+  document.getElementById("btnJson").addEventListener("click", function () {
+    if (!currentExport) return;
+    var keys = ["stt", "diaPhuong"];
+    shownTypeIdx().forEach(function (ti) { keys.push(TYPES[ti].id); });
+    keys.push("tongCong", "tyLeThuGom");
+    function toObj(r) { var o = {}; keys.forEach(function (k, i) { o[k] = r[i]; }); return o; }
+    var payload = {
+      baoCao: currentExport.meta,
+      bangSoLieu: currentExport.rows.map(toObj),
+      tongCong: toObj(currentExport.totalRow)
+    };
+    downloadJSON(currentExport.fileBase + ".json", payload);
+    exportStatus.textContent = "Đã xuất file " + currentExport.fileBase + ".json";
+  });
+
+  /* ================= ĐIỀU KHIỂN ================= */
+  var periodSel = document.getElementById("periodSel");
+  var locSel = document.getElementById("locSel");
+  function fillPeriods() {
+    periodSel.innerHTML = periods().map(function (p) {
+      return '<option value="' + p.n + '">' + p.label + " (" + p.range + ")</option>";
+    }).join("");
+    periodSel.value = String(state.period);
+  }
+  locSel.innerHTML = '<option value="all">Tất cả địa phương (toàn quốc)</option>' +
+    LOCS.map(function (l, i) { return '<option value="' + i + '">' + esc(l.name) + "</option>"; }).join("");
+
+  var modeWeek = document.getElementById("modeWeek");
+  var modeMonth = document.getElementById("modeMonth");
+  function setMode(m) {
+    state.mode = m;
+    state.period = m === "week" ? 49 : 11;
+    modeWeek.setAttribute("aria-pressed", m === "week" ? "true" : "false");
+    modeMonth.setAttribute("aria-pressed", m === "month" ? "true" : "false");
+    fillPeriods();
+    renderReport();
+  }
+  modeWeek.addEventListener("click", function () { setMode("week"); });
+  modeMonth.addEventListener("click", function () { setMode("month"); });
+  periodSel.addEventListener("change", function () { state.period = parseInt(periodSel.value, 10); renderReport(); });
+  locSel.addEventListener("change", function () { state.loc = locSel.value; renderReport(); });
+  document.getElementById("typeChips").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-type]");
+    if (!btn) return;
+    state.type = btn.getAttribute("data-type");
+    var all = this.querySelectorAll("button[data-type]");
+    for (var i = 0; i < all.length; i++) all[i].setAttribute("aria-pressed", all[i] === btn ? "true" : "false");
+    renderReport();
+  });
+
+  /* ================= DANH MỤC BC-01..BC-14 ================= */
+  var CATALOG = [
+    { code: "BC-01", name: "Báo cáo tổng hợp phát sinh chất thải rắn sinh hoạt toàn quốc", cycle: "Tháng", desc: "Tổng khối lượng phát sinh, thu gom và xử lý trên phạm vi cả nước, tổng hợp từ báo cáo của 63 tỉnh, thành phố.", recv: "Cơ quan quản lý cấp quốc gia", fmt: "PDF · CSV · JSON" },
+    { code: "BC-02", name: "Báo cáo tỷ lệ thu gom theo địa phương", cycle: "Tháng", desc: "Tỷ lệ thu gom của từng tỉnh/thành, quận/huyện và xã/phường, đối chiếu mục tiêu thu gom đô thị và nông thôn.", recv: "UBND các cấp", fmt: "PDF · CSV" },
+    { code: "BC-03", name: "Báo cáo tỷ lệ phân loại tại nguồn", cycle: "Tháng", desc: "Tỷ lệ hộ gia đình thực hiện phân loại đúng 3 nhóm theo Điều 75 Luật Bảo vệ môi trường 2020, theo địa bàn và theo thời gian.", recv: "Cơ quan quản lý địa phương", fmt: "PDF · CSV · JSON" },
+    { code: "BC-04", name: "Báo cáo khối lượng theo nhóm chất thải", cycle: "Tuần", desc: "Khối lượng từng nhóm: tái chế, thực phẩm, còn lại và chất thải nguy hại hộ gia đình, từ phiếu cân tại điểm tập kết.", recv: "Đơn vị quản lý, đơn vị thu gom", fmt: "CSV · JSON" },
+    { code: "BC-05", name: "Báo cáo tình hình xử lý chất thải", cycle: "Tháng", desc: "Khối lượng theo công nghệ xử lý: chôn lấp hợp vệ sinh, đốt, tái chế, ủ compost và xử lý chất thải nguy hại.", recv: "Cơ quan quản lý cấp tỉnh, quốc gia", fmt: "PDF · CSV" },
+    { code: "BC-06", name: "Báo cáo doanh thu phí dịch vụ thu gom, vận chuyển, xử lý", cycle: "Tháng", desc: "Số hộ đã thu phí, doanh thu theo kỳ và theo địa phương, tỷ lệ nợ đọng, đối chiếu đơn giá theo quyết định của UBND cấp tỉnh.", recv: "Đơn vị quản lý, đơn vị thu gom", fmt: "PDF · CSV" },
+    { code: "BC-07", name: "Báo cáo khiếu nại và tiến độ xử lý", cycle: "Tuần", desc: "Số khiếu nại tiếp nhận, phân loại nội dung, tỷ lệ xử lý đúng hạn và các vụ việc quá hạn theo đơn vị phụ trách.", recv: "Cơ quan quản lý địa phương", fmt: "PDF · CSV" },
+    { code: "BC-08", name: "Báo cáo chất thải nguy hại hộ gia đình", cycle: "Tháng", desc: "Khối lượng pin, bóng đèn, hóa chất, thiết bị điện tử thải bỏ được thu gom theo lịch hẹn và bàn giao cho đơn vị xử lý có giấy phép.", recv: "Cơ quan quản lý, đơn vị xử lý", fmt: "PDF · CSV · JSON" },
+    { code: "BC-09", name: "Báo cáo hoạt động đơn vị thu gom và phương tiện", cycle: "Tuần", desc: "Số tuyến hoạt động, lượt xe, tỷ lệ hoàn thành tuyến, phương tiện đến hạn kiểm định và sự cố vận hành trong kỳ.", recv: "Đơn vị quản lý", fmt: "PDF · CSV" },
+    { code: "BC-10", name: "Báo cáo khu vực nông thôn", cycle: "Quý", desc: "Tỷ lệ thu gom nông thôn, số thôn/ấp có điểm tập kết, mô hình tự quản và khoảng trống dịch vụ theo từng xã.", recv: "UBND cấp huyện, tỉnh", fmt: "PDF · CSV" },
+    { code: "BC-11", name: "Báo cáo điểm bãi rác tự phát", cycle: "Tháng", desc: "Số điểm bãi rác tự phát phát hiện qua phản ánh người dân, diện tích ước tính, tiến độ xử lý và điểm tái phát.", recv: "Cơ quan quản lý địa phương", fmt: "PDF · CSV" },
+    { code: "BC-12", name: "Báo cáo tích điểm phân loại (Điểm xanh)", cycle: "Tháng", desc: "Số hộ tham gia tích điểm khi phân loại đúng, tổng điểm đã cấp, điểm đã đổi quà và hiệu quả theo địa bàn.", recv: "Đơn vị quản lý, đối tác đổi quà", fmt: "CSV · JSON" },
+    { code: "BC-13", name: "Báo cáo định kỳ theo tuần", cycle: "Tuần", desc: "Báo cáo hành chính theo tuần (tuần 48–52/2026): KPI tổng hợp, khối lượng theo địa phương và từng loại rác, so sánh với tuần trước, xuất CSV/JSON.", recv: "Chính quyền, đơn vị quản lý", fmt: "Mẫu hành chính · CSV · JSON", periodic: "week" },
+    { code: "BC-14", name: "Báo cáo định kỳ theo tháng", cycle: "Tháng", desc: "Báo cáo hành chính theo tháng (tháng 9–12/2026): KPI tổng hợp, khối lượng theo địa phương và từng loại rác, so sánh với tháng trước, xuất CSV/JSON.", recv: "Chính quyền, đơn vị quản lý", fmt: "Mẫu hành chính · CSV · JSON", periodic: "month" }
+  ];
+  document.getElementById("catalog").innerHTML = CATALOG.map(function (c) {
+    return '<article class="bc-card' + (c.periodic ? " periodic" : "") + '">' +
+      '<div class="top"><span class="bc-code">' + c.code + '</span><span class="bc-cycle">Chu kỳ: ' + c.cycle + "</span></div>" +
+      "<h3>" + c.name + "</h3><p>" + c.desc + "</p>" +
+      '<div class="bc-meta"><span>Đối tượng nhận: <b>' + c.recv + '</b></span><span>Định dạng: <b>' + c.fmt + "</b></span></div>" +
+      (c.periodic ? '<button type="button" class="bc-open" data-open-mode="' + c.periodic + '">Mở trong Trung tâm báo cáo ↓</button>' : "") +
+      "</article>";
+  }).join("");
+  document.getElementById("catalog").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-open-mode]");
+    if (!btn) return;
+    setMode(btn.getAttribute("data-open-mode"));
+    document.getElementById("trung-tam").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* ================= TỪ ĐIỂN DỮ LIỆU (18 NHÓM) ================= */
+  var DICT = [
+    ["Hộ gia đình & chủ hộ", "Hộ sử dụng dịch vụ thu gom và địa chỉ thu gom.", "Mã hộ · họ tên chủ hộ · địa chỉ · số nhân khẩu · loại thùng · mã QR hộ", "Đăng ký một cửa"],
+    ["Địa bàn hành chính", "Đơn vị hành chính các cấp làm khung tổng hợp số liệu.", "Tỉnh/thành phố · quận/huyện · phường/xã · tổ dân phố/thôn · mã địa bàn", "Danh mục hành chính"],
+    ["Điểm tập kết & trạm trung chuyển", "Nơi tập kết rác tạm thời trước khi vận chuyển đi xử lý.", "Mã điểm · tọa độ · sức chứa (tấn/ngày) · giờ hoạt động · địa bàn phục vụ", "Đơn vị thu gom"],
+    ["Tuyến thu gom", "Lộ trình và lịch thu gom theo địa bàn.", "Mã tuyến · địa bàn phụ trách · tần suất · khung giờ · đơn vị phụ trách", "Đơn vị thu gom"],
+    ["Phương tiện vận chuyển", "Xe và thiết bị phục vụ thu gom, vận chuyển.", "Biển số · loại xe · tải trọng · định vị GPS · hạn kiểm định", "Đơn vị thu gom"],
+    ["Đơn vị thu gom", "Tổ chức, doanh nghiệp, hợp tác xã cung cấp dịch vụ.", "Mã đơn vị · giấy phép hoạt động · địa bàn · hợp đồng đang hiệu lực", "Quản trị hệ thống"],
+    ["Nhân sự thu gom", "Công nhân và lái xe trực tiếp thực hiện tuyến.", "Mã nhân viên · đơn vị · ca làm việc · tuyến phụ trách · bảo hộ lao động", "Đơn vị thu gom"],
+    ["Hợp đồng dịch vụ", "Hợp đồng cung cấp dịch vụ thu gom, vận chuyển, xử lý.", "Số hợp đồng · giá trị · thời hạn · phạm vi địa bàn · đơn giá áp dụng", "Đơn vị quản lý"],
+    ["Phiếu cân & khối lượng", "Chứng từ cân khối lượng tại điểm tập kết, trạm trung chuyển.", "Mã phiếu · điểm cân · khối lượng theo nhóm rác · thời gian · biển số xe", "Trạm cân / điểm tập kết"],
+    ["Phân loại tại nguồn", "Kết quả phân loại của hộ tại mỗi lượt thu gom.", "Mã hộ · nhóm rác · kết quả quét mã QR · điểm phân loại · thời gian", "Ứng dụng thu gom"],
+    ["Phí dịch vụ & hóa đơn", "Phí thu gom, vận chuyển, xử lý phải nộp của từng hộ.", "Mã hộ · kỳ phí · đơn giá · số tiền · trạng thái thanh toán", "Hệ thống thu phí"],
+    ["Khiếu nại & phản ánh", "Phản ánh của người dân và tiến độ xử lý của cơ quan phụ trách.", "Mã khiếu nại · nội dung · địa điểm · hạn xử lý · trạng thái · kết quả", "Cổng khiếu nại"],
+    ["Chất thải nguy hại hộ gia đình", "Pin, bóng đèn, hóa chất, thiết bị điện tử thải bỏ từ hộ gia đình.", "Loại chất thải · khối lượng · lịch hẹn thu gom · đơn vị xử lý", "Đặt lịch thu gom"],
+    ["Rác cồng kềnh", "Bàn ghế, nệm, thiết bị lớn cần thu gom theo lịch hẹn riêng.", "Loại đồ vật · kích thước ước tính · lịch hẹn · phí xử lý", "Đặt lịch thu gom"],
+    ["Điểm bãi rác tự phát", "Điểm đổ rác trái phép do người dân phản ánh hoặc tuần tra phát hiện.", "Tọa độ · diện tích ước tính · mức độ · trạng thái xử lý · ảnh hiện trường", "Phản ánh người dân"],
+    ["Điểm xanh & tích điểm", "Điểm thưởng cho hộ phân loại đúng, dùng đổi quà/dịch vụ.", "Mã hộ · điểm tích lũy · lịch sử cộng/trừ · quà đã đổi", "Ứng dụng người dân"],
+    ["Đối tác thu mua phế liệu", "Cá nhân, cơ sở ve chai được đưa vào hệ thống chính thức.", "Mã đối tác · nhóm vật liệu thu mua · giá tham khảo · khu vực hoạt động", "Đăng ký đối tác"],
+    ["Báo cáo & chỉ tiêu KPI", "Định nghĩa mẫu báo cáo chuẩn và công thức tính chỉ tiêu.", "Mã báo cáo (BC-01…BC-14) · kỳ · chỉ tiêu · công thức · nguồn số liệu", "Trung tâm báo cáo"]
+  ];
+  document.querySelector("#dictTable tbody").innerHTML = DICT.map(function (d, i) {
+    return "<tr><td class=\"stt\" data-label=\"STT\">" + (i + 1) + "</td>" +
+      '<td class="ent" data-label="Nhóm thực thể">' + d[0] + "</td>" +
+      '<td data-label="Mô tả & trường dữ liệu chính">' + d[1] + '<span class="fields">' + d[2] + "</span></td>" +
+      '<td class="src" data-label="Nguồn cập nhật">' + d[3] + "</td></tr>";
+  }).join("");
+
+  /* ================= CHECKLIST BÀN GIAO (30 MỤC) ================= */
+  var CHECKS = [
+    { g: "A · Dữ liệu & hệ thống", items: [
+      "Sao lưu toàn bộ cơ sở dữ liệu trước thời điểm bàn giao",
+      "Đối chiếu tổng số hộ đăng ký với danh sách địa bàn thực tế",
+      "Kiểm tra tính toàn vẹn của phiếu cân kỳ cuối trước bàn giao",
+      "Bàn giao từ điển dữ liệu và quy trình cập nhật số liệu",
+      "Kiểm thử khôi phục dữ liệu từ bản sao lưu gần nhất" ] },
+    { g: "B · Tài khoản & phân quyền", items: [
+      "Thu hồi tài khoản của nhân sự đã nghỉ việc hoặc chuyển công tác",
+      "Rà soát quyền truy cập theo cấp tỉnh, huyện, xã của hai bên",
+      "Đổi mật khẩu các tài khoản quản trị hệ thống",
+      "Bàn giao danh sách tài khoản đang hoạt động và người phụ trách",
+      "Bật xác thực hai lớp cho tài khoản quản trị" ] },
+    { g: "C · Vận hành thu gom", items: [
+      "Bàn giao danh sách tuyến và lịch thu gom hiện hành",
+      "Đối chiếu danh sách phương tiện, biển số và hạn kiểm định",
+      "Bàn giao danh sách điểm tập kết và trạm trung chuyển",
+      "Xác nhận ca trực và nhân sự thu gom theo từng tuyến",
+      "Bàn giao quy trình xử lý sự cố tràn đổ, xe hỏng giữa tuyến" ] },
+    { g: "D · Tài chính & phí dịch vụ", items: [
+      "Đối chiếu công nợ phí dịch vụ của hộ dân theo từng kỳ",
+      "Bàn giao bảng đơn giá hiện hành theo quyết định của địa phương",
+      "Kiểm tra hóa đơn chưa thanh toán và kế hoạch đôn đốc thu",
+      "Đối chiếu số dư điểm xanh và nghĩa vụ đổi quà cho người dân",
+      "Bàn giao chứng từ các hợp đồng dịch vụ còn hiệu lực" ] },
+    { g: "E · Báo cáo & khiếu nại", items: [
+      "Kiểm tra báo cáo kỳ cuối đã khóa số liệu trước bàn giao",
+      "Bàn giao danh sách khiếu nại chưa xử lý kèm hạn xử lý",
+      "Xác nhận bộ mẫu báo cáo chuẩn BC-01 đến BC-14 đang áp dụng",
+      "Đối chiếu chỉ tiêu KPI kỳ bàn giao với kỳ liền trước",
+      "Lưu trữ bản cứng các báo cáo đã ký theo quy định lưu trữ" ] },
+    { g: "F · Pháp lý & lưu trữ", items: [
+      "Bàn giao văn bản pháp lý và quyết định giá của địa phương",
+      "Kiểm tra thời hạn giấy phép hoạt động của đơn vị thu gom",
+      "Lập biên bản bàn giao có chữ ký và đóng dấu của hai bên",
+      "Niêm phong, lập mục lục hồ sơ giấy theo thời hạn lưu trữ",
+      "Công bố đầu mối liên hệ mới cho người dân sau bàn giao" ] }
+  ];
+  var checkNo = 0;
+  document.getElementById("checkGroups").innerHTML = CHECKS.map(function (grp) {
+    var lis = grp.items.map(function (it) {
+      checkNo++;
+      return '<li><span class="box" aria-hidden="true"></span><span class="no">' + checkNo + '.</span><span>' + it + "</span></li>";
+    }).join("");
+    return '<div class="check-group"><h3><span class="g-badge">Nhóm ' + grp.g.split(" · ")[0] + "</span>" + grp.g.split(" · ")[1] + "</h3><ul>" + lis + "</ul></div>";
+  }).join("");
+
+  /* ================= KHỞI TẠO ================= */
+  fillPeriods();
+  renderReport();
+})();
+</script>
+</body>
+</html>
