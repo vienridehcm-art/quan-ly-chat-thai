@@ -35,7 +35,7 @@ p{margin:0 0 .8em}
 /* Thanh tiện ích */
 .utilbar{background:var(--green-deep);color:#cfe6d6;font-size:.85em}
 .utilbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
-.utilbar .badge-demo{background:var(--yellow);color:#231a00;font-weight:700;border-radius:999px;padding:1px 10px}
+.utilbar .badge-demo{background:var(--yellow);color:#231a00;font-weight:700;border-radius:999px;padding:1px 10px;white-space:nowrap}
 
 /* Header dính (Lead-Free: header trắng dính, logo tròn + tên + nav + nút cam).
    Nav (.mainnav) nằm TRONG header nên dính cùng header, không cần sticky riêng.
@@ -50,7 +50,7 @@ p{margin:0 0 .8em}
 .brand-title{font-family:"Fraunces",Georgia,serif;font-size:1.3em;line-height:1.2;margin:0;color:var(--green)}
 .brand p{margin:0;color:var(--muted);font-size:.9em}
 .header-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
-.menu-toggle{display:none}
+.header-actions .menu-toggle{display:none}
 .cta-short{display:none}
 
 /* Nút */
@@ -228,12 +228,14 @@ textarea{min-height:90px;resize:vertical}
   .site-footer .cols{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
-  .brand p{display:none}
+  .brand .brand-sub{display:none}
   .brand-title{font-size:1.05em}
-  .header-actions .btn-ghost{display:none}
+  .utilbar .wrap{flex-direction:column;align-items:flex-start;gap:2px}
+  .utilbar .util-long{display:none}
+  .header-actions a.btn-ghost{display:none}
   .cta-full{display:none}
   .cta-short{display:inline}
-  .menu-toggle{display:inline-block}
+  .header-actions .menu-toggle{display:inline-block}
   .mainnav ul{display:none;flex-direction:column}
   .mainnav ul.open{display:flex}
   .mainnav a{border-radius:0}
@@ -266,7 +268,8 @@ textarea{min-height:90px;resize:vertical}
   .hero-business{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-business.webp)}
   .hero-community{background-image:linear-gradient(100deg,rgba(7,51,37,.72) 0%,rgba(7,51,37,.55) 45%,rgba(7,51,37,.18) 100%),url(hero-community.webp)}
   .hero-title,.hero-lede{text-shadow:0 1px 12px rgba(7,51,37,.45)}
-  .hero .wrap{padding-top:48px;padding-bottom:72px}
+  .hero .wrap{padding-top:48px;padding-bottom:72px;padding-left:20px;padding-right:20px}
+  .hero-eyebrow{letter-spacing:.08em;overflow-wrap:break-word}
   .hero-sub .wrap{padding-top:40px;padding-bottom:48px}
   .hero .btn-row{flex-direction:column;align-items:stretch}
   .hero .btn-row .btn{width:100%}
