@@ -1,1 +1,758 @@
-<!-- placeholder -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Phí &amp; lịch thu gom | Quản lý chất thải rắn sinh hoạt</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.page-head{padding:24px 0 6px}
+.page-head h2{font-size:1.7em;margin:0 0 10px}
+.lede{max-width:780px;color:var(--muted);margin:0}
+.quickfacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.qf{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 16px}
+.qf b{display:block;font-size:1.05em;line-height:1.3}
+.qf span{font-size:.85em;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.toc a{background:var(--card);border:1px solid var(--border2);color:var(--text);font-weight:600;font-size:.9em;padding:9px 14px;border-radius:999px}
+.toc a:hover{border-color:var(--green);color:var(--green);text-decoration:none}
+.sec-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.sec-num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.05em}
+.sec-head h3{margin:0 0 4px}
+.sec-head p{margin:0;color:var(--muted)}
+section.block{padding:24px 0 6px}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}
+.hint{font-size:.85em;color:var(--muted);margin:4px 0 0}
+.src-note{font-size:.9em;color:var(--muted);margin:10px 0 0}
+.price{font-weight:700}
+.decision{font-weight:600}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85em;font-weight:700;margin:1px}
+.pill.food{background:#dff2e3;color:#0c4a2c}
+.pill.recycle{background:#e0eefb;color:#0b4a7a}
+.pill.rest{background:#eceff0;color:#455056}
+.pill.hazard{background:var(--red-bg);color:var(--red)}
+.pill.bulky{background:var(--amber-bg);color:var(--amber)}
+.pill.teal{background:#e0f2f0;color:#0b6b5e}
+.route-head{margin-top:20px}
+.route-code{display:inline-block;background:var(--green-dark);color:#fff;font-weight:800;border-radius:8px;padding:6px 14px;margin-bottom:10px}
+.route-head dl{margin:0;display:grid;gap:4px}
+.route-head dl div{display:flex;gap:10px}
+.route-head dt{font-weight:700;color:var(--muted);min-width:170px}
+.route-head dd{margin:0}
+.empty-state{background:var(--card2);border:1px dashed var(--border2);border-radius:var(--radius);padding:16px;margin-top:16px;color:var(--muted)}
+.form-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.form-msg{font-size:.92em}
+.form-msg.err{color:var(--red);font-weight:600}
+.note{display:flex;gap:12px;background:var(--amber-bg);border:1px solid #ecd9a8;border-radius:var(--radius);padding:14px 16px;margin:12px 0}
+.note p{margin:0}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.compare-panel{border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.compare-panel.flat{background:var(--card2)}
+.compare-panel.bykg{background:var(--green-soft)}
+.compare-panel h4{margin:0 0 4px}
+.compare-panel .desc{font-size:.92em;color:var(--muted);margin:0 0 10px}
+.compare-panel .amount{font-size:1.7em;font-weight:800}
+.compare-panel .amount small{font-size:.55em;font-weight:600;color:var(--muted)}
+.compare-panel .formula{font-size:.9em;color:var(--muted);margin:6px 0 10px}
+.bar{height:12px;background:#e3e9e4;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.bykg .bar i{background:#0e7a4f}
+.verdict{font-size:1em;margin-top:16px;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+.range-row{display:flex;gap:12px;align-items:center}
+.range-row input{flex:1}
+.range-row output{font-weight:700;white-space:nowrap}
+.chart-wrap{margin-top:14px}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin:10px 0;font-size:.92em}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+@media(max-width:760px){.form-grid,.compare-grid{grid-template-columns:1fr}.route-head dl div{flex-direction:column;gap:0}}
+</style>
+</head>
+<body>
+<div class="utilbar"><div class="wrap">
+  <span>Cổng thông tin quốc gia · Quản lý chất thải rắn sinh hoạt Việt Nam</span>
+  <span>Đường dây hỗ trợ (mẫu): 1900 0000 &nbsp; <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
+</div></div>
+<header class="site-header"><div class="wrap">
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0b4634"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
+    <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
+    <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
+  </div>
+  <div class="header-actions">
+    <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
+    <a class="btn btn-ghost" href="../nguoidan/#lich-thu-gom">Tra cứu theo địa chỉ</a>
+    <a class="btn btn-primary" href="../dangky/"><span class="cta-full">Đăng ký dịch vụ</span><span class="cta-short">Đăng ký</span></a>
+  </div>
+</div>
+<nav class="mainnav"><div class="wrap"><ul>
+  <li><a href=".././">Trang chủ</a></li>
+  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" class="current-parent">Người dân <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu">
+      <li><a href="../nguoidan/">Người dân</a></li>
+      <li><a href="../dangky/">Đăng ký một cửa</a></li>
+      <li><a href="../phi-lich/" class="current">Phí & lịch thu gom</a></li>
+      <li><a href="../khieunai/">Khiếu nại & phản ánh</a></li>
+    </ul></li>
+  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu">
+      <li><a href="../nguyhai/">Chất thải nguy hại & rác cồng kềnh</a></li>
+      <li><a href="../nongthon/">Nông thôn</a></li>
+      <li><a href="../doanhnghiep/">Doanh nghiệp</a></li>
+    </ul></li>
+  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu">
+      <li><a href="../quanly/">Quản trị tỉnh/xã</a></li>
+      <li><a href="../donvithugom/">Đơn vị thu gom</a></li>
+      <li><a href="../baocao/">Trung tâm báo cáo</a></li>
+    </ul></li>
+  <li><a href="../giaiphap/">Giải pháp tổng thể</a></li>
+</ul></div></nav></header>
+<main>
+<section class="hero hero-sub hero-community">
+  <div class="wrap">
+    <p class="hero-eyebrow">Phí &amp; lịch thu gom</p>
+    <h1 class="hero-title">Phí minh bạch theo quyết định giá, <em>lịch thu gom</em> theo tuyến</h1>
+    <p class="hero-lede">Xem mức giá dịch vụ thu gom đang áp dụng tại địa phương kèm căn cứ quyết định giá, tra lịch thu gom theo tuyến tại địa chỉ của bạn, và so sánh phí khoán hiện nay với phí tính theo khối lượng rác thực tế.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="./#bang-gia">Xem bảng giá</a>
+      <a class="btn btn-outline" href="./#so-sanh-phi">Máy tính phí</a>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="crumb"><span><a href="../">Trang chủ</a> › Phí &amp; lịch thu gom</span></div>
+
+  <div class="page-head">
+    <div class="quickfacts" aria-label="Số liệu nhanh">
+      <div class="qf"><b>5 địa phương</b><span>Hà Nội · TP.HCM · Tiền Giang · Đà Nẵng · Cần Thơ</span></div>
+      <div class="qf"><b>666 đ/kg</b><span>đơn giá theo khối lượng — TP.HCM, QĐ 65/2026</span></div>
+      <div class="qf"><b>10 lượt cân mẫu</b><span>ghi nhận tại xe thu gom</span></div>
+      <div class="qf"><b>7 ngày / tuần</b><span>lịch thu gom theo tuyến, từng loại rác</span></div>
+    </div>
+    <nav class="toc" aria-label="Mục lục trang">
+      <a href="#bang-gia">1 · Bảng giá theo địa phương</a>
+      <a href="#lich-thu-gom">2 · Lịch thu gom theo tuyến</a>
+      <a href="#so-sanh-phi">3 · So sánh phí khoán &amp; phí theo kg</a>
+      <a href="#can-tai-xe">4 · Cân rác tại xe &amp; biểu đồ 5 hộ</a>
+    </nav>
+  </div>
+
+  <!-- ======= 1. Bảng giá ======= -->
+  <section class="block" id="bang-gia" aria-labelledby="h-bang-gia">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">1</span>
+      <div>
+        <h3 id="h-bang-gia">Bảng giá dịch vụ thu gom theo địa phương</h3>
+        <p>Mức giá do UBND cấp tỉnh ban hành bằng quyết định riêng. Bảng dưới đây phủ 5 địa phương: Hà Nội, TP. Hồ Chí Minh, Tiền Giang có mức giá chi tiết kèm văn bản căn cứ để người dân đối chiếu; Đà Nẵng và Cần Thơ là địa phương đã triển khai hệ thống nhưng quyết định giá chưa được trích vào dữ liệu mẫu của bản demo, nên ghi rõ trạng thái thay vì để trống. Đây là dữ liệu mẫu trích từ hệ thống hiện có.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <form id="priceFilterForm">
+        <div class="form-grid">
+          <div>
+            <label for="priceProvince">Địa phương</label>
+            <select id="priceProvince">
+              <option value="all">Tất cả địa phương</option>
+              <option value="hanoi">Hà Nội</option>
+              <option value="hcm">TP. Hồ Chí Minh</option>
+              <option value="tiengiang">Tiền Giang</option>
+              <option value="danang">Đà Nẵng</option>
+              <option value="cantho">Cần Thơ</option>
+            </select>
+          </div>
+          <div>
+            <label for="priceSearch">Tìm theo đối tượng / khu vực</label>
+            <input id="priceSearch" type="search" placeholder="Ví dụ: phường, xã, hộ kinh doanh…" autocomplete="off">
+          </div>
+          <div>
+            <label for="priceSort">Sắp xếp mức giá</label>
+            <select id="priceSort">
+              <option value="default">Theo địa phương</option>
+              <option value="asc">Thấp → cao</option>
+              <option value="desc">Cao → thấp</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table class="tbl" id="priceTable">
+          <thead>
+            <tr>
+              <th scope="col">Địa phương</th>
+              <th scope="col">Đối tượng / khu vực áp dụng</th>
+              <th scope="col">Mức giá</th>
+              <th scope="col">Căn cứ quyết định giá</th>
+              <th scope="col">Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody id="priceBody"></tbody>
+        </table>
+      </div>
+      <p class="src-note" id="priceCount" role="status"></p>
+      <p class="src-note">Lưu ý khi đối chiếu: Hà Nội tính theo đầu người; TP. Hồ Chí Minh tính theo hộ; Tiền Giang tính theo hộ và phân biệt khu vực thị xã/thị trấn với xã thuộc huyện. Về TP. Hồ Chí Minh: Quyết định 67/2025 áp dụng từ 01/6/2025 — đơn giá danh nghĩa theo kg từ ~600 đ/kg (Củ Chi, Bình Chánh) đến 666 đ/kg (Thủ Đức, quận nội thành), nhưng vì chưa phân loại đồng bộ nên hộ dân thực tế đóng mức cố định theo khu vực (76.000 – 84.000 đ/hộ/tháng) và khối lượng được quy đổi từ bình quân đầu người, chưa cân từng hộ. Quyết định 65/2026 là mức áp dụng mới nhất trong dữ liệu mẫu của hệ thống.</p>
+    </div>
+  </section>
+
+  <!-- ======= 2. Lịch thu gom ======= -->
+  <section class="block" id="lich-thu-gom" aria-labelledby="h-lich">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">2</span>
+      <div>
+        <h3 id="h-lich">Lịch thu gom theo tuyến — tra cứu theo địa chỉ</h3>
+        <p>Mỗi địa chỉ thuộc một tuyến thu gom cố định. Chọn địa phương và nhập địa chỉ để xem xe đến ngày nào, mấy giờ, và từng ngày thu loại rác gì. Lịch dưới đây là lịch mẫu của các tuyến demo.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <form id="scheduleForm" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="schProvince">Tỉnh / thành phố *</label>
+            <select id="schProvince" required>
+              <option value="">— Chọn —</option>
+              <option value="hanoi">Hà Nội</option>
+              <option value="hcm">TP. Hồ Chí Minh</option>
+              <option value="tiengiang">Tiền Giang</option>
+            </select>
+          </div>
+          <div>
+            <label for="schDistrict">Quận / huyện *</label>
+            <select id="schDistrict" required>
+              <option value="">— Chọn tỉnh/thành trước —</option>
+            </select>
+          </div>
+          <div>
+            <label for="schWard">Phường / xã *</label>
+            <select id="schWard" required>
+              <option value="">— Chọn quận/huyện trước —</option>
+            </select>
+          </div>
+          <div>
+            <label for="schStreet">Số nhà, tên đường</label>
+            <input id="schStreet" type="text" placeholder="Ví dụ: 12 Hàng Bạc" autocomplete="street-address">
+            <p class="hint">Không bắt buộc — tuyến được xác định theo phường/xã.</p>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Tra cứu lịch thu gom</button>
+          <span class="form-msg err" id="schMsg" role="alert"></span>
+        </div>
+      </form>
+
+      <div id="scheduleResult" hidden>
+        <div class="route-head">
+          <span class="route-code" id="routeCode"></span>
+          <dl>
+            <div><dt>Khu vực</dt><dd id="routeArea"></dd></div>
+            <div><dt>Đơn vị thu gom (mẫu)</dt><dd id="routeOperator"></dd></div>
+            <div><dt>Điểm đặt rác</dt><dd id="routePoint"></dd></div>
+          </dl>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl" id="scheduleTable">
+            <thead>
+              <tr><th scope="col">Ngày</th><th scope="col">Khung giờ xe đến</th><th scope="col">Loại rác thu</th><th scope="col">Cách chuẩn bị</th></tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+        <p class="src-note" id="routeNote"></p>
+      </div>
+      <div class="empty-state" id="scheduleEmpty">Chưa tra cứu — chọn địa phương và bấm <b>Tra cứu lịch thu gom</b> để xem lịch theo tuyến tại địa chỉ của bạn.</div>
+    </div>
+  </section>
+
+  <!-- ======= 3. So sánh phí ======= -->
+  <section class="block" id="so-sanh-phi" aria-labelledby="h-so-sanh">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">3</span>
+      <div>
+        <h3 id="h-so-sanh">So sánh: phí khoán hiện tại ↔ phí theo khối lượng thực tế</h3>
+        <p>Đặt hai cách tính cạnh nhau cho chính hộ của bạn: phí khoán đang thu hằng tháng, và số tiền sẽ phải trả nếu tính theo số kg rác cân thực tế trong tháng.</p>
+      </div>
+    </div>
+
+    <div class="note" role="note">
+      <p><b>Đọc trước khi so sánh:</b> Phí theo kg là mô hình đề xuất — hiện TP.HCM chưa cân từng hộ; Hà Nội đang thí điểm túi tiêu chuẩn có mã QR. Đơn giá 666 đ/kg dùng trong phép tính là đơn giá theo khối lượng của TP. Hồ Chí Minh (QĐ 65/2026), dùng làm mốc tham chiếu cho mô hình đề xuất ở các địa phương khác trong bản demo này.</p>
+    </div>
+
+    <div class="card">
+      <form id="calcForm">
+        <div class="form-grid">
+          <div>
+            <label for="calcProvince">Địa phương</label>
+            <select id="calcProvince">
+              <option value="hcm">TP. Hồ Chí Minh</option>
+              <option value="hanoi-phuong">Hà Nội — phường</option>
+              <option value="hanoi-xa">Hà Nội — xã</option>
+              <option value="tiengiang-tt">Tiền Giang — thị xã / thị trấn</option>
+              <option value="tiengiang-xa">Tiền Giang — xã thuộc huyện</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcPeople">Số người trong hộ</label>
+            <select id="calcPeople">
+              <option value="1">1 người</option>
+              <option value="2" selected>2 người</option>
+              <option value="3">3 người</option>
+              <option value="4">4 người</option>
+              <option value="5">5 người</option>
+              <option value="6">6 người trở lên</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcSorted">Hộ có phân loại rác đúng?</label>
+            <select id="calcSorted">
+              <option value="yes">Có — phân loại đúng tại nguồn</option>
+              <option value="no">Chưa phân loại</option>
+            </select>
+            <p class="hint">Tại TP.HCM, chỉ hộ phân loại đúng mới được tính theo khối lượng.</p>
+          </div>
+          <div>
+            <label for="calcKg">Khối lượng rác / tháng</label>
+            <div class="range-row">
+              <input id="calcKg" type="range" min="5" max="200" step="1" value="55" aria-describedby="calcKgOut">
+              <output id="calcKgOut" for="calcKg">55 kg</output>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="compare-grid">
+        <div class="compare-panel flat" aria-live="polite">
+          <h4>Phí khoán hiện tại</h4>
+          <p class="desc">Thu cố định hằng tháng, không phụ thuộc lượng rác thực tế.</p>
+          <div class="amount"><span id="flatAmount">0</span> <small>đ / tháng</small></div>
+          <p class="formula" id="flatFormula"></p>
+          <div class="bar" aria-hidden="true"><i id="flatBar" style="width:50%"></i></div>
+        </div>
+        <div class="compare-panel bykg" aria-live="polite">
+          <h4>Phí theo khối lượng thực tế <span class="pill teal">Mô hình đề xuất</span></h4>
+          <p class="desc">Cân rác tại xe, tính tiền theo số kg nhân đơn giá 666 đ/kg.</p>
+          <div class="amount"><span id="kgAmount">0</span> <small>đ / tháng</small></div>
+          <p class="formula" id="kgFormula"></p>
+          <div class="bar" aria-hidden="true"><i id="kgBar" style="width:50%"></i></div>
+        </div>
+      </div>
+      <p class="verdict" id="calcVerdict" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ======= 4. Cân rác tại xe ======= -->
+  <section class="block" id="can-tai-xe" aria-labelledby="h-can">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">4</span>
+      <div>
+        <h3 id="h-can">Cân rác tại xe &amp; biểu đồ so sánh 5 hộ mẫu</h3>
+        <p>Khi áp dụng mô hình phí theo kg, mỗi lượt thu gom được cân ngay tại xe và ghi vào sổ rác điện tử của hộ. Dưới đây là 10 lượt cân mẫu và tổng hợp một tháng của 5 hộ mẫu.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table class="tbl" id="weighTable">
+          <thead>
+            <tr>
+              <th scope="col">Mã hộ</th>
+              <th scope="col">Ngày cân</th>
+              <th scope="col">Loại rác</th>
+              <th scope="col">Khối lượng</th>
+              <th scope="col">Phí theo kg (666 đ/kg)</th>
+            </tr>
+          </thead>
+          <tbody id="weighBody"></tbody>
+          <tfoot>
+            <tr><td colspan="3">Tổng 10 lượt cân mẫu</td><td id="weighTotalKg"></td><td id="weighTotalFee"></td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="button" id="downloadCsv">Tải bảng cân (CSV)</button>
+        <span class="form-msg" id="csvMsg" role="status"></span>
+      </div>
+      <p class="src-note">Dữ liệu mẫu: mã hộ, ngày cân và khối lượng dưới đây được tạo cho bản demo, không phải số liệu thu gom thật. Phí từng lượt = khối lượng × 666 đ/kg, làm tròn đến đồng.</p>
+    </div>
+
+    <div class="card">
+      <h4 style="margin:0 0 4px;font-size:1.05em;font-weight:800">Một tháng của 5 hộ mẫu: phí khoán ↔ phí theo kg</h4>
+      <p style="margin:0;color:var(--muted);font-size:.9em">Đơn vị: nghìn đồng / tháng. Hộ thải ít hơn mức khoán đang gánh thì trả ít đi; hộ thải nhiều hơn thì trả đúng phần mình thải ra.</p>
+      <div class="chart-wrap" id="chartWrap" role="img" aria-label="Biểu đồ cột so sánh phí khoán và phí theo khối lượng của 5 hộ mẫu trong một tháng"></div>
+      <div class="legend">
+        <span><i style="background:#123a5c"></i>Phí khoán hiện tại</span>
+        <span><i style="background:#0e7a4f"></i>Phí theo khối lượng (666 đ/kg)</span>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl" id="householdTable">
+          <thead>
+            <tr><th scope="col">Hộ mẫu</th><th scope="col">Số người</th><th scope="col">Rác / tháng</th><th scope="col">Phí khoán</th><th scope="col">Phí theo kg</th><th scope="col">Chênh lệch</th></tr>
+          </thead>
+          <tbody id="householdBody"></tbody>
+        </table>
+      </div>
+      <p class="src-note">Cả 5 hộ mẫu đều ở TP. Hồ Chí Minh nên phí khoán lấy theo QĐ 65/2026: hộ ≤2 người 42.000 đ/tháng, hộ ≥3 người 84.000 đ/tháng. Chênh lệch âm nghĩa là hộ trả ít hơn khi tính theo kg.</p>
+    </div>
+  </section>
+
+  <p class="small muted" style="margin-top:20px;"><b>Tuyên bố dữ liệu mẫu:</b> Toàn bộ bảng giá, lịch tuyến, lượt cân và số liệu hộ gia đình trên trang này là dữ liệu mẫu phục vụ bản demo tĩnh. Dữ liệu bạn nhập chỉ lưu trong phiên làm việc của trình duyệt, không gửi lên máy chủ và không nối API thật.</p>
+<section class="band-dark">
+  <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
+  <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="../dangky/">Đăng ký dịch vụ</a>
+    <a class="btn btn-outline" href="../khieunai/">Gửi khiếu nại</a>
+  </div>
+</section>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="cols">
+    <div><h3>Quản lý chất thải rắn sinh hoạt</h3>
+      <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt.</p>
+      <p class="small">Số liệu 2025: Cục Môi trường — Bộ Nông nghiệp và Môi trường.</p></div>
+    <div><h3>Đơn vị quản lý hệ thống</h3>
+      <p>Cục Môi trường, Bộ Nông nghiệp và Môi trường (thông tin minh họa cho bản demo).<br>
+      Địa chỉ (mẫu): Số 10 Tôn Thất Thuyết, Nam Từ Liêm, Hà Nội.</p></div>
+    <div><h3>Liên hệ</h3>
+      <p>Đường dây (mẫu): 1900 0000<br>Email: hotro@ctrsinhhoat.vn<br>07:30–17:00, thứ 2–thứ 6<br><a href="../khieunai/">Gửi khiếu nại trực tuyến →</a></p></div>
+    <div><h3>Các trang con</h3>
+      <p><a href="../nguoidan/">Người dân</a> · <a href="../dangky/">Đăng ký</a> · <a href="./">Phí &amp; lịch</a><br>
+      <a href="../khieunai/">Khiếu nại</a> · <a href="../nguyhai/">Nguy hại</a> · <a href="../nongthon/">Nông thôn</a><br>
+      <a href="../doanhnghiep/">Doanh nghiệp</a> · <a href="../quanly/">Quản lý</a> · <a href="../donvithugom/">Đơn vị thu gom</a><br>
+      <a href="../baocao/">Báo cáo</a> · <a href="../giaiphap/">Giải pháp</a></p></div>
+  </div>
+  <p class="footer-sources">Nguồn số liệu: Cục Môi trường — Bộ Nông nghiệp và Môi trường (2025); Báo cáo giám sát của Quốc hội (2025); TGM Research (2025). Số liệu vận hành trong bản demo là dữ liệu mẫu.</p>
+  <div class="bottom">
+    © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
+    Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
+    Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
+  </div>
+</div></footer>
+<script src="../assets/app.js"></script>
+<script>
+"use strict";
+/* Phí & lịch thu gom — dữ liệu mẫu theo phiên (không localStorage, không API thật).
+   Phí theo kg 666 đ/kg là mô hình đề xuất (TP.HCM, QĐ 65/2026). */
+var RATE = 666; // đ/kg — TP.HCM QĐ 65/2026
+function fmt(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+
+/* ================= 1. Price table ================= */
+var PRICES = [
+  { province:"hanoi", provinceLabel:"Hà Nội", target:"Hộ gia đình — khu vực phường", price:43000, priceLabel:"43.000 đ", unit:"/ người / tháng", decision:"QĐ 5771/2025", note:"Mức áp dụng năm 2026, tính theo đầu người." },
+  { province:"hanoi", provinceLabel:"Hà Nội", target:"Hộ gia đình — khu vực xã", price:23000, priceLabel:"23.000 đ", unit:"/ người / tháng", decision:"QĐ 5771/2025", note:"Mức áp dụng năm 2026, tính theo đầu người." },
+  { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ gia đình ≤ 2 người", price:42000, priceLabel:"42.000 đ", unit:"/ hộ / tháng", decision:"QĐ 65/2026", note:"Phí khoán theo hộ, không theo đầu người." },
+  { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ gia đình ≥ 3 người", price:84000, priceLabel:"84.000 đ", unit:"/ hộ / tháng", decision:"QĐ 65/2026", note:"Phí khoán theo hộ, không theo đầu người." },
+  { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ phân loại đúng — trả theo khối lượng", price:666, priceLabel:"666 đ", unit:"/ kg rác thực tế", decision:"QĐ 65/2026", note:"Chỉ áp dụng cho hộ phân loại đúng tại nguồn; cân khối lượng thực tế." },
+  { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ gia đình — TP. Thủ Đức và các quận (theo QĐ 67/2025)", price:84000, priceLabel:"84.000 đ", unit:"/ hộ / tháng", decision:"QĐ 67/2025", note:"Áp dụng từ 01/6/2025. Mức thu thực tế cố định theo khu vực vì chưa cân từng hộ." },
+  { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ gia đình — Hóc Môn, Nhà Bè, Cần Giờ (theo QĐ 67/2025)", price:80000, priceLabel:"80.000 đ", unit:"/ hộ / tháng", decision:"QĐ 67/2025", note:"Áp dụng từ 01/6/2025. Mức thu thực tế cố định theo khu vực vì chưa cân từng hộ." },
+  { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ gia đình — Củ Chi, Bình Chánh (theo QĐ 67/2025)", price:76000, priceLabel:"76.000 đ", unit:"/ hộ / tháng", decision:"QĐ 67/2025", note:"Áp dụng từ 01/6/2025. Mức thu thực tế cố định theo khu vực vì chưa cân từng hộ." },
+  { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Đơn giá danh nghĩa theo kg — khu vực thấp nhất (theo QĐ 67/2025)", price:600, priceLabel:"~600 đ", unit:"/ kg", decision:"QĐ 67/2025", note:"Đơn giá danh nghĩa cao nhất 666 đ/kg (Thủ Đức, quận nội thành); khối lượng được quy đổi từ bình quân đầu người, chưa cân từng hộ." },
+  { province:"tiengiang", provinceLabel:"Tiền Giang", target:"Hộ gia đình — khu vực thị xã, thị trấn", price:27273, priceLabel:"27.273 đ", unit:"/ hộ / tháng", decision:"QĐ 38/2023", note:"Tính theo hộ." },
+  { province:"tiengiang", provinceLabel:"Tiền Giang", target:"Hộ gia đình — xã thuộc huyện", price:18182, priceLabel:"18.182 đ", unit:"/ hộ / tháng", decision:"QĐ 38/2023", note:"Tính theo hộ." },
+  { province:"danang", provinceLabel:"Đà Nẵng", target:"Hộ gia đình — toàn thành phố", price:null, priceLabel:"Chưa có trong dữ liệu mẫu", unit:"", decision:"Quyết định giá của UBND TP. Đà Nẵng", note:"Địa phương đã triển khai hệ thống (thí điểm thùng rác theo giờ có mã QR tại phường Thanh Khê từ 25/9/2026); quyết định giá chưa được trích vào bản demo này." },
+  { province:"cantho", provinceLabel:"Cần Thơ", target:"Hộ gia đình — toàn thành phố", price:null, priceLabel:"Chưa có trong dữ liệu mẫu", unit:"", decision:"Quyết định giá của UBND TP. Cần Thơ", note:"Địa phương đã triển khai hệ thống theo hệ thống hiện có; quyết định giá chưa được trích vào bản demo này." }
+];
+var priceBody = document.getElementById("priceBody");
+var priceCount = document.getElementById("priceCount");
+function renderPrices(){
+  var prov = document.getElementById("priceProvince").value;
+  var q = document.getElementById("priceSearch").value.trim().toLowerCase();
+  var sort = document.getElementById("priceSort").value;
+  var rows = PRICES.filter(function(r){
+    if(prov !== "all" && r.province !== prov) return false;
+    if(q && (r.target + " " + r.provinceLabel).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  if(sort === "asc") rows = rows.slice().sort(function(a,b){ return (a.price === null ? Infinity : a.price) - (b.price === null ? Infinity : b.price); });
+  if(sort === "desc") rows = rows.slice().sort(function(a,b){ return (b.price === null ? -Infinity : b.price) - (a.price === null ? -Infinity : a.price); });
+  if(!rows.length){
+    priceBody.innerHTML = '<tr><td colspan="5">Không có dòng giá nào khớp bộ lọc. Thử chọn lại địa phương hoặc xóa từ khóa tìm kiếm.</td></tr>';
+  } else {
+    priceBody.innerHTML = rows.map(function(r){
+      return "<tr>" +
+        "<td><b>" + r.provinceLabel + "</b></td>" +
+        "<td>" + r.target + "</td>" +
+        "<td>" + (r.price === null ? '<span style="font-weight:600;color:var(--muted)">' + r.priceLabel + "</span>" : '<span class="price">' + r.priceLabel + "</span> " + r.unit) + "</td>" +
+        '<td><span class="decision">' + r.decision + "</span></td>" +
+        "<td>" + r.note + "</td></tr>";
+    }).join("");
+  }
+  priceCount.textContent = "Đang hiển thị " + rows.length + " / " + PRICES.length + " dòng giá (dữ liệu mẫu).";
+}
+["priceProvince","priceSearch","priceSort"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", renderPrices);
+  document.getElementById(id).addEventListener("change", renderPrices);
+});
+document.getElementById("priceFilterForm").addEventListener("submit", function(e){ e.preventDefault(); });
+renderPrices();
+
+/* ================= 2. Schedule lookup ================= */
+var AREAS = {
+  hanoi: {
+    label:"Hà Nội",
+    districts:{
+      "Hoàn Kiếm":["Hàng Bạc","Hàng Buồm","Phúc Tân"],
+      "Ba Đình":["Điện Biên","Kim Mã","Ngọc Hà"],
+      "Đống Đa":["Láng Hạ","Khâm Thiên","Ô Chợ Dừa"]
+    }
+  },
+  hcm: {
+    label:"TP. Hồ Chí Minh",
+    districts:{
+      "Quận 1":["Bến Nghé","Tân Định","Đa Kao"],
+      "Quận Bình Thạnh":["Phường 13","Phường 25","Phường 28"],
+      "TP. Thủ Đức":["Thảo Điền","An Phú","Bình Trưng Tây"]
+    }
+  },
+  tiengiang: {
+    label:"Tiền Giang",
+    districts:{
+      "TP. Mỹ Tho":["Phường 1","Phường 4","Đạo Thạnh"],
+      "Thị xã Cai Lậy":["Phường 1","Phường 2","Long Khánh"],
+      "Huyện Châu Thành":["Thị trấn Tân Hiệp","Thân Cửu Nghĩa","Song Thuận"]
+    }
+  }
+};
+var PREP = {
+  food:"Buộc kín túi, để trong thùng có nắp, đặt trước cửa trước giờ xe đến 30 phút.",
+  recycle:"Rửa sạch, làm khô, buộc gọn riêng — không trộn với rác còn lại.",
+  rest:"Buộc kín túi rác còn lại, đặt đúng điểm tập kết của tuyến.",
+  hazard:"Để riêng trong hộp kín, dán nhãn “nguy hại”, đưa trực tiếp cho nhân viên thu gom.",
+  bulky:"Đăng ký trước ở mục Đăng ký trên menu, đặt tại điểm hẹn — không tự ý bỏ ra vỉa hè."
+};
+var TYPE_LABEL = { food:["Rác thực phẩm","food"], recycle:["Rác tái chế","recycle"], rest:["Rác còn lại","rest"], hazard:["Chất thải nguy hại hộ gia đình","hazard"], bulky:["Rác cồng kềnh","bulky"] };
+/* Lịch mẫu theo tuyến: [Thứ Hai..Chủ Nhật], mỗi ngày = {giờ, các loại rác} */
+var PATTERNS = {
+  hanoi: { codePrefix:"HN", operator:"Công ty Môi trường đô thị — chi nhánh mẫu", point:"Điểm tập kết đầu ngõ / trước cửa nhà",
+    days:[
+      {t:"18:30 – 20:30", types:["food","rest"]},
+      {t:"18:30 – 20:30", types:["food","recycle"]},
+      {t:"18:30 – 20:30", types:["food","rest"]},
+      {t:"18:30 – 20:30", types:["food","recycle"]},
+      {t:"18:30 – 20:30", types:["food","rest"]},
+      {t:"18:30 – 20:30", types:["food","recycle"]},
+      {t:"07:00 – 09:00", types:["food","rest","bulky"]}
+    ],
+    note:"Hà Nội đang thí điểm túi tiêu chuẩn có mã QR tại một số tuyến nội thành — hộ thuộc tuyến thí điểm dùng túi có mã QR thay cho túi thường (thông tin mẫu)." },
+  hcm: { codePrefix:"HCM", operator:"Đơn vị thu gom dân lập / hợp tác xã mẫu theo phường", point:"Trước cửa nhà, trên vỉa hè phía trong vạch sơn",
+    days:[
+      {t:"19:00 – 21:00", types:["food","rest"]},
+      {t:"19:00 – 21:00", types:["food","recycle"]},
+      {t:"19:00 – 21:00", types:["food","rest"]},
+      {t:"19:00 – 21:00", types:["food","recycle"]},
+      {t:"19:00 – 21:00", types:["food","rest"]},
+      {t:"06:00 – 08:00", types:["food","recycle","hazard"]},
+      {t:"19:00 – 21:00", types:["food","rest","bulky"]}
+    ],
+    note:"TP. Hồ Chí Minh thu rác thực phẩm hằng ngày; rác tái chế thu riêng vào thứ Ba, Năm, Bảy. Sáng thứ Bảy có lượt thu chất thải nguy hại hộ gia đình (pin, bóng đèn, vỏ chai hóa chất) — lịch mẫu." },
+  tiengiang: { codePrefix:"TG", operator:"Đội vệ sinh môi trường huyện / thị xã — mẫu", point:"Điểm tập kết theo tổ dân phố / ấp",
+    days:[
+      {t:"05:30 – 07:30", types:["food","rest"]},
+      {t:"—", types:[]},
+      {t:"05:30 – 07:30", types:["food","rest","recycle"]},
+      {t:"—", types:[]},
+      {t:"05:30 – 07:30", types:["food","rest"]},
+      {t:"05:30 – 07:30", types:["recycle","bulky"]},
+      {t:"—", types:[]}
+    ],
+    note:"Khu vực nông thôn Tiền Giang thu cách ngày (thứ Hai – Tư – Sáu), thứ Bảy thu rác tái chế và cồng kềnh. Ngày không có lịch, hộ tự ủ rác thực phẩm hoặc để trong thùng kín — lịch mẫu." }
+};
+var DAY_NAMES = ["Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy","Chủ Nhật"];
+
+var schProvince = document.getElementById("schProvince");
+var schDistrict = document.getElementById("schDistrict");
+var schWard = document.getElementById("schWard");
+function fillSelect(sel, items, placeholder){
+  sel.innerHTML = '<option value="">' + placeholder + "</option>" + items.map(function(x){ return '<option value="' + x + '">' + x + "</option>"; }).join("");
+}
+schProvince.addEventListener("change", function(){
+  var a = AREAS[schProvince.value];
+  if(!a){ fillSelect(schDistrict, [], "— Chọn tỉnh/thành trước —"); fillSelect(schWard, [], "— Chọn quận/huyện trước —"); return; }
+  fillSelect(schDistrict, Object.keys(a.districts), "— Chọn quận/huyện —");
+  fillSelect(schWard, [], "— Chọn quận/huyện trước —");
+});
+schDistrict.addEventListener("change", function(){
+  var a = AREAS[schProvince.value];
+  if(!a || !schDistrict.value){ fillSelect(schWard, [], "— Chọn quận/huyện trước —"); return; }
+  fillSelect(schWard, a.districts[schDistrict.value], "— Chọn phường/xã —");
+});
+document.getElementById("scheduleForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var msg = document.getElementById("schMsg");
+  if(!schProvince.value || !schDistrict.value || !schWard.value){
+    msg.textContent = "Vui lòng chọn đủ tỉnh/thành, quận/huyện và phường/xã để xác định tuyến.";
+    document.getElementById("scheduleResult").hidden = true;
+    document.getElementById("scheduleEmpty").hidden = false;
+    return;
+  }
+  msg.textContent = "";
+  var prov = schProvince.value, pat = PATTERNS[prov], area = AREAS[prov];
+  var street = document.getElementById("schStreet").value.trim();
+  var seed = (schDistrict.value + schWard.value).split("").reduce(function(s,c){ return s + c.charCodeAt(0); }, 0);
+  var routeNo = String(1 + (seed % 12)).padStart(2, "0");
+  document.getElementById("routeCode").textContent = "Tuyến " + pat.codePrefix + "-" + routeNo;
+  document.getElementById("routeArea").textContent = (street ? street + ", " : "") + schWard.value + ", " + schDistrict.value + ", " + area.label;
+  document.getElementById("routeOperator").textContent = pat.operator;
+  document.getElementById("routePoint").textContent = pat.point;
+  document.getElementById("scheduleBody").innerHTML = pat.days.map(function(d, i){
+    if(!d.types.length){
+      return "<tr><td><b>" + DAY_NAMES[i] + "</b></td><td>—</td><td><span class='pill rest'>Không thu gom</span></td><td>Không đặt rác ra điểm tập kết vào ngày này.</td></tr>";
+    }
+    var pills = d.types.map(function(t){ return '<span class="pill ' + TYPE_LABEL[t][1] + '">' + TYPE_LABEL[t][0] + "</span>"; }).join(" ");
+    var prep = d.types.map(function(t){ return PREP[t]; }).join(" ");
+    return "<tr><td><b>" + DAY_NAMES[i] + "</b></td><td class='mono'>" + d.t + "</td><td>" + pills + "</td><td>" + prep + "</td></tr>";
+  }).join("");
+  document.getElementById("routeNote").textContent = pat.note + " Lịch này là dữ liệu mẫu của tuyến demo, chỉ lưu trong phiên làm việc.";
+  document.getElementById("scheduleResult").hidden = false;
+  document.getElementById("scheduleEmpty").hidden = true;
+  document.getElementById("scheduleResult").scrollIntoView({ behavior:"smooth", block:"nearest" });
+});
+/* ================= 3. Calculator ================= */
+var FLAT_RULES = {
+  "hcm":            { label:"TP. Hồ Chí Minh", calc:function(p){ return p <= 2 ? 42000 : 84000; }, formula:function(p){ return p <= 2 ? "Hộ ≤ 2 người → 42.000 đ/hộ/tháng (QĐ 65/2026)" : "Hộ ≥ 3 người → 84.000 đ/hộ/tháng (QĐ 65/2026)"; } },
+  "hanoi-phuong":   { label:"Hà Nội — phường", calc:function(p){ return p * 43000; }, formula:function(p){ return p + " người × 43.000 đ/người/tháng (QĐ 5771/2025)"; } },
+  "hanoi-xa":       { label:"Hà Nội — xã", calc:function(p){ return p * 23000; }, formula:function(p){ return p + " người × 23.000 đ/người/tháng (QĐ 5771/2025)"; } },
+  "tiengiang-tt":   { label:"Tiền Giang — thị xã/thị trấn", calc:function(){ return 27273; }, formula:function(){ return "27.273 đ/hộ/tháng, không theo đầu người (QĐ 38/2023)"; } },
+  "tiengiang-xa":   { label:"Tiền Giang — xã thuộc huyện", calc:function(){ return 18182; }, formula:function(){ return "18.182 đ/hộ/tháng, không theo đầu người (QĐ 38/2023)"; } }
+};
+function runCalc(){
+  var key = document.getElementById("calcProvince").value;
+  var people = parseInt(document.getElementById("calcPeople").value, 10);
+  var sorted = document.getElementById("calcSorted").value;
+  var kg = parseInt(document.getElementById("calcKg").value, 10);
+  document.getElementById("calcKgOut").textContent = kg + " kg";
+  var rule = FLAT_RULES[key];
+  var flat = rule.calc(people);
+  var byKg = kg * RATE;
+  document.getElementById("flatAmount").textContent = fmt(flat);
+  document.getElementById("kgAmount").textContent = fmt(byKg);
+  document.getElementById("flatFormula").textContent = rule.formula(people);
+  document.getElementById("kgFormula").textContent = kg + " kg × 666 đ/kg = " + fmt(byKg) + " đ/tháng";
+  var max = Math.max(flat, byKg);
+  document.getElementById("flatBar").style.width = (max ? (flat / max * 100) : 0) + "%";
+  document.getElementById("kgBar").style.width = (max ? (byKg / max * 100) : 0) + "%";
+  var v = document.getElementById("calcVerdict");
+  var diff = flat - byKg;
+  var eligibleNote = (key === "hcm" && sorted === "no")
+    ? " Lưu ý: theo QĐ 65/2026, hộ tại TP.HCM chưa phân loại đúng thì chưa được tính theo khối lượng — cột bên phải chỉ là con số tham chiếu của mô hình đề xuất."
+    : "";
+  if(diff > 0){
+    v.innerHTML = "Với <b>" + kg + " kg/tháng</b>, hộ của bạn đang trả phí khoán cao hơn phí theo kg <b>" + fmt(diff) + " đ/tháng</b> (khoảng " + fmt(diff * 12) + " đ/năm). Tính theo khối lượng có lợi hơn cho hộ thải ít và phân loại tốt." + eligibleNote;
+  } else if(diff < 0){
+    v.innerHTML = "Với <b>" + kg + " kg/tháng</b>, phí theo kg cao hơn phí khoán <b>" + fmt(-diff) + " đ/tháng</b>. Đây là nhóm hộ thải nhiều hơn mức bình quân mà phí khoán đang gánh chung — mô hình theo kg buộc hộ thải nhiều trả đúng phần của mình." + eligibleNote;
+  } else {
+    v.innerHTML = "Hai cách tính bằng nhau ở mức <b>" + kg + " kg/tháng</b> — đây là điểm hòa vốn giữa phí khoán và phí theo kg của hộ bạn." + eligibleNote;
+  }
+}
+["calcProvince","calcPeople","calcSorted","calcKg"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", runCalc);
+  document.getElementById(id).addEventListener("change", runCalc);
+});
+document.getElementById("calcForm").addEventListener("submit", function(e){ e.preventDefault(); });
+runCalc();
+
+/* ================= 4. Weighing table ================= */
+var WEIGH = [
+  { hh:"HG-1001", date:"02/12/2026", type:"food",    kg:4.2 },
+  { hh:"HG-1002", date:"02/12/2026", type:"rest",    kg:6.8 },
+  { hh:"HG-1003", date:"03/12/2026", type:"food",    kg:5.5 },
+  { hh:"HG-1001", date:"04/12/2026", type:"recycle", kg:2.4 },
+  { hh:"HG-1004", date:"04/12/2026", type:"rest",    kg:9.6 },
+  { hh:"HG-1005", date:"05/12/2026", type:"food",    kg:1.8 },
+  { hh:"HG-1002", date:"05/12/2026", type:"recycle", kg:3.1 },
+  { hh:"HG-1003", date:"06/12/2026", type:"rest",    kg:8.2 },
+  { hh:"HG-1004", date:"07/12/2026", type:"food",    kg:7.4 },
+  { hh:"HG-1005", date:"07/12/2026", type:"recycle", kg:1.2 }
+];
+var totalKg = 0, totalFee = 0;
+document.getElementById("weighBody").innerHTML = WEIGH.map(function(w){
+  var fee = Math.round(w.kg * RATE);
+  totalKg += w.kg; totalFee += fee;
+  return "<tr><td class='mono'><b>" + w.hh + "</b></td>" +
+    "<td class='mono'>" + w.date + "</td>" +
+    "<td><span class='pill " + TYPE_LABEL[w.type][1] + "'>" + TYPE_LABEL[w.type][0] + "</span></td>" +
+    "<td><b>" + w.kg.toFixed(1).replace(".", ",") + " kg</b></td>" +
+    "<td>" + fmt(fee) + " đ</td></tr>";
+}).join("");
+document.getElementById("weighTotalKg").textContent = totalKg.toFixed(1).replace(".", ",") + " kg";
+document.getElementById("weighTotalFee").textContent = fmt(totalFee) + " đ";
+
+document.getElementById("downloadCsv").addEventListener("click", function(){
+  var rows = WEIGH.map(function(w){
+    return [w.hh, w.date, TYPE_LABEL[w.type][0], w.kg.toFixed(1), Math.round(w.kg * RATE)];
+  });
+  rows.push(["Tong", "", "", totalKg.toFixed(1), totalFee]);
+  document.getElementById("csvMsg").textContent = "Đã tải file CSV khớp đúng bảng cân đang hiển thị.";
+  window.downloadCSV("bang-can-rac-tai-xe-mau.csv",
+    ["Ma ho", "Ngay can", "Loai rac", "Khoi luong (kg)", "Phi theo kg (VND)"], rows);
+});
+
+/* ================= 5 households chart (SVG) ================= */
+var HOUSEHOLDS = [
+  { hh:"HG-1001", people:2, kg:38 },
+  { hh:"HG-1002", people:4, kg:72 },
+  { hh:"HG-1003", people:3, kg:115 },
+  { hh:"HG-1004", people:5, kg:148 },
+  { hh:"HG-1005", people:1, kg:18 }
+];
+HOUSEHOLDS.forEach(function(h){
+  h.flat = h.people <= 2 ? 42000 : 84000;
+  h.byKg = Math.round(h.kg * RATE);
+});
+document.getElementById("householdBody").innerHTML = HOUSEHOLDS.map(function(h){
+  var diff = h.byKg - h.flat;
+  var diffTxt = (diff > 0 ? "+" : diff < 0 ? "−" : "") + fmt(Math.abs(diff)) + " đ";
+  return "<tr><td class='mono'><b>" + h.hh + "</b></td>" +
+    "<td>" + h.people + " người</td>" +
+    "<td>" + h.kg + " kg</td>" +
+    "<td>" + fmt(h.flat) + " đ</td>" +
+    "<td>" + fmt(h.byKg) + " đ</td>" +
+    "<td><b>" + diffTxt + "</b></td></tr>";
+}).join("");
+
+(function renderChart(){
+  var W = 760, H = 340, padL = 46, padB = 44, padT = 26;
+  var chartW = W - padL - 12, chartH = H - padB - padT;
+  var maxV = 100; // nghìn đồng
+  var groupW = chartW / HOUSEHOLDS.length;
+  var barW = Math.min(44, groupW / 2 - 10);
+  var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var cFlat = dark ? "#7db3e8" : "#123a5c";
+  var cKg = dark ? "#4cc38a" : "#0e7a4f";
+  var cGrid = dark ? "#2b3d33" : "#d7e0da";
+  var cText = dark ? "#b3c4b8" : "#42544a";
+  var s = '<svg viewBox="0 0 ' + W + " " + H + '" xmlns="http://www.w3.org/2000/svg" role="presentation">';
+  for(var g = 0; g <= maxV; g += 25){
+    var y = padT + chartH - (g / maxV) * chartH;
+    s += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - 12) + '" y2="' + y + '" stroke="' + cGrid + '" stroke-width="1"/>';
+    s += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11.5" fill="' + cText + '">' + g + "</text>";
+  }
+  HOUSEHOLDS.forEach(function(h, i){
+    var cx = padL + groupW * i + groupW / 2;
+    var flatK = h.flat / 1000, kgK = h.byKg / 1000;
+    var fh = (flatK / maxV) * chartH, kh = (kgK / maxV) * chartH;
+    var base = padT + chartH;
+    s += '<rect x="' + (cx - barW - 3) + '" y="' + (base - fh) + '" width="' + barW + '" height="' + fh + '" rx="4" fill="' + cFlat + '"/>';
+    s += '<rect x="' + (cx + 3) + '" y="' + (base - kh) + '" width="' + barW + '" height="' + kh + '" rx="4" fill="' + cKg + '"/>';
+    s += '<text x="' + (cx - barW / 2 - 3) + '" y="' + (base - fh - 6) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + cText + '">' + (Math.round(flatK * 10) / 10).toString().replace(".", ",") + "</text>";
+    s += '<text x="' + (cx + barW / 2 + 3) + '" y="' + (base - kh - 6) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + cText + '">' + (Math.round(kgK * 10) / 10).toString().replace(".", ",") + "</text>";
+    s += '<text x="' + cx + '" y="' + (base + 20) + '" text-anchor="middle" font-size="12.5" font-weight="600" fill="' + cText + '">' + h.hh + "</text>";
+    s += '<text x="' + cx + '" y="' + (base + 37) + '" text-anchor="middle" font-size="11" fill="' + cText + '">' + h.people + " người · " + h.kg + " kg</text>";
+  });
+  s += "</svg>";
+  document.getElementById("chartWrap").innerHTML = s;
+  if(window.matchMedia){
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if(mq.addEventListener) mq.addEventListener("change", renderChart);
+  }
+})();
+</script>
+</body>
+</html>
