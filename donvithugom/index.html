@@ -12,6 +12,9 @@
 <meta property="og:description" content="Đơn vị thu gom: quản lý nhân viên, tuyến xe, hợp đồng và khối lượng thu gom theo tuyến; xuất báo cáo CSV theo đơn vị.">
 <meta property="og:url" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/donvithugom/">
 <meta property="og:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-business.webp">
+<meta property="og:image:alt" content="Nhà máy tái chế với công nhân đang phân loại phế liệu">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="533">
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Đơn vị thu gom | Quản lý chất thải rắn sinh hoạt">
@@ -21,13 +24,39 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Đơn vị thu gom | Quản lý chất thải rắn sinh hoạt</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261211d">
+<link rel="stylesheet" href="../assets/style.css?v=20261212a">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "logo": "https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/favicon.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#website",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "inLanguage": "vi-VN",
+      "publisher": {
+        "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="utilbar"><div class="wrap">
-  <span>Cổng thông tin quốc gia<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
-  <span>Hỗ trợ: 1900&nbsp;0000</span>
+  <span>Hệ thống trình diễn<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
+  <span>Hỗ trợ (mẫu): 1900&nbsp;0000</span>
 </div></div>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="../">
@@ -44,21 +73,21 @@
 </div>
 <nav class="mainnav"><div class="wrap"><ul id="mainnav-list">
   <li><a href="../">Trang chủ</a></li>
-  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false">Người dân <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-nguoi-dan">Người dân <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-nguoi-dan">
       <li><a href="../nguoidan/">Người dân</a></li>
       <li><a href="../dangky/">Đăng ký một cửa</a></li>
       <li><a href="../phi-lich/">Phí & lịch thu gom</a></li>
       <li><a href="../khieunai/">Khiếu nại & phản ánh</a></li>
     </ul></li>
-  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-dich-vu">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-dich-vu">
       <li><a href="../nguyhai/">Chất thải nguy hại & rác cồng kềnh</a></li>
       <li><a href="../nongthon/">Nông thôn</a></li>
       <li><a href="../doanhnghiep/">Doanh nghiệp</a></li>
     </ul></li>
-  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false" class="current-parent">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-quan-tri" class="current-parent">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-quan-tri">
       <li><a href="../quanly/">Quản trị tỉnh/xã</a></li>
       <li><a href="../donvithugom/" class="current">Đơn vị thu gom</a></li>
       <li><a href="../baocao/">Trung tâm báo cáo</a></li>
@@ -67,7 +96,7 @@
 </ul></div></nav></header>
 <main>
 <section class="hero hero-sub hero-business">
-  <img class="hero-img" src="../assets/hero-business.webp" alt="Nhà máy tái chế với công nhân đang phân loại phế liệu">
+  <img class="hero-img" fetchpriority="high" src="../assets/hero-business.webp" alt="Nhà máy tái chế với công nhân đang phân loại phế liệu">
   <div class="wrap">
     <p class="hero-eyebrow">Đơn vị thu gom</p>
     <h1 class="hero-title">Tuyến, xe và khối lượng — <em>đúng lịch</em>, đúng hợp đồng</h1>
@@ -675,7 +704,7 @@
 <section class="band-dark">
   <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
   <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
-  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — phản ánh gửi qua hệ thống được cấp mã theo dõi và thời hạn xử lý công khai theo mô hình đề xuất.</p>
   <div class="btn-row">
     <a class="btn btn-primary" href="../dangky/">Đăng ký dịch vụ</a>
     <a class="btn btn-outline" href="../khieunai/">Gửi khiếu nại</a>
@@ -703,10 +732,9 @@
   <div class="bottom">
     © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
     Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
-    Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
   </div>
 </div></footer>
-<script src="../assets/app.js?v=20261211d"></script>
+<script src="../assets/app.js?v=20261212a"></script>
 <script>
 (function () {
   "use strict";

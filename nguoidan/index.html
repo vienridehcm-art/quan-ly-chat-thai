@@ -12,6 +12,9 @@
 <meta property="og:description" content="Cổng người dân: tra cứu phân loại 41 vật phẩm, theo dõi lịch thu gom và phí hằng tháng, điểm xanh, mã QR của hộ gia đình.">
 <meta property="og:url" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/nguoidan/">
 <meta property="og:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-community.webp">
+<meta property="og:image:alt" content="Khu dân cư phân loại rác vào ba thùng màu">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="533">
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cổng người dân | Quản lý chất thải rắn sinh hoạt">
@@ -21,16 +24,43 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Cổng người dân | Quản lý chất thải rắn sinh hoạt</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261211d">
+<link rel="stylesheet" href="../assets/style.css?v=20261212a">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "logo": "https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/favicon.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#website",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "inLanguage": "vi-VN",
+      "publisher": {
+        "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization"
+      }
+    }
+  ]
+}
+</script>
 <style>
 .page-head{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between;padding:18px 0 6px}
 .page-head h2{font-size:1.7em;margin:0}
 .lead{margin:8px 0 0;max-width:680px;color:var(--muted)}
 .audience{display:inline-flex;align-items:center;gap:8px;background:var(--green-soft);color:var(--green-dark);font-weight:600;font-size:.92em;padding:9px 14px;border-radius:999px;white-space:nowrap}
 .notice{margin:14px 0 4px;background:var(--amber-bg);border:1px solid #ecd9a8;border-radius:var(--radius);padding:12px 16px;font-size:.95em}
-.notice strong{color:var(--amber)}
+.notice strong{color:var(--amber-text)}
 .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-head h2{font-size:1.17em;margin:0}
 .sec-num{font-size:.85em;font-weight:800;color:#fff;background:var(--green);border-radius:8px;padding:4px 9px;flex:none}
 .sec-sub{color:var(--muted);margin:0 0 12px}
 section.block{padding:22px 0 6px}
@@ -66,7 +96,7 @@ section.block{padding:22px 0 6px}
 .result-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:12px 0}
 .result-item{border-top:1px solid var(--border);padding:12px 0}
 .result-item:first-child{border-top:0}
-.result-item h5{font-size:1.05em;margin:0 0 6px}
+.result-item h4{font-size:1.05em;margin:0 0 6px}
 .empty-note{color:var(--muted);margin:0}
 .bin{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85em;font-weight:700}
 .bin.recycle{background:#e0eefb;color:#0b4a7a}
@@ -74,13 +104,13 @@ section.block{padding:22px 0 6px}
 .bin.other{background:#eceff0;color:#455056}
 .tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85em;font-weight:700}
 .tag.ok{background:#dff2e3;color:#0c4a2c}
-.tag.wait{background:var(--amber-bg);color:var(--amber)}
+.tag.wait{background:var(--amber-bg);color:var(--amber-text)}
 .tag.miss{background:var(--red-bg);color:var(--red)}
 .tag.gray{background:#eceff0;color:#455056}
 .tag.blue{background:#e0eefb;color:#0b4a7a}
 .hazard{background:var(--red-bg);border:1px solid #f3c1bd;border-radius:10px;padding:10px 14px;margin-top:8px;font-size:.95em}
 .sched-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
-.point-card h5{margin:0 0 8px;font-size:1.05em}
+.point-card h4{margin:0 0 8px;font-size:1.05em}
 .point-card p{margin:0 0 6px;font-size:.95em}
 .addr-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
 .addr-row .field{flex:1;min-width:240px}
@@ -88,20 +118,20 @@ section.block{padding:22px 0 6px}
 .guide-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
 .bin-dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.2em;margin-bottom:10px}
 .fine{display:flex;gap:18px;align-items:flex-start;background:var(--amber-bg);border:1px solid #ecd9a8;border-radius:var(--radius);padding:16px 20px;margin-top:16px}
-.fine .amount{font-size:1.2em;font-weight:800;color:var(--amber);white-space:nowrap}
+.fine .amount{font-size:1.2em;font-weight:800;color:var(--amber-text);white-space:nowrap}
 .fine p{margin:0}
 .news-list{display:grid;gap:12px}
 .news-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px}
 .news-item time{color:var(--muted);font-size:.88em}
-.news-item h4{margin:4px 0}
+.news-item h3{margin:4px 0;font-size:1em}
 .news-item p{margin:0}
 @media(max-width:760px){.sched-grid,.guide-grid{grid-template-columns:1fr}.stat-row{grid-template-columns:1fr 1fr}.hh-info{grid-template-columns:1fr;gap:0}.fine{flex-direction:column}}
 </style>
 </head>
 <body>
 <div class="utilbar"><div class="wrap">
-  <span>Cổng thông tin quốc gia<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
-  <span>Hỗ trợ: 1900&nbsp;0000</span>
+  <span>Hệ thống trình diễn<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
+  <span>Hỗ trợ (mẫu): 1900&nbsp;0000</span>
 </div></div>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="../">
@@ -118,21 +148,21 @@ section.block{padding:22px 0 6px}
 </div>
 <nav class="mainnav"><div class="wrap"><ul id="mainnav-list">
   <li><a href="../">Trang chủ</a></li>
-  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" class="current">Người dân <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-nguoi-dan" class="current">Người dân <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-nguoi-dan">
       <li><a href="../nguoidan/" class="current">Người dân</a></li>
       <li><a href="../dangky/">Đăng ký một cửa</a></li>
       <li><a href="../phi-lich/">Phí & lịch thu gom</a></li>
       <li><a href="../khieunai/">Khiếu nại & phản ánh</a></li>
     </ul></li>
-  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-dich-vu">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-dich-vu">
       <li><a href="../nguyhai/">Chất thải nguy hại & rác cồng kềnh</a></li>
       <li><a href="../nongthon/">Nông thôn</a></li>
       <li><a href="../doanhnghiep/">Doanh nghiệp</a></li>
     </ul></li>
-  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-quan-tri">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-quan-tri">
       <li><a href="../quanly/">Quản trị tỉnh/xã</a></li>
       <li><a href="../donvithugom/">Đơn vị thu gom</a></li>
       <li><a href="../baocao/">Trung tâm báo cáo</a></li>
@@ -141,7 +171,7 @@ section.block{padding:22px 0 6px}
 </ul></div></nav></header>
 <main>
 <section class="hero hero-sub hero-community">
-  <img class="hero-img" src="../assets/hero-community.webp" alt="Khu dân cư phân loại rác vào ba thùng màu">
+  <img class="hero-img" fetchpriority="high" src="../assets/hero-community.webp" alt="Khu dân cư phân loại rác vào ba thùng màu">
   <div class="wrap">
     <p class="hero-eyebrow">Hộ gia đình</p>
     <h1 class="hero-title">Sổ rác điện tử, mã QR và <em>điểm xanh</em> cho từng hộ</h1>
@@ -159,7 +189,7 @@ section.block{padding:22px 0 6px}
 
   <!-- ============ 1. SỔ RÁC ĐIỆN TỬ ============ -->
   <section class="block" id="so-rac">
-    <div class="sec-head"><span class="sec-num">01</span><h3>Sổ rác điện tử &amp; mã QR hộ gia đình</h3></div>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Sổ rác điện tử &amp; mã QR hộ gia đình</h2></div>
     <p class="sec-sub">Mỗi hộ có một mã QR riêng dán trên thùng rác. Khi xe đến thu, nhân viên quét mã để ghi nhận lượt thu, khối lượng và điểm phân loại — hộ theo dõi lại toàn bộ trong sổ rác điện tử. Chọn một hộ mẫu để xem:</p>
 
     <div class="hh-tabs" id="hhTabs" role="group" aria-label="Chọn hộ gia đình mẫu"></div>
@@ -180,7 +210,7 @@ section.block{padding:22px 0 6px}
       </div>
     </div>
 
-    <h4 style="margin:24px 0 10px;font-size:1.05em;">Lịch sử thu gom 7 ngày gần nhất — <span id="histTitle">—</span></h4>
+    <h3 style="margin:24px 0 10px;font-size:1.05em;">Lịch sử thu gom 7 ngày gần nhất — <span id="histTitle">—</span></h3>
     <div class="table-wrap">
       <table class="tbl">
         <thead>
@@ -193,7 +223,7 @@ section.block{padding:22px 0 6px}
 
   <!-- ============ 2. ĐIỂM XANH ============ -->
   <section class="block" id="diem-xanh">
-    <div class="sec-head"><span class="sec-num">02</span><h3>Điểm xanh — tích điểm đổi giảm phí</h3></div>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Điểm xanh — tích điểm đổi giảm phí</h2></div>
     <p class="sec-sub">Phân loại đúng và được xác nhận khi thu gom thì được cộng điểm xanh. Điểm đổi trực tiếp thành tiền giảm trên hóa đơn phí vệ sinh tháng sau.</p>
 
     <div class="rule-box">
@@ -212,7 +242,7 @@ section.block{padding:22px 0 6px}
 
     <div class="grid-2">
       <div class="card">
-        <h4 style="margin:0 0 6px;font-size:1.05em;">Đổi điểm giảm phí (thao tác thử)</h4>
+        <h3 style="margin:0 0 6px;font-size:1.05em;">Đổi điểm giảm phí (thao tác thử)</h3>
         <p style="margin:0 0 14px;font-size:.9em;color:var(--muted);">Chọn hộ và số điểm muốn đổi. Kết quả cập nhật ngay trên trang và chỉ có hiệu lực trong phiên demo này.</p>
         <form id="redeemForm" novalidate>
           <div class="form-row">
@@ -233,7 +263,7 @@ section.block{padding:22px 0 6px}
         </form>
       </div>
       <div class="card">
-        <h4 style="margin:0 0 12px;font-size:1.05em;">Lịch sử tích / đổi điểm gần đây</h4>
+        <h3 style="margin:0 0 12px;font-size:1.05em;">Lịch sử tích / đổi điểm gần đây</h3>
         <div id="pointsHistory"></div>
       </div>
     </div>
@@ -241,11 +271,11 @@ section.block{padding:22px 0 6px}
 
   <!-- ============ 3. TRA CỨU PHÂN LOẠI ============ -->
   <section class="block" id="tra-cuu">
-    <div class="sec-head"><span class="sec-num">03</span><h3>Tra cứu phân loại: gõ tên đồ vật — biết bỏ thùng nào</h3></div>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Tra cứu phân loại: gõ tên đồ vật — biết bỏ thùng nào</h2></div>
     <p class="sec-sub">Danh mục mẫu gồm 41 vật phẩm thường gặp trong gia đình, phân theo 3 nhóm của Luật Bảo vệ môi trường 2020: chất thải có khả năng tái sử dụng, tái chế — chất thải thực phẩm — chất thải rắn sinh hoạt khác.</p>
 
     <div class="search-hero">
-      <h4>Bạn đang cầm trên tay món đồ gì?</h4>
+      <h3>Bạn đang cầm trên tay món đồ gì?</h3>
       <p>Gõ tên đồ vật (có dấu hoặc không dấu đều được), hệ thống cho biết bỏ vào thùng nào và cách chuẩn bị trước khi bỏ.</p>
       <div class="search-line">
         <input id="classifyInput" type="search" placeholder="Ví dụ: chai nhựa, pin tiểu, vỏ trứng, tã em bé…" aria-label="Gõ tên đồ vật cần tra cứu phân loại" autocomplete="off">
@@ -267,8 +297,8 @@ section.block{padding:22px 0 6px}
 
   <!-- ============ 4. LỊCH THU GOM & ĐIỂM TẬP KẾT ============ -->
   <section class="block" id="lich-thu-gom">
-    <div class="sec-head"><span class="sec-num">04</span><h3>Lịch thu gom &amp; điểm tập kết gần nhất</h3></div>
-    <p class="sec-sub">Nhập địa chỉ nhà bạn (phường/xã, quận/huyện) để xem lịch thu gom theo từng nhóm rác và điểm tập kết gần nhất. Dữ liệu mẫu hiện có 3 khu vực: Linh Trung (TP. Thủ Đức), Bến Nghé (Quận 1) và Dịch Vọng (Cầu Giấy, Hà Nội).</p>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Lịch thu gom &amp; điểm tập kết gần nhất</h2></div>
+    <p class="sec-sub">Nhập địa chỉ nhà bạn (phường/xã, tỉnh/thành) để xem lịch thu gom theo từng nhóm rác và điểm tập kết gần nhất. Dữ liệu mẫu hiện có 3 khu vực: Linh Trung (TP. Thủ Đức), Bến Nghé (Quận 1) và Dịch Vọng (Cầu Giấy, Hà Nội).</p>
 
     <div class="card" style="margin-bottom:18px;">
       <form id="addrForm" novalidate>
@@ -285,7 +315,7 @@ section.block{padding:22px 0 6px}
 
     <div class="sched-grid" id="schedResult" hidden>
       <div>
-        <h4 style="margin:0 0 10px;font-size:1.05em;" id="schedTitle">Lịch thu gom</h4>
+        <h3 style="margin:0 0 10px;font-size:1.05em;" id="schedTitle">Lịch thu gom</h3>
         <div class="table-wrap">
           <table class="tbl">
             <thead><tr><th>Nhóm rác</th><th>Ngày thu</th><th>Khung giờ</th></tr></thead>
@@ -295,7 +325,7 @@ section.block{padding:22px 0 6px}
         <p style="font-size:.9em;color:var(--muted);margin-top:10px;">Đặt rác ra trước cửa hoặc mang tới điểm tập kết <b>trước giờ thu 30 phút</b>. Rác để sai ngày, sai nhóm sẽ không được thu và không được cộng điểm xanh.</p>
       </div>
       <div class="card point-card">
-        <h5>Điểm tập kết gần nhất</h5>
+        <h4>Điểm tập kết gần nhất</h4>
         <div id="pointInfo"></div>
         <div class="actions-row">
           <a class="btn btn-ghost" href="../phi-lich/">Xem phí &amp; lịch toàn khu vực</a>
@@ -306,13 +336,13 @@ section.block{padding:22px 0 6px}
 
   <!-- ============ 5. HƯỚNG DẪN PHÂN LOẠI ============ -->
   <section class="block" id="huong-dan">
-    <div class="sec-head"><span class="sec-num">05</span><h3>Hướng dẫn phân loại tại nguồn</h3></div>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Hướng dẫn phân loại tại nguồn</h2></div>
     <p class="sec-sub">Chỉ cần nhớ 3 nhóm. Phân loại ngay khi rác phát sinh, đựng trong 3 túi/thùng riêng có màu hoặc nhãn phân biệt.</p>
 
     <div class="guide-grid">
       <div class="guide-card">
         <div class="bin-dot" style="background:#175cd3;">♻</div>
-        <h4>Thùng xanh dương — Tái chế</h4>
+        <h3>Thùng xanh dương — Tái chế</h3>
         <ul>
           <li>Chai nhựa, lon, chai thủy tinh, giấy, carton, kim loại.</li>
           <li>Tráng rửa sạch, để ráo, ép dẹp để tiết kiệm diện tích.</li>
@@ -321,7 +351,7 @@ section.block{padding:22px 0 6px}
       </div>
       <div class="guide-card">
         <div class="bin-dot" style="background:#0b6e4f;">❋</div>
-        <h4>Thùng xanh lá — Thực phẩm</h4>
+        <h3>Thùng xanh lá — Thực phẩm</h3>
         <ul>
           <li>Thức ăn thừa, vỏ trái cây, rau củ hỏng, bã cà phê, vỏ trứng.</li>
           <li>Gạn bớt nước, buộc kín túi để tránh mùi và ruồi nhặng.</li>
@@ -330,7 +360,7 @@ section.block{padding:22px 0 6px}
       </div>
       <div class="guide-card">
         <div class="bin-dot" style="background:#5b6b62;">▣</div>
-        <h4>Thùng xám — Còn lại</h4>
+        <h3>Thùng xám — Còn lại</h3>
         <ul>
           <li>Tã giấy, khăn giấy đã dùng, hộp xốp, vỏ bánh kẹo tráng bạc.</li>
           <li>Vật sắc nhọn (kính vỡ, gốm vỡ): gói kỹ trong giấy báo, dán nhãn “Vật sắc nhọn”.</li>
@@ -347,22 +377,22 @@ section.block{padding:22px 0 6px}
 
   <!-- ============ 6. TIN TỨC ============ -->
   <section class="block" id="tin-tuc" style="padding-bottom:10px;">
-    <div class="sec-head"><span class="sec-num">06</span><h3>Tin tức địa phương</h3></div>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Tin tức địa phương</h2></div>
     <p class="sec-sub">Thông báo ngắn từ đơn vị quản lý và chính quyền địa phương (tin mẫu).</p>
     <div class="news-list">
       <article class="news-item">
         <time datetime="2026-12-08">08/12/2026 · TP. Thủ Đức</time>
-        <h4>Đổi lịch thu rác tái chế tại Linh Trung sang sáng thứ Ba và thứ Bảy</h4>
+        <h3>Đổi lịch thu rác tái chế tại Linh Trung sang sáng thứ Ba và thứ Bảy</h3>
         <p>Từ 15/12, rác tái chế tại phường Linh Trung thu vào 6h–8h sáng thứ Ba và thứ Bảy thay cho buổi chiều. Lịch rác thực phẩm và rác còn lại giữ nguyên.</p>
       </article>
       <article class="news-item">
         <time datetime="2026-12-05">05/12/2026 · Quận 1</time>
-        <h4>Mở thêm điểm thu pin và bóng đèn cũ tại Bến Nghé</h4>
+        <h3>Mở thêm điểm thu pin và bóng đèn cũ tại Bến Nghé</h3>
         <p>Điểm tập kết số 2 Bến Nghé bắt đầu nhận pin tiểu, pin sạc và bóng đèn huỳnh quang vào sáng thứ Bảy hằng tuần, 7h–11h, miễn phí cho hộ gia đình.</p>
       </article>
       <article class="news-item">
         <time datetime="2026-12-02">02/12/2026 · Cầu Giấy, Hà Nội</time>
-        <h4>1.240 hộ tại Dịch Vọng đã đổi điểm xanh giảm phí tháng 12</h4>
+        <h3>1.240 hộ tại Dịch Vọng đã đổi điểm xanh giảm phí tháng 12</h3>
         <p>Tổng số tiền giảm đạt 38,6 triệu đồng trong đợt đối soát đầu tiên. Hộ chưa đủ 100 điểm sẽ được cộng dồn sang tháng sau, điểm không bị hết hạn trong 12 tháng.</p>
       </article>
     </div>
@@ -372,7 +402,7 @@ section.block{padding:22px 0 6px}
 <section class="band-dark">
   <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
   <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
-  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — phản ánh gửi qua hệ thống được cấp mã theo dõi và thời hạn xử lý công khai theo mô hình đề xuất.</p>
   <div class="btn-row">
     <a class="btn btn-primary" href="../dangky/">Đăng ký dịch vụ</a>
     <a class="btn btn-outline" href="../khieunai/">Gửi khiếu nại</a>
@@ -400,10 +430,9 @@ section.block{padding:22px 0 6px}
   <div class="bottom">
     © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
     Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
-    Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
   </div>
 </div></footer>
-<script src="../assets/app.js?v=20261211d"></script>
+<script src="../assets/app.js?v=20261212a"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 "use strict";
@@ -528,7 +557,7 @@ var ZONES = [
       { g: "Còn lại", d: "Thứ Hai, Thứ Tư, Thứ Sáu", t: "05:30 – 07:30" }
     ],
     point: { name: "Điểm tập kết Linh Trung 1", addr: "Đầu hẻm 24, Đường số 5, KP 2, phường Linh Trung", dist: "khoảng 150 m từ địa chỉ của bạn", hours: "05:00 – 19:00 hằng ngày", note: "Có thùng thu pin cũ và thùng thu quần áo cũ riêng." },
-    unit: "Hợp tác xã Dịch vụ Môi trường Linh Trung — xe biển số 51C-•••42" },
+    unit: "HTX Dịch vụ Môi trường Xanh Sạch (mẫu) — xe biển số 51C-•••42" },
   { keys: ["ben nghe", "quan 1", "nguyen hue", "ton duc thang"],
     label: "Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
     schedule: [
@@ -537,7 +566,7 @@ var ZONES = [
       { g: "Còn lại", d: "Thứ Ba, Thứ Năm, Thứ Bảy", t: "06:00 – 08:00" }
     ],
     point: { name: "Điểm tập kết Bến Nghé 2", addr: "Số 2, đường Hàm Nghi, phường Bến Nghé, Quận 1", dist: "khoảng 300 m từ địa chỉ của bạn", hours: "05:30 – 20:00 hằng ngày", note: "Sáng thứ Bảy có nhận pin và bóng đèn huỳnh quang cũ, 7h–11h." },
-    unit: "Công ty TNHH MTV Dịch vụ Công ích Quận 1 — xe biển số 51C-•••17" },
+    unit: "Công ty CP Môi trường Đô thị An Phú (mẫu) — xe biển số 51C-•••17" },
   { keys: ["dich vong", "cau giay", "tran quoc hoan", "nguyen khang", "ha noi"],
     label: "Phường Dịch Vọng, quận Cầu Giấy, Hà Nội",
     schedule: [
@@ -546,7 +575,7 @@ var ZONES = [
       { g: "Còn lại", d: "Thứ Hai, Thứ Tư, Thứ Bảy", t: "05:00 – 07:00" }
     ],
     point: { name: "Điểm tập kết Dịch Vọng — Ngõ 12 Trần Quốc Hoàn", addr: "Cuối ngõ 12, đường Trần Quốc Hoàn, phường Dịch Vọng", dist: "khoảng 200 m từ địa chỉ của bạn", hours: "05:00 – 19:30 hằng ngày", note: "Có cân điện tử tại điểm — hộ xem khối lượng trực tiếp khi mang rác ra." },
-    unit: "Công ty Môi trường Đô thị — Chi nhánh Cầu Giấy — xe biển số 29C-•••85" }
+    unit: "DNTN Môi trường Hồng Hà (mẫu) — xe biển số 29C-•••85" }
 ];
 /* ================= TIỆN ÍCH ================= */
 function $(id) { return document.getElementById(id); }
@@ -729,7 +758,7 @@ function renderClassify(list, q) {
   var html = '<p class="empty-note" style="padding-bottom:10px;">Tìm thấy <b>' + list.length + "</b> kết quả cho “" + esc(q) + "”:</p>";
   list.forEach(function (it) {
     var gm = GROUP_META[it.g];
-    html += '<div class="result-item"><h5>' + esc(it.n) + ' <span class="bin ' + gm.cls + '">' + gm.label + "</span></h5>" +
+    html += '<div class="result-item"><h4>' + esc(it.n) + ' <span class="bin ' + gm.cls + '">' + gm.label + "</span></h4>" +
       "<p><b>Cách chuẩn bị:</b> " + esc(it.p) + "</p>";
     if (it.hazard) {
       html += '<div class="hazard"><b>Lưu ý chất thải nguy hại:</b> ' + esc(it.hazard) + ' <a href="../nguyhai/">Đặt lịch lấy chất thải nguy hại →</a></div>';
@@ -768,7 +797,7 @@ $("addrForm").addEventListener("submit", function (e) {
   var nq = window.normVN(raw);
   msg.className = "msg show ";
   if (!raw.trim()) {
-    msg.className += "error"; msg.textContent = "Vui lòng nhập địa chỉ (phường/xã, quận/huyện) để tra cứu.";
+    msg.className += "error"; msg.textContent = "Vui lòng nhập địa chỉ (phường/xã, tỉnh/thành) để tra cứu.";
     $("schedResult").hidden = true;
     return;
   }

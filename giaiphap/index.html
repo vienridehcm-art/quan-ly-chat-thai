@@ -12,6 +12,9 @@
 <meta property="og:description" content="Giải pháp tổng thể quản lý chất thải rắn sinh hoạt Việt Nam: hiện trạng, khung pháp lý, ba kịch bản và lộ trình đến 2030.">
 <meta property="og:url" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/giaiphap/">
 <meta property="og:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-home.webp">
+<meta property="og:image:alt" content="Đường phố buổi sáng với công nhân thu gom rác đội nón lá đẩy xe rác">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="685">
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Giải pháp tổng thể | Quản lý chất thải rắn sinh hoạt">
@@ -21,8 +24,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Giải pháp tổng thể | Quản lý chất thải rắn sinh hoạt</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261211d">
+<link rel="stylesheet" href="../assets/style.css?v=20261212a">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "logo": "https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/favicon.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#website",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "inLanguage": "vi-VN",
+      "publisher": {
+        "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization"
+      }
+    }
+  ]
+}
+</script>
 <style>
 /* Kiểu riêng của trang Giải pháp (lấy từ bản artifact gốc; biến chỉ có tác
    dụng trong <main> để không chạm tới khung chrome dùng chung). */
@@ -150,8 +179,8 @@ section.block{padding:52px 0 8px}
 </head>
 <body>
 <div class="utilbar"><div class="wrap">
-  <span>Cổng thông tin quốc gia<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
-  <span>Hỗ trợ: 1900&nbsp;0000</span>
+  <span>Hệ thống trình diễn<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
+  <span>Hỗ trợ (mẫu): 1900&nbsp;0000</span>
 </div></div>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="../">
@@ -168,21 +197,21 @@ section.block{padding:52px 0 8px}
 </div>
 <nav class="mainnav"><div class="wrap"><ul id="mainnav-list">
   <li><a href="../">Trang chủ</a></li>
-  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false">Người dân <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-nguoi-dan">Người dân <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-nguoi-dan">
       <li><a href="../nguoidan/">Người dân</a></li>
       <li><a href="../dangky/">Đăng ký một cửa</a></li>
       <li><a href="../phi-lich/">Phí & lịch thu gom</a></li>
       <li><a href="../khieunai/">Khiếu nại & phản ánh</a></li>
     </ul></li>
-  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-dich-vu">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-dich-vu">
       <li><a href="../nguyhai/">Chất thải nguy hại & rác cồng kềnh</a></li>
       <li><a href="../nongthon/">Nông thôn</a></li>
       <li><a href="../doanhnghiep/">Doanh nghiệp</a></li>
     </ul></li>
-  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-quan-tri">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-quan-tri">
       <li><a href="../quanly/">Quản trị tỉnh/xã</a></li>
       <li><a href="../donvithugom/">Đơn vị thu gom</a></li>
       <li><a href="../baocao/">Trung tâm báo cáo</a></li>
@@ -191,7 +220,7 @@ section.block{padding:52px 0 8px}
 </ul></div></nav></header>
 <main>
 <section class="hero hero-sub hero-home">
-  <img class="hero-img" src="../assets/hero-home.webp" alt="Đường phố buổi sáng với công nhân thu gom rác đội nón lá đẩy xe rác">
+  <img class="hero-img" fetchpriority="high" src="../assets/hero-home.webp" alt="Đường phố buổi sáng với công nhân thu gom rác đội nón lá đẩy xe rác">
   <div class="wrap">
     <p class="hero-eyebrow">Giải pháp tổng thể</p>
     <h1 class="hero-title">Hiện trạng quốc gia và <em>lộ trình</em> xử lý rác đến 2030</h1>
@@ -225,6 +254,7 @@ section.block{padding:52px 0 8px}
         <div class="lbl">Bãi chôn lấp hợp vệ sinh: 491 trong tổng số 1.178 bãi trên cả nước</div>
       </div>
     </div>
+    <p class="src">Nguồn: Cục Môi trường, Bộ Nông nghiệp và Môi trường (2025); riêng tỷ lệ hộ phân loại tại nguồn: Báo cáo giám sát Quốc hội (2025).</p>
 
 
   <!-- ================= 1. HIỆN TRẠNG ================= -->
@@ -242,7 +272,7 @@ section.block{padding:52px 0 8px}
         <span><span class="dot" style="background:var(--blue)"></span>Nông thôn: 33.147 tấn/ngày</span>
         <span>Tổng: 72.341 tấn/ngày</span>
       </div>
-      <span class="src">Tổng hợp số liệu quốc gia về chất thải rắn sinh hoạt, 2025 (bản nghiên cứu 10/12/2026).</span>
+      <span class="src">Nguồn: Cục Môi trường, Bộ NN&amp;MT (2025), tổng hợp trong bản nghiên cứu 10/12/2026.</span>
     </div>
 
     <div class="stat-grid" style="margin-top:22px">
@@ -250,19 +280,19 @@ section.block{padding:52px 0 8px}
         <div class="v">97,58<small>%</small></div>
         <div class="k">Thu gom tại đô thị</div>
         <div class="d">Tỷ lệ rác sinh hoạt đô thị được thu gom và vận chuyển tới nơi xử lý.</div>
-        <span class="src">Số liệu quốc gia, 2025.</span>
+        <span class="src">Nguồn: Cục Môi trường, Bộ NN&amp;MT (2025).</span>
       </div>
       <div class="stat">
         <div class="v">84,22<small>%</small></div>
         <div class="k">Thu gom tại nông thôn</div>
         <div class="d">Tỷ lệ thu gom bình quân khu vực nông thôn theo thống kê tổng hợp — xem thêm lưu ý về số liệu mâu thuẫn bên dưới.</div>
-        <span class="src">Số liệu quốc gia, 2025.</span>
+        <span class="src">Nguồn: Cục Môi trường, Bộ NN&amp;MT (2025).</span>
       </div>
       <div class="stat">
         <div class="v">~15<small>%</small></div>
         <div class="k">Hộ phân loại tại nguồn</div>
         <div class="d">Tỷ lệ hộ gia đình thực tế phân loại rác thành các nhóm theo quy định, dù nghĩa vụ đã có hiệu lực từ 01/01/2025.</div>
-        <span class="src">Tổng hợp đánh giá thực thi Luật Bảo vệ môi trường 2020, 2025.</span>
+        <span class="src">Nguồn: Báo cáo giám sát Quốc hội (2025).</span>
       </div>
       <div class="stat">
         <div class="v">1.178 <small>bãi</small></div>
@@ -512,7 +542,7 @@ section.block{padding:52px 0 8px}
   <!-- ================= 5. TÍNH NĂNG MỚI ================= -->
   <section class="block" id="tinh-nang-moi" aria-labelledby="h2-tnm">
     <div class="sec-head"><span class="sec-no">MỤC 05</span><h2 id="h2-tnm">8 tính năng mới của hệ thống</h2></div>
-    <p class="sec-intro">Tám tính năng dưới đây chưa từng tồn tại dưới dạng một hệ thống thống nhất tại Việt Nam. Chúng được thiết kế để khép kín vòng đời của rác: từ lúc hộ dân đăng ký dịch vụ, phân loại và giao rác, cho tới khi đơn vị quản lý xuất báo cáo định kỳ.</p>
+    <p class="sec-intro">Tám tính năng dưới đây được thiết kế thành một hệ thống thống nhất — điều hiện chưa có ở quy mô toàn quốc theo bản nghiên cứu 10/12/2026. Chúng được thiết kế để khép kín vòng đời của rác: từ lúc hộ dân đăng ký dịch vụ, phân loại và giao rác, cho tới khi đơn vị quản lý xuất báo cáo định kỳ.</p>
     <div class="feat-grid">
       <div class="feat"><div class="n">1</div><div>
         <h3>Sổ rác điện tử quét mã QR từng hộ<span class="new-tag">MỚI</span></h3>
@@ -528,7 +558,7 @@ section.block{padding:52px 0 8px}
       </div></div>
       <div class="feat"><div class="n">4</div><div>
         <h3>Đăng ký một cửa — 5 thao tác<span class="new-tag">MỚI</span></h3>
-        <p>Đăng ký mới, báo dừng, tạm ngưng, chuyển địa chỉ và đổi loại thùng trên cùng một cổng, có mã hồ sơ tra cứu được. Đây là khâu người dân bức xúc nhất trước đây vì không có đầu mối thống nhất.</p>
+        <p>Đăng ký mới, báo dừng, tạm ngưng, chuyển địa chỉ và đổi loại thùng trên cùng một cổng, có mã hồ sơ tra cứu được. Đây là khâu người dân thường bức xúc vì không có đầu mối thống nhất.</p>
       </div></div>
       <div class="feat"><div class="n">5</div><div>
         <h3>Sàn đối tác ve chai chính thức<span class="new-tag">MỚI</span></h3>
@@ -536,7 +566,7 @@ section.block{padding:52px 0 8px}
       </div></div>
       <div class="feat"><div class="n">6</div><div>
         <h3>Bản đồ bãi rác tự phát cộng đồng<span class="new-tag">MỚI</span></h3>
-        <p>Người dân ghim điểm đổ trộm, bãi rác tự phát kèm ảnh và vị trí. Đơn vị quản lý xử lý theo mức độ ưu tiên trên bản đồ chung, và điểm đã dọn được cộng đồng xác nhận lại — chấm dứt tình trạng phản ánh rơi vào im lặng.</p>
+        <p>Người dân ghim điểm đổ trộm, bãi rác tự phát kèm ảnh và vị trí. Đơn vị quản lý xử lý theo mức độ ưu tiên trên bản đồ chung, và điểm đã dọn được cộng đồng xác nhận lại, hướng tới chấm dứt tình trạng phản ánh rơi vào im lặng.</p>
       </div></div>
       <div class="feat"><div class="n">7</div><div>
         <h3>Xe lưu động &amp; điểm hẹn chất thải nguy hại nông thôn<span class="new-tag">MỚI</span></h3>
@@ -598,7 +628,7 @@ section.block{padding:52px 0 8px}
 <section class="band-dark">
   <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
   <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
-  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — phản ánh gửi qua hệ thống được cấp mã theo dõi và thời hạn xử lý công khai theo mô hình đề xuất.</p>
   <div class="btn-row">
     <a class="btn btn-primary" href="../dangky/">Đăng ký dịch vụ</a>
     <a class="btn btn-outline" href="../khieunai/">Gửi khiếu nại</a>
@@ -626,10 +656,9 @@ section.block{padding:52px 0 8px}
   <div class="bottom">
     © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
     Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
-    Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
   </div>
 </div></footer>
-<script src="../assets/app.js?v=20261211d"></script>
+<script src="../assets/app.js?v=20261212a"></script>
 <script>
 (function () {
   /* Tab kịch bản 2030 — giữ nguyên hành vi của bản gốc (bấm chuột +

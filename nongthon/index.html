@@ -4,40 +4,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14532d">
-<meta name="description" content="Quản lý chất thải rắn nông thôn: tuyến thu gom, lịch thu theo thôn, yêu cầu hỗ trợ và hướng dẫn xử lý tại chỗ cho hộ dân.">
+<meta name="description" content="Quản lý chất thải rắn nông thôn: đăng ký điểm tập kết thôn, tuyến xe lưu động theo thôn và yêu cầu hỗ trợ cho thôn chưa có dịch vụ thu gom.">
 <link rel="canonical" href="https://vienridehcm-art.github.io/quan-ly-chat-thai/nongthon/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quản lý chất thải rắn sinh hoạt">
 <meta property="og:title" content="Nông thôn | Quản lý chất thải rắn sinh hoạt">
-<meta property="og:description" content="Quản lý chất thải rắn nông thôn: tuyến thu gom, lịch thu theo thôn, yêu cầu hỗ trợ và hướng dẫn xử lý tại chỗ cho hộ dân.">
+<meta property="og:description" content="Quản lý chất thải rắn nông thôn: đăng ký điểm tập kết thôn, tuyến xe lưu động theo thôn và yêu cầu hỗ trợ cho thôn chưa có dịch vụ thu gom.">
 <meta property="og:url" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/nongthon/">
 <meta property="og:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-rural.webp">
+<meta property="og:image:alt" content="Điểm thu gom rác ở làng quê ven ruộng lúa với xe thu gom lưu động">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="533">
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nông thôn | Quản lý chất thải rắn sinh hoạt">
-<meta name="twitter:description" content="Quản lý chất thải rắn nông thôn: tuyến thu gom, lịch thu theo thôn, yêu cầu hỗ trợ và hướng dẫn xử lý tại chỗ cho hộ dân.">
+<meta name="twitter:description" content="Quản lý chất thải rắn nông thôn: đăng ký điểm tập kết thôn, tuyến xe lưu động theo thôn và yêu cầu hỗ trợ cho thôn chưa có dịch vụ thu gom.">
 <meta name="twitter:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-rural.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Nông thôn | Quản lý chất thải rắn sinh hoạt</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261211d">
+<link rel="stylesheet" href="../assets/style.css?v=20261212a">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "logo": "https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/favicon.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#website",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "inLanguage": "vi-VN",
+      "publisher": {
+        "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization"
+      }
+    }
+  ]
+}
+</script>
 <style>
 .field{margin-bottom:14px}
-.field .err{display:none;font-size:.83rem;color:var(--red);margin-top:5px;font-weight:500}
+.field .err{display:none;font-size:.83rem;color:var(--red-text);margin-top:5px;font-weight:500}
 .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red);background:var(--red-bg)}
 .field.invalid .err{display:block}
-.form-msg{display:none;margin-top:14px;border-radius:8px;padding:12px 14px;font-size:.92rem;background:#e2f2e7;border:1px solid var(--border2);color:var(--text)}
+.form-msg{display:none;margin-top:14px;border-radius:8px;padding:12px 14px;font-size:.92rem;background:#e2f2e7;border:1px solid var(--border2);color:#0c4a2c}
 .form-msg.show{display:block}
-.form-msg b{color:var(--green)}
+.form-msg b{color:#0c4a2c}
 .stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0 8px}
 .stat3 .stat{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--green);border-radius:var(--radius);padding:20px 20px 16px}
-.stat3 .stat .num{font-size:2rem;font-weight:700;line-height:1.1;color:var(--green)}
+.stat3 .stat .num{font-size:2rem;font-weight:700;line-height:1.1;color:var(--green-dark)}
 .stat3 .stat .num small{font-size:1rem;font-weight:600;color:var(--muted)}
 .stat3 .stat p{margin:8px 0 0;font-size:.92rem;color:var(--muted)}
 .section-head{display:flex;gap:16px;align-items:flex-start;border-bottom:2px solid var(--border2);padding-bottom:14px;margin-bottom:22px}
-.section-index{font-size:1.5rem;font-weight:700;color:var(--green);line-height:1;padding-top:4px}
+.section-index{font-size:1.5rem;font-weight:700;color:var(--green-dark);line-height:1;padding-top:4px}
 .section-head h2{margin:0;font-size:1.55rem;line-height:1.3}
 .section-head p{margin:5px 0 0;color:var(--muted);font-size:.96rem;max-width:780px}
 .xa-group{margin-bottom:20px}
@@ -63,7 +92,7 @@
 .stops{list-style:none;margin:8px 0 0;padding:4px 18px 16px;flex:1}
 .stops li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:9px 0;border-bottom:1px dashed var(--border);align-items:baseline}
 .stops li:last-child{border-bottom:0}
-.stops .t{font-weight:700;color:var(--green);font-size:.94rem}
+.stops .t{font-weight:700;color:var(--green-dark);font-size:.94rem}
 .stops .v{font-size:.93rem;font-weight:500}
 .stops .h{font-size:.85rem;color:var(--muted);white-space:nowrap}
 .route-foot{border-top:1px solid var(--border);background:var(--card2);padding:11px 18px;font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
@@ -74,7 +103,7 @@
 .agg .a-nums{display:flex;gap:18px;margin:8px 0 10px}
 .agg .a-nums div span{display:block;font-size:1.3rem;font-weight:700;line-height:1.15}
 .agg .a-nums div small{color:var(--muted);font-size:.8rem}
-.req-code{font-weight:700;white-space:nowrap;font-size:.86rem;color:var(--green)}
+.req-code{font-weight:700;white-space:nowrap;font-size:.86rem;color:var(--green-dark)}
 .req-ho{font-weight:700;white-space:nowrap}
 @media(max-width:1020px){
   .route-grid{grid-template-columns:1fr 1fr}
@@ -93,8 +122,8 @@
 </head>
 <body>
 <div class="utilbar"><div class="wrap">
-  <span>Cổng thông tin quốc gia<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
-  <span>Hỗ trợ: 1900&nbsp;0000</span>
+  <span>Hệ thống trình diễn<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
+  <span>Hỗ trợ (mẫu): 1900&nbsp;0000</span>
 </div></div>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="../">
@@ -111,21 +140,21 @@
 </div>
 <nav class="mainnav"><div class="wrap"><ul id="mainnav-list">
   <li><a href="../">Trang chủ</a></li>
-  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false">Người dân <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-nguoi-dan">Người dân <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-nguoi-dan">
       <li><a href="../nguoidan/">Người dân</a></li>
       <li><a href="../dangky/">Đăng ký một cửa</a></li>
       <li><a href="../phi-lich/">Phí & lịch thu gom</a></li>
       <li><a href="../khieunai/">Khiếu nại & phản ánh</a></li>
     </ul></li>
-  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false" class="current-parent">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-dich-vu" class="current-parent">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-dich-vu">
       <li><a href="../nguyhai/">Chất thải nguy hại & rác cồng kềnh</a></li>
       <li><a href="../nongthon/" class="current">Nông thôn</a></li>
       <li><a href="../doanhnghiep/">Doanh nghiệp</a></li>
     </ul></li>
-  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-quan-tri">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-quan-tri">
       <li><a href="../quanly/">Quản trị tỉnh/xã</a></li>
       <li><a href="../donvithugom/">Đơn vị thu gom</a></li>
       <li><a href="../baocao/">Trung tâm báo cáo</a></li>
@@ -134,7 +163,7 @@
 </ul></div></nav></header>
 <main>
 <section class="hero hero-sub hero-rural">
-  <img class="hero-img" src="../assets/hero-rural.webp" alt="Điểm thu gom rác ở làng quê ven ruộng lúa với xe thu gom lưu động">
+  <img class="hero-img" fetchpriority="high" src="../assets/hero-rural.webp" alt="Điểm thu gom rác ở làng quê ven ruộng lúa với xe thu gom lưu động">
   <div class="wrap">
     <p class="hero-eyebrow">Khu vực nông thôn</p>
     <h1 class="hero-title">Điểm tập kết thôn/bản và <em>xe lưu động</em> về tận thôn</h1>
@@ -163,7 +192,7 @@
       <p>Tỷ lệ thu gom tại vùng sâu, vùng xa và miền núi — nhiều thôn, bản chưa có bất kỳ dịch vụ thu gom nào.</p>
     </div>
   </div>
-  <p class="muted small">Nguồn số liệu: Cục Hạ tầng kỹ thuật — Bộ Xây dựng (số liệu tham khảo phục vụ bản demo).</p>
+  <p class="muted small">Nguồn số liệu: Cục Hạ tầng kỹ thuật, Bộ Xây dựng (tổng hợp trong bản nghiên cứu 10/12/2026; số liệu tham khảo phục vụ bản demo). Lưu ý: bảng cân đối quốc gia 2025 cho nhóm số khác (33.147 tấn/ngày, thu gom 84,22%) — hai nhóm số mâu thuẫn được trình bày riêng tại <a href="../giaiphap/">trang Giải pháp tổng thể</a>, không gộp.</p>
 
   <!-- ============ 1. ĐIỂM TẬP KẾT ============ -->
   <section class="card" id="diem-tap-ket">
@@ -365,7 +394,7 @@
 <section class="band-dark">
   <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
   <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
-  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — phản ánh gửi qua hệ thống được cấp mã theo dõi và thời hạn xử lý công khai theo mô hình đề xuất.</p>
   <div class="btn-row">
     <a class="btn btn-primary" href="../dangky/">Đăng ký dịch vụ</a>
     <a class="btn btn-outline" href="../khieunai/">Gửi khiếu nại</a>
@@ -393,10 +422,9 @@
   <div class="bottom">
     © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
     Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
-    Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
   </div>
 </div></footer>
-<script src="../assets/app.js?v=20261211d"></script>
+<script src="../assets/app.js?v=20261212a"></script>
 <script>
 (function(){
   "use strict";

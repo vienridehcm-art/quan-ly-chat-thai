@@ -12,6 +12,9 @@
 <meta property="og:description" content="Trung tâm báo cáo: danh mục báo cáo định kỳ, chỉ tiêu KPI, căn cứ pháp lý và xuất dữ liệu quản lý chất thải rắn sinh hoạt.">
 <meta property="og:url" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/baocao/">
 <meta property="og:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-home.webp">
+<meta property="og:image:alt" content="Đường phố buổi sáng với công nhân thu gom rác đội nón lá đẩy xe rác">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="685">
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Trung tâm báo cáo | Quản lý chất thải rắn sinh hoạt">
@@ -21,8 +24,34 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Trung tâm báo cáo | Quản lý chất thải rắn sinh hoạt</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261211d">
+<link rel="stylesheet" href="../assets/style.css?v=20261212a">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "logo": "https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/favicon.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#website",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "inLanguage": "vi-VN",
+      "publisher": {
+        "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization"
+      }
+    }
+  ]
+}
+</script>
 <style>
 /* Kiểu riêng của trang Báo cáo (lấy từ bản artifact gốc; biến chỉ có tác
    dụng trong <main> để không chạm tới khung chrome dùng chung). */
@@ -169,8 +198,8 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
 </head>
 <body>
 <div class="utilbar"><div class="wrap">
-  <span>Cổng thông tin quốc gia<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
-  <span>Hỗ trợ: 1900&nbsp;0000</span>
+  <span>Hệ thống trình diễn<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
+  <span>Hỗ trợ (mẫu): 1900&nbsp;0000</span>
 </div></div>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="../">
@@ -187,21 +216,21 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
 </div>
 <nav class="mainnav"><div class="wrap"><ul id="mainnav-list">
   <li><a href="../">Trang chủ</a></li>
-  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false">Người dân <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-nguoi-dan">Người dân <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-nguoi-dan">
       <li><a href="../nguoidan/">Người dân</a></li>
       <li><a href="../dangky/">Đăng ký một cửa</a></li>
       <li><a href="../phi-lich/">Phí & lịch thu gom</a></li>
       <li><a href="../khieunai/">Khiếu nại & phản ánh</a></li>
     </ul></li>
-  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-dich-vu">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-dich-vu">
       <li><a href="../nguyhai/">Chất thải nguy hại & rác cồng kềnh</a></li>
       <li><a href="../nongthon/">Nông thôn</a></li>
       <li><a href="../doanhnghiep/">Doanh nghiệp</a></li>
     </ul></li>
-  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false" class="current-parent">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-quan-tri" class="current-parent">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-quan-tri">
       <li><a href="../quanly/">Quản trị tỉnh/xã</a></li>
       <li><a href="../donvithugom/">Đơn vị thu gom</a></li>
       <li><a href="../baocao/" class="current">Trung tâm báo cáo</a></li>
@@ -210,7 +239,7 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
 </ul></div></nav></header>
 <main>
 <section class="hero hero-sub hero-home">
-  <img class="hero-img" src="../assets/hero-home.webp" alt="Đường phố buổi sáng với công nhân thu gom rác đội nón lá đẩy xe rác">
+  <img class="hero-img" fetchpriority="high" src="../assets/hero-home.webp" alt="Đường phố buổi sáng với công nhân thu gom rác đội nón lá đẩy xe rác">
   <div class="wrap">
     <p class="hero-eyebrow">Báo cáo & bàn giao</p>
     <h1 class="hero-title">14 báo cáo chuẩn, xuất file <em>theo tuần, theo tháng</em></h1>
@@ -242,7 +271,7 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
       <span class="idx">01</span>
       <h2 id="h-danhmuc">Danh mục 14 báo cáo chuẩn</h2>
     </div>
-    <p class="block-desc">Hệ thống chuẩn hóa 14 mẫu báo cáo dùng thống nhất cho cấp xã/phường, quận/huyện, tỉnh/thành phố và cấp quốc gia. Hai mẫu BC-13 và BC-14 là báo cáo định kỳ theo tuần và theo tháng — lập trực tiếp tại Trung tâm báo cáo định kỳ ở mục 02 bên dưới.</p>
+    <p class="block-desc">Hệ thống chuẩn hóa 14 mẫu báo cáo dùng thống nhất cho cấp xã/phường, tỉnh/thành phố và cấp quốc gia. Hai mẫu BC-13 và BC-14 là báo cáo định kỳ theo tuần và theo tháng — lập trực tiếp tại Trung tâm báo cáo định kỳ ở mục 02 bên dưới.</p>
     <div class="catalog" id="catalog"></div>
   </section>
 
@@ -252,7 +281,7 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
       <span class="idx">02</span>
       <h2 id="h-trungtam">Trung tâm báo cáo định kỳ — theo tuần / theo tháng</h2>
     </div>
-    <p class="block-desc">Chọn chu kỳ (tuần 48–52 hoặc tháng 9–12/2026), lọc theo từng loại chất thải và theo địa phương. Báo cáo được trình bày theo mẫu hành chính: số báo cáo, kỳ báo cáo, chỉ số KPI, bảng khối lượng theo địa phương có dòng tổng cộng và bảng so sánh với kỳ trước. File xuất ra khớp đúng bảng đang hiển thị.</p>
+    <p class="block-desc">Chọn chu kỳ (tuần 48–52 hoặc tháng 9–12/2026; tuần 51–52 và tháng 12 là kỳ dự kiến trong dữ liệu mẫu), lọc theo từng loại chất thải và theo địa phương. Báo cáo được trình bày theo mẫu hành chính: số báo cáo, kỳ báo cáo, chỉ số KPI, bảng khối lượng theo địa phương có dòng tổng cộng và bảng so sánh với kỳ trước. File xuất ra khớp đúng bảng đang hiển thị.</p>
 
     <div class="controls" role="group" aria-label="Bộ lọc báo cáo">
       <div class="ctl-row">
@@ -379,7 +408,7 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
 <section class="band-dark">
   <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
   <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
-  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — phản ánh gửi qua hệ thống được cấp mã theo dõi và thời hạn xử lý công khai theo mô hình đề xuất.</p>
   <div class="btn-row">
     <a class="btn btn-primary" href="../dangky/">Đăng ký dịch vụ</a>
     <a class="btn btn-outline" href="../khieunai/">Gửi khiếu nại</a>
@@ -407,10 +436,9 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
   <div class="bottom">
     © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
     Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
-    Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
   </div>
 </div></footer>
-<script src="../assets/app.js?v=20261211d"></script>
+<script src="../assets/app.js?v=20261212a"></script>
 <script>
 (function(){
   "use strict";
@@ -428,14 +456,14 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
   var LOCS = [
     { name: "TP. Hồ Chí Minh",  base: { taiche: 32400, thucpham: 121500, conlai: 113400, nguyhai: 2700 }, rate: 97.2 },
     { name: "Hà Nội",           base: { taiche: 23100, thucpham: 92400,  conlai: 92400,  nguyhai: 2100 }, rate: 96.5 },
-    { name: "Bình Dương",       base: { taiche: 7800,  thucpham: 25200,  conlai: 26400,  nguyhai: 600 },  rate: 95.8 },
+    { name: "Tây Ninh",       base: { taiche: 7800,  thucpham: 25200,  conlai: 26400,  nguyhai: 600 },  rate: 95.8 },
     { name: "Đồng Nai",         base: { taiche: 6840,  thucpham: 24510,  conlai: 25080,  nguyhai: 570 },  rate: 94.9 },
     { name: "Hải Phòng",        base: { taiche: 6120,  thucpham: 21930,  conlai: 22440,  nguyhai: 510 },  rate: 95.4 },
     { name: "Đà Nẵng",          base: { taiche: 5040,  thucpham: 15840,  conlai: 14760,  nguyhai: 360 },  rate: 98.1 },
     { name: "Cần Thơ",          base: { taiche: 3960,  thucpham: 14850,  conlai: 13860,  nguyhai: 330 },  rate: 93.6 },
     { name: "Khánh Hòa",        base: { taiche: 3510,  thucpham: 11610,  conlai: 11610,  nguyhai: 270 },  rate: 92.8 },
     { name: "Nghệ An",          base: { taiche: 2640,  thucpham: 10800,  conlai: 10320,  nguyhai: 240 },  rate: 88.4 },
-    { name: "Thừa Thiên Huế",   base: { taiche: 2340,  thucpham: 7920,   conlai: 7560,   nguyhai: 180 },  rate: 91.7 }
+    { name: "Huế",   base: { taiche: 2340,  thucpham: 7920,   conlai: 7560,   nguyhai: 180 },  rate: 91.7 }
   ];
   var WEEK_FACTOR  = { 47: 0.97, 48: 0.99, 49: 1.00, 50: 1.02, 51: 1.05, 52: 1.08 };
   var MONTH_FACTOR = { 8: 0.96, 9: 0.99, 10: 1.01, 11: 1.00, 12: 1.04 };
@@ -443,14 +471,14 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
     { n: 48, label: "Tuần 48/2026", range: "23/11/2026 – 29/11/2026", end: "2026-11-29" },
     { n: 49, label: "Tuần 49/2026", range: "30/11/2026 – 06/12/2026", end: "2026-12-06" },
     { n: 50, label: "Tuần 50/2026", range: "07/12/2026 – 13/12/2026", end: "2026-12-13" },
-    { n: 51, label: "Tuần 51/2026", range: "14/12/2026 – 20/12/2026", end: "2026-12-20" },
-    { n: 52, label: "Tuần 52/2026", range: "21/12/2026 – 27/12/2026", end: "2026-12-27" }
+    { n: 51, label: "Tuần 51/2026 (kỳ dự kiến — mẫu)", range: "14/12/2026 – 20/12/2026", end: "2026-12-20" },
+    { n: 52, label: "Tuần 52/2026 (kỳ dự kiến — mẫu)", range: "21/12/2026 – 27/12/2026", end: "2026-12-27" }
   ];
   var MONTHS = [
     { n: 9,  label: "Tháng 9/2026",  range: "01/09/2026 – 30/09/2026", end: "2026-09-30" },
     { n: 10, label: "Tháng 10/2026", range: "01/10/2026 – 31/10/2026", end: "2026-10-31" },
     { n: 11, label: "Tháng 11/2026", range: "01/11/2026 – 30/11/2026", end: "2026-11-30" },
-    { n: 12, label: "Tháng 12/2026", range: "01/12/2026 – 31/12/2026", end: "2026-12-31" }
+    { n: 12, label: "Tháng 12/2026 (kỳ dự kiến — mẫu)", range: "01/12/2026 – 31/12/2026", end: "2026-12-31" }
   ];
 
   function jitter(li, ti, p) {
@@ -588,7 +616,7 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
 
     reportDoc.innerHTML =
       '<div class="doc-top">' +
-        '<div class="org">Hệ thống Quản lý chất thải rắn sinh hoạt<br/><span class="sys">Trung tâm báo cáo · lll.vn/baocao</span><div class="rule-l"></div></div>' +
+        '<div class="org">Hệ thống Quản lý chất thải rắn sinh hoạt<br/><span class="sys">Trung tâm báo cáo (bản trình diễn)</span><div class="rule-l"></div></div>' +
         '<div class="motto"><div class="nation">Cộng hòa xã hội chủ nghĩa Việt Nam</div><div class="indep">Độc lập – Tự do – Hạnh phúc</div><div class="rule"></div></div>' +
       "</div>" +
       '<div class="doc-meta"><span>Số: ' + reportNo() + "</span><span class=\"place\">Hà Nội, " + issueDateStr(p.end) + "</span></div>" +
@@ -600,7 +628,7 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
       '<div class="kpis">' +
         '<div class="kpi"><div class="k-lbl">Tổng khối lượng kỳ này</div><div class="k-val">' + fmtNum(cur.grand) + " <small>tấn</small></div>" + '<div class="k-sub">So kỳ trước: <span class="' + (cur.grand >= prev.grand ? "delta-up" : "delta-down") + '">' + grandDelta + "</span></div></div>" +
         '<div class="kpi"><div class="k-lbl">Tỷ lệ thu gom bình quân</div><div class="k-val">' + fmtPct(cur.avgRate) + '</div><div class="k-sub">Gia quyền theo khối lượng từng địa phương</div></div>' +
-        '<div class="kpi"><div class="k-lbl">Tỷ lệ phân loại tại nguồn</div><div class="k-val">' + fmtPct(cur.sortRate) + '</div><div class="k-sub">Phần tái chế + thực phẩm trên tổng phát sinh</div></div>' +
+        '<div class="kpi"><div class="k-lbl">Tỷ trọng tái chế + thực phẩm</div><div class="k-val">' + fmtPct(cur.sortRate) + '</div><div class="k-sub">Trên tổng khối lượng phát sinh — khác tỷ lệ hộ phân loại tại nguồn</div></div>' +
         '<div class="kpi"><div class="k-lbl">Địa phương trong báo cáo</div><div class="k-val">' + cur.rows.length + " <small>/ " + LOCS.length + '</small></div><div class="k-sub">Đủ số liệu kỳ ' + p.label.toLowerCase() + "</div></div>" +
       "</div>" +
 
@@ -620,7 +648,7 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
         '<div><div class="role">Người lập báo cáo</div><div class="hint">(Ký, ghi rõ họ tên)</div><div class="space"></div></div>' +
         '<div><div class="role">Trưởng đơn vị quản lý</div><div class="hint">(Ký, đóng dấu)</div><div class="space"></div></div>' +
       "</div>" +
-      '<div class="doc-foot">Nguồn số liệu: bộ dữ liệu mẫu của hệ thống Quản lý chất thải rắn sinh hoạt (bản trình diễn). Toàn bộ số liệu trong báo cáo này là <strong>dữ liệu mẫu</strong>, suy ra từ khối lượng cơ sở tháng của từng địa phương, không phải số liệu thống kê chính thức. · Mẫu ' + (state.mode === "week" ? "BC-13" : "BC-14") + " · Trung tâm báo cáo — lll.vn/baocao</div>";
+      '<div class="doc-foot">Nguồn số liệu: bộ dữ liệu mẫu của hệ thống Quản lý chất thải rắn sinh hoạt (bản trình diễn). Toàn bộ số liệu trong báo cáo này là <strong>dữ liệu mẫu</strong>, suy ra từ khối lượng cơ sở tháng của từng địa phương, không phải số liệu thống kê chính thức. · Mẫu ' + (state.mode === "week" ? "BC-13" : "BC-14") + " · Trung tâm báo cáo (bản trình diễn)</div>";
 
     /* Dữ liệu xuất file — khớp đúng bảng II đang hiển thị */
     var headers = ["STT", "Địa phương"];
@@ -713,8 +741,8 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
 
   /* ================= DANH MỤC BC-01..BC-14 ================= */
   var CATALOG = [
-    { code: "BC-01", name: "Báo cáo tổng hợp phát sinh chất thải rắn sinh hoạt toàn quốc", cycle: "Tháng", desc: "Tổng khối lượng phát sinh, thu gom và xử lý trên phạm vi cả nước, tổng hợp từ báo cáo của 63 tỉnh, thành phố.", recv: "Cơ quan quản lý cấp quốc gia", fmt: "PDF · CSV · JSON" },
-    { code: "BC-02", name: "Báo cáo tỷ lệ thu gom theo địa phương", cycle: "Tháng", desc: "Tỷ lệ thu gom của từng tỉnh/thành, quận/huyện và xã/phường, đối chiếu mục tiêu thu gom đô thị và nông thôn.", recv: "UBND các cấp", fmt: "PDF · CSV" },
+    { code: "BC-01", name: "Báo cáo tổng hợp phát sinh chất thải rắn sinh hoạt toàn quốc", cycle: "Tháng", desc: "Tổng khối lượng phát sinh, thu gom và xử lý trên phạm vi cả nước, tổng hợp từ báo cáo của 34 tỉnh, thành phố.", recv: "Cơ quan quản lý cấp quốc gia", fmt: "PDF · CSV · JSON" },
+    { code: "BC-02", name: "Báo cáo tỷ lệ thu gom theo địa phương", cycle: "Tháng", desc: "Tỷ lệ thu gom của từng tỉnh/thành và xã/phường, đối chiếu mục tiêu thu gom đô thị và nông thôn.", recv: "UBND các cấp", fmt: "PDF · CSV" },
     { code: "BC-03", name: "Báo cáo tỷ lệ phân loại tại nguồn", cycle: "Tháng", desc: "Tỷ lệ hộ gia đình thực hiện phân loại đúng 3 nhóm theo Điều 75 Luật Bảo vệ môi trường 2020, theo địa bàn và theo thời gian.", recv: "Cơ quan quản lý địa phương", fmt: "PDF · CSV · JSON" },
     { code: "BC-04", name: "Báo cáo khối lượng theo nhóm chất thải", cycle: "Tuần", desc: "Khối lượng từng nhóm: tái chế, thực phẩm, còn lại và chất thải nguy hại hộ gia đình, từ phiếu cân tại điểm tập kết.", recv: "Đơn vị quản lý, đơn vị thu gom", fmt: "CSV · JSON" },
     { code: "BC-05", name: "Báo cáo tình hình xử lý chất thải", cycle: "Tháng", desc: "Khối lượng theo công nghệ xử lý: chôn lấp hợp vệ sinh, đốt, tái chế, ủ compost và xử lý chất thải nguy hại.", recv: "Cơ quan quản lý cấp tỉnh, quốc gia", fmt: "PDF · CSV" },
@@ -746,7 +774,7 @@ table.plain td.src{color:var(--muted);white-space:nowrap;font-size:.88em}
   /* ================= TỪ ĐIỂN DỮ LIỆU (18 NHÓM) ================= */
   var DICT = [
     ["Hộ gia đình & chủ hộ", "Hộ sử dụng dịch vụ thu gom và địa chỉ thu gom.", "Mã hộ · họ tên chủ hộ · địa chỉ · số nhân khẩu · loại thùng · mã QR hộ", "Đăng ký một cửa"],
-    ["Địa bàn hành chính", "Đơn vị hành chính các cấp làm khung tổng hợp số liệu.", "Tỉnh/thành phố · quận/huyện · phường/xã · tổ dân phố/thôn · mã địa bàn", "Danh mục hành chính"],
+    ["Địa bàn hành chính", "Đơn vị hành chính các cấp làm khung tổng hợp số liệu.", "Tỉnh/thành phố · phường/xã · tổ dân phố/thôn · mã địa bàn", "Danh mục hành chính"],
     ["Điểm tập kết & trạm trung chuyển", "Nơi tập kết rác tạm thời trước khi vận chuyển đi xử lý.", "Mã điểm · tọa độ · sức chứa (tấn/ngày) · giờ hoạt động · địa bàn phục vụ", "Đơn vị thu gom"],
     ["Tuyến thu gom", "Lộ trình và lịch thu gom theo địa bàn.", "Mã tuyến · địa bàn phụ trách · tần suất · khung giờ · đơn vị phụ trách", "Đơn vị thu gom"],
     ["Phương tiện vận chuyển", "Xe và thiết bị phục vụ thu gom, vận chuyển.", "Biển số · loại xe · tải trọng · định vị GPS · hạn kiểm định", "Đơn vị thu gom"],

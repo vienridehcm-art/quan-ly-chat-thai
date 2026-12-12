@@ -12,6 +12,9 @@
 <meta property="og:description" content="Gửi khiếu nại, phản ánh về thu gom rác và báo điểm bãi rác tự phát; tra cứu tiến độ xử lý theo mã và thời hạn công khai.">
 <meta property="og:url" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/khieunai/">
 <meta property="og:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-home.webp">
+<meta property="og:image:alt" content="Đường phố buổi sáng với công nhân thu gom rác đội nón lá đẩy xe rác">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="685">
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Khiếu nại, phản ánh | Quản lý chất thải rắn sinh hoạt">
@@ -21,16 +24,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Khiếu nại, phản ánh | Quản lý chất thải rắn sinh hoạt</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261211d">
+<link rel="stylesheet" href="../assets/style.css?v=20261212a">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "logo": "https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/favicon.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#website",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "inLanguage": "vi-VN",
+      "publisher": {
+        "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization"
+      }
+    }
+  ]
+}
+</script>
 <style>
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}
 .stat-grid .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
 .stat-grid .stat .num{font-size:1.7em;font-weight:800;line-height:1.1}
 .stat-grid .stat .lbl{color:var(--muted);font-size:.92em;margin-top:4px}
-.stat-grid .stat.alert .num{color:var(--red)}
+.stat-grid .stat.alert .num{color:var(--red-text)}
 .field{margin-bottom:14px}
-.field .err{display:none;color:var(--red);font-size:.88em;font-weight:600;margin-top:4px}
+.field .err{display:none;color:var(--red-text);font-size:.88em;font-weight:600;margin-top:4px}
 .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red);outline:2px solid #f3c1bd}
 .field.invalid .err{display:block}
 .success-box{display:none;margin-top:16px;background:#dff2e3;color:#0c4a2c;border:1px solid #9ed2ab;border-radius:10px;padding:14px 16px}
@@ -41,7 +70,7 @@
 .lookup-result dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px}
 .lookup-result dt{color:var(--muted);font-size:.9em}
 .lookup-result dd{margin:0;font-weight:600}
-.notfound{color:var(--red);font-weight:600}
+.notfound{color:var(--red-text);font-weight:600}
 .bar{height:9px;border-radius:99px;background:var(--border);overflow:hidden;min-width:110px}
 .bar i{display:block;height:100%;background:var(--green);border-radius:99px}
 .bar i.low{background:var(--red)}
@@ -56,14 +85,14 @@
 .dsteps li::before{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:var(--border);border:2px solid #fff;z-index:1}
 .dsteps li::after{content:"";position:absolute;top:9px;left:calc(-50% + 8px);width:calc(100% - 16px);height:2px;background:var(--border)}
 .dsteps li:first-child::after{display:none}
-.dsteps li.on{color:var(--green);font-weight:700}
+.dsteps li.on{color:var(--green-dark);font-weight:700}
 .dsteps li.on::before{background:var(--green)}
 .dsteps li.passed::before{background:var(--green)}
 .dsteps li.passed::after,.dsteps li.on::after{background:var(--green)}
 .photo-preview{display:none;margin-top:8px}
 .photo-preview img{max-width:100%;max-height:180px;border-radius:8px;border:1px solid var(--border)}
 .remain{font-size:.85em;color:var(--muted);display:block;margin-top:3px}
-.remain.over{color:var(--red);font-weight:700}
+.remain.over{color:var(--red-text);font-weight:700}
 @media(max-width:760px){
   .stat-grid{grid-template-columns:1fr 1fr}
   .dump-list{grid-template-columns:1fr}
@@ -72,8 +101,8 @@
 </head>
 <body>
 <div class="utilbar"><div class="wrap">
-  <span>Cổng thông tin quốc gia<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
-  <span>Hỗ trợ: 1900&nbsp;0000</span>
+  <span>Hệ thống trình diễn<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
+  <span>Hỗ trợ (mẫu): 1900&nbsp;0000</span>
 </div></div>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="../">
@@ -90,21 +119,21 @@
 </div>
 <nav class="mainnav"><div class="wrap"><ul id="mainnav-list">
   <li><a href="../">Trang chủ</a></li>
-  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" class="current-parent">Người dân <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-nguoi-dan" class="current-parent">Người dân <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-nguoi-dan">
       <li><a href="../nguoidan/">Người dân</a></li>
       <li><a href="../dangky/">Đăng ký một cửa</a></li>
       <li><a href="../phi-lich/">Phí & lịch thu gom</a></li>
       <li><a href="../khieunai/" class="current">Khiếu nại & phản ánh</a></li>
     </ul></li>
-  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-dich-vu">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-dich-vu">
       <li><a href="../nguyhai/">Chất thải nguy hại & rác cồng kềnh</a></li>
       <li><a href="../nongthon/">Nông thôn</a></li>
       <li><a href="../doanhnghiep/">Doanh nghiệp</a></li>
     </ul></li>
-  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-quan-tri">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-quan-tri">
       <li><a href="../quanly/">Quản trị tỉnh/xã</a></li>
       <li><a href="../donvithugom/">Đơn vị thu gom</a></li>
       <li><a href="../baocao/">Trung tâm báo cáo</a></li>
@@ -113,11 +142,11 @@
 </ul></div></nav></header>
 <main>
 <section class="hero hero-sub hero-home">
-  <img class="hero-img" src="../assets/hero-home.webp" alt="Đường phố buổi sáng với công nhân thu gom rác đội nón lá đẩy xe rác">
+  <img class="hero-img" fetchpriority="high" src="../assets/hero-home.webp" alt="Đường phố buổi sáng với công nhân thu gom rác đội nón lá đẩy xe rác">
   <div class="wrap">
     <p class="hero-eyebrow">Khiếu nại · Phản ánh</p>
-    <h1 class="hero-title">Phản ánh của bạn được xử lý <em>đúng hạn</em>, công khai</h1>
-    <p class="hero-lede">Gửi phản ánh về việc thu gom rác thải sinh hoạt — xe không đến thu, rác ùn ứ, mùi hôi, điểm tập kết bẩn, hành vi đổ trộm — nhận mã theo dõi ngay khi gửi và tự tra cứu tiến độ xử lý. Mọi phản ánh đều có hạn xử lý công khai và được cảnh báo tự động khi quá hạn.</p>
+    <h1 class="hero-title">Phản ánh có mã theo dõi, <em>hạn xử lý</em> công khai</h1>
+    <p class="hero-lede">Gửi phản ánh về việc thu gom rác thải sinh hoạt — xe không đến thu, rác ùn ứ, mùi hôi, điểm tập kết bẩn, hành vi đổ trộm — nhận mã theo dõi ngay khi gửi và tự tra cứu tiến độ xử lý. Mỗi phản ánh được cấp mã theo dõi, gắn hạn xử lý công khai theo loại việc và tự gắn nhãn quá hạn khi chậm (hạn mẫu đề xuất của bản demo).</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="#gui-khieu-nai">Gửi khiếu nại</a>
       <a class="btn btn-outline" href="#so-khieu-nai">Xem sổ phản ánh</a>
@@ -171,7 +200,7 @@
         </div>
         <div class="field" id="f-loc">
           <label for="cLoc">Địa điểm xảy ra *</label>
-          <input type="text" id="cLoc" placeholder="Số nhà, đường, phường/xã, quận/huyện">
+          <input type="text" id="cLoc" placeholder="Số nhà, đường, phường/xã, tỉnh/thành">
           <p class="err">Vui lòng nhập địa điểm để đơn vị thu gom đến xử lý.</p>
         </div>
         <div class="field">
@@ -212,11 +241,11 @@
     <h2>Sổ khiếu nại &amp; phản ánh</h2>
     <p class="muted small">Hồ sơ mẫu PA-1035 – PA-1042. Hồ sơ bạn vừa gửi trong phiên này cũng xuất hiện tại đây.</p>
     <div class="tabs" id="ledgerFilters" role="group" aria-label="Lọc theo trạng thái">
-      <button type="button" class="tab-btn on" data-filter="all">Tất cả</button>
-      <button type="button" class="tab-btn" data-filter="wait">Chờ xử lý</button>
-      <button type="button" class="tab-btn" data-filter="doing">Đang xử lý</button>
-      <button type="button" class="tab-btn" data-filter="done">Đã xử lý</button>
-      <button type="button" class="tab-btn" data-filter="over">Quá hạn</button>
+      <button type="button" class="tab-btn on" data-filter="all" aria-pressed="true">Tất cả</button>
+      <button type="button" class="tab-btn" data-filter="wait" aria-pressed="false">Chờ xử lý</button>
+      <button type="button" class="tab-btn" data-filter="doing" aria-pressed="false">Đang xử lý</button>
+      <button type="button" class="tab-btn" data-filter="done" aria-pressed="false">Đã xử lý</button>
+      <button type="button" class="tab-btn" data-filter="over" aria-pressed="false">Quá hạn</button>
     </div>
     <div class="table-wrap"><table class="tbl">
       <thead><tr><th>Mã</th><th>Loại phản ánh</th><th>Địa điểm</th><th>Đơn vị phụ trách</th><th>Thời điểm gửi</th><th>Hạn xử lý</th><th>Trạng thái</th></tr></thead>
@@ -245,7 +274,7 @@
       <div class="form-row">
         <div class="field" id="f-dloc">
           <label for="dLoc">Vị trí điểm bãi rác *</label>
-          <input type="text" id="dLoc" placeholder="Đường, phường/xã, quận/huyện">
+          <input type="text" id="dLoc" placeholder="Đường, phường/xã, tỉnh/thành">
           <p class="err">Vui lòng nhập vị trí điểm bãi rác.</p>
         </div>
         <div class="field">
@@ -260,12 +289,12 @@
       </div>
       <div class="field">
         <label for="dGps">Tọa độ GPS (nếu có)</label>
-        <input type="text" id="dGps" placeholder="Ví dụ: 10.762622, 106.660172">
+        <input type="text" id="dGps" placeholder="Ví dụ: vĩ độ, kinh độ (nếu có)">
       </div>
       <div class="field">
         <label for="dPhoto">Ảnh chụp điểm bãi rác (không bắt buộc)</label>
         <input type="file" id="dPhoto" accept="image/*">
-        <div class="photo-preview" id="photoPreview"><img id="photoImg" alt="Ảnh điểm bãi rác tự phát vừa đính kèm"></div>
+        <div class="photo-preview" id="photoPreview"><img id="photoImg" hidden alt="Ảnh điểm bãi rác tự phát vừa đính kèm"></div>
       </div>
       <button type="submit" class="btn btn-primary">Gửi báo điểm &amp; nhận mã BR</button>
       <div class="success-box" id="dumpSuccess" role="status"></div>
@@ -274,7 +303,7 @@
 <section class="band-dark">
   <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
   <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
-  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — phản ánh gửi qua hệ thống được cấp mã theo dõi và thời hạn xử lý công khai theo mô hình đề xuất.</p>
   <div class="btn-row">
     <a class="btn btn-primary" href="../dangky/">Đăng ký dịch vụ</a>
     <a class="btn btn-outline" href="./">Gửi khiếu nại</a>
@@ -302,10 +331,9 @@
   <div class="bottom">
     © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
     Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
-    Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
   </div>
 </div></footer>
-<script src="../assets/app.js?v=20261211d"></script>
+<script src="../assets/app.js?v=20261212a"></script>
 <script>
 (function(){
   "use strict";
@@ -323,10 +351,10 @@
   var STATUS_LABEL = { wait: "Chờ xử lý", doing: "Đang xử lý", done: "Đã xử lý" };
 
   var UNITS = [
-    { id: "u1", name: "Công ty CP Môi trường Đô thị — Chi nhánh Quận 1" },
-    { id: "u2", name: "Hợp tác xã Dịch vụ Vệ sinh Tân Phú" },
-    { id: "u3", name: "Công ty TNHH Môi trường Xanh Bình Thạnh" },
-    { id: "u4", name: "Đội Vệ sinh Môi trường Gò Vấp" }
+    { id: "u1", name: "Công ty CP Môi trường Đô thị An Phú (mẫu)" },
+    { id: "u2", name: "HTX Dịch vụ Môi trường Xanh Sạch (mẫu)" },
+    { id: "u3", name: "Công ty TNHH Thu gom & Vận chuyển Tân Phát (mẫu)" },
+    { id: "u4", name: "Tổ thu gom dân lập Phường 12 (mẫu)" }
   ];
   function unitName(id){
     for(var i = 0; i < UNITS.length; i++) if(UNITS[i].id === id) return UNITS[i].name;
@@ -435,7 +463,7 @@
     var btn = e.target.closest("button[data-filter]");
     if(!btn) return;
     currentFilter = btn.getAttribute("data-filter");
-    this.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b === btn); });
+    this.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b === btn); b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
     renderLedger();
   });
 
@@ -541,7 +569,7 @@
   photoInput.addEventListener("change", function(){
     var prev = document.getElementById("photoPreview");
     if(this.files && this.files[0]){
-      document.getElementById("photoImg").src = URL.createObjectURL(this.files[0]);
+      var pi = document.getElementById("photoImg"); pi.src = URL.createObjectURL(this.files[0]); pi.hidden = false;
       prev.style.display = "block";
     } else { prev.style.display = "none"; }
   });

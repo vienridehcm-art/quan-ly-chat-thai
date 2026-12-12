@@ -1,6 +1,6 @@
 /* ============================================================
    Quản lý chất thải rắn sinh hoạt — JS dùng chung
-   Bộ file tĩnh triển khai lên lll.vn (site/assets/app.js)
+   Bộ file tĩnh triển khai GitHub Pages (site/assets/app.js)
    Tất cả dữ liệu là DỮ LIỆU MẪU theo phiên trình duyệt.
    ============================================================ */
 (function(){
@@ -70,6 +70,24 @@
   document.addEventListener("click", function(e){
     if(!e.target.closest || !e.target.closest(".mainnav")) closeSubmenus(null);
   });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      closeSubmenus(null);
+      if(navList && navList.classList.contains("open")){
+        navList.classList.remove("open");
+        if(toggle){ toggle.setAttribute("aria-expanded", "false"); toggle.focus(); }
+      }
+    }
+  });
+
+  /* Vùng bảng cuộn ngang: focus được bằng bàn phím */
+  document.querySelectorAll(".table-wrap").forEach(function(w){
+    if(!w.hasAttribute("tabindex")){
+      w.setAttribute("tabindex", "0");
+      w.setAttribute("role", "region");
+      w.setAttribute("aria-label", "Bảng dữ liệu — cuộn ngang để xem thêm cột");
+    }
+  });
 
   /* Đánh dấu mục menu của trang hiện tại — địa chỉ sạch dạng /quanly/
      (trang con là thư mục thật chứa index.html, không còn đuôi .html).
@@ -94,8 +112,8 @@
   };
   document.querySelectorAll(".mainnav a").forEach(function(a){
     var href = normHref(a);
-    if(href === page) a.classList.add("current");
-    else a.classList.remove("current");
+    if(href === page){ a.classList.add("current"); a.setAttribute("aria-current", "page"); }
+    else { a.classList.remove("current"); a.removeAttribute("aria-current"); }
     a.classList.remove("current-parent");
   });
   /* Tô sáng mục cha của trang đang xem (vd đang ở /quanly/ thì mục cha
@@ -180,8 +198,14 @@
   document.querySelectorAll("[data-tab]").forEach(function(btn){
     btn.addEventListener("click", function(){
       var group = btn.getAttribute("data-tab-group") || "";
-      document.querySelectorAll('[data-tab-group="'+group+'"]').forEach(function(b){ b.classList.remove("on"); });
+      document.querySelectorAll('[data-tab-group="'+group+'"]').forEach(function(b){
+        b.classList.remove("on");
+        if(b.getAttribute("role") === "tab") b.setAttribute("aria-selected", "false");
+        else if(b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", "false");
+      });
       btn.classList.add("on");
+      if(btn.getAttribute("role") === "tab") btn.setAttribute("aria-selected", "true");
+      else if(btn.hasAttribute("aria-pressed")) btn.setAttribute("aria-pressed", "true");
       var target = btn.getAttribute("data-tab");
       document.querySelectorAll('[data-panel-group="'+group+'"]').forEach(function(p){
         p.hidden = (p.getAttribute("data-panel") !== target);

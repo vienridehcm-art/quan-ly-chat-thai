@@ -45,11 +45,11 @@ menu/breadcrumb/nội dung (trừ khi là liên kết ra ngoài thật sự). D�
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>[Tên trang] | Quản lý chất thải rắn sinh hoạt</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261211d">
+<link rel="stylesheet" href="../assets/style.css?v=20261212a">
 </head>
 <body>
 <div class="utilbar"><div class="wrap">
-  <span>Cổng thông tin quốc gia<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span></span>
+  <span>Hệ thống trình diễn<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span></span>
   <span>Đường dây hỗ trợ (mẫu): 1900&nbsp;0000 &nbsp; <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
 </div></div>
 <header class="site-header"><div class="wrap">
@@ -106,7 +106,7 @@ menu/breadcrumb/nội dung (trừ khi là liên kết ra ngoài thật sự). D�
     <section class="band-dark">
       <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
       <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
-      <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+      <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — phản ánh gửi qua hệ thống được cấp mã theo dõi và thời hạn xử lý công khai theo mô hình đề xuất.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="../dangky/">Đăng ký dịch vụ</a>
         <a class="btn btn-outline" href="../khieunai/">Gửi khiếu nại</a>
@@ -137,7 +137,7 @@ menu/breadcrumb/nội dung (trừ khi là liên kết ra ngoài thật sự). D�
     Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
   </div>
 </div></footer>
-<script src="../assets/app.js?v=20261211d"></script>
+<script src="../assets/app.js?v=20261212a"></script>
 <!-- script riêng của trang (nếu có) đặt sau app.js; thư viện QR: -->
 <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script> -->
 </body>
@@ -253,10 +253,10 @@ mỗi lần sửa CSS/JS, đồng bộ cả 12 trang.
     `.brand .brand-sub`, KHÔNG bao giờ dùng `.brand p{display:none}` (nó
     ẩn luôn cả `<p class="brand-title">`).
 19. **Thanh tiện ích trên mobile — đúng 2 hàng (11/12/2026):** span 1 =
-    "Cổng thông tin quốc gia" + `<span class="util-long">` chứa phần dài
+    "Hệ thống trình diễn" + `<span class="util-long">` chứa phần dài
     (ẩn ở ≤760px) + `<span class="badge-demo">` (nhãn demo nằm cùng hàng
-    1, thu nhỏ .78em ở mobile để vừa một dòng); span 2 = "Hỗ trợ:
-    1900&nbsp;0000" (rút gọn, không còn "Đường dây hỗ trợ (mẫu):").
+    1, thu nhỏ .78em ở mobile để vừa một dòng); span 2 = "Hỗ trợ (mẫu):
+    1900&nbsp;0000" (rút gọn nhưng giữ nhãn "(mẫu)" — vòng 2, 12/12/2026).
     `.badge-demo` luôn `white-space:nowrap`; số điện thoại viết
     `1900&nbsp;0000` để không gãy lẻ "0000" một dòng. Kiểm: mobile đúng 2
     hàng, nhãn nguyên vẹn một dòng, không còn từ lẻ một mình một dòng.
@@ -265,7 +265,7 @@ mỗi lần sửa CSS/JS, đồng bộ cả 12 trang.
     (`style.css?v=...` / `app.js?v=...`, trang con thêm `../`), để trình
     duyệt điện thoại từng mở bản cũ phải tải file mới. KHÔNG đổi tên file
     thật, chỉ thêm `?v=`. Kiểm đủ 12/12 trang sau mỗi lần đổi. Phiên bản
-    hiện tại: `?v=20261211d` (đợt hội đồng rà soát 11/12/2026 — tiếp quản).
+    hiện tại: `?v=20261212a` (vòng rà soát 2, 12/12/2026).
 21. **Mở submenu bằng :hover CHỈ trên thiết bị có chuột (11/12/2026,
     lỗi thật "bấm menu con bị lỗi" trên mobile):** quy tắc
     `.mainnav li:hover>.submenu` / `:focus-within` phải nằm TRONG
@@ -326,4 +326,8 @@ mỗi lần sửa CSS/JS, đồng bộ cả 12 trang.
 29. **Dark mode — không còn nền `#fff` cứng (11/12/2026):** mọi `background:#fff` trong `style.css` và `<style>` nội tuyến của trang đều đổi sang `background:var(--card)`; hộp thông báo thành công thêm `color:#0c4a2c` (chữ xanh đậm trên nền xanh nhạt). Link trong dark mode: `a{color:#6fc79f}`; `.brand-title` và `.tier b` `#7fd3ab`; `.eyebrow` `#6fc79f`. `.notice` (nền `var(--amber-bg)` không đổi theo chế độ) có quy tắc riêng trong dark block: `body .notice{background:#33270f;border-color:var(--border)}`. KHÔNG định nghĩa lại `--green`/`--green-2` toàn cục (sẽ làm chữ trắng trên nền xanh bị hỏng).
 30. **CSV chỉ xuất hàng đang hiển thị (11/12/2026):** mọi nút xuất CSV trên trang có bộ lọc phải xuất đúng tập đã lọc (hàng ẩn `display:none` không xuất); tổng ở `tfoot` phải tính lại từ hàng đang hiển thị và nhãn tổng đổi theo trạng thái lọc. Bảng nào tham gia lọc phải có `data-unit` trên từng hàng và nằm trong `filterTargets`, kèm ghi chú rỗng `data-empty-for`.
 31. **Không dùng `.htaccess` (11/12/2026):** file `.htaccess` cũ trỏ `$1.html` đã xóa — site chỉ có 12 `index.html` trong thư mục, không có file `.html` phẳng nên mọi rewrite `$1.html` đều 404. GitHub Pages không cần rewrite; phương án lll.vn dùng rewrite `$1/` (đã có trong README-DEPLOY.md phương án B).
-32. **Nút ☰ và menu có thuộc tính truy cập (11/12/2026):** nút ☰ mang `aria-expanded="false" aria-controls="mainnav-list"`; `<ul>` chính của nav mang `id="mainnav-list"`. Link "Trang chủ" trong menu là `../` (trang con), KHÔNG `.././`. Email chân trang ghi rõ "Email (mẫu): hotro@ctrsinhhoat.vn".
+32. **Nút ☰ và menu có thuộc tính truy cập (11/12/2026):** nút ☰ mang `aria-expanded="false" aria-controls="mainnav-list"`; `<ul>` chính của nav mang `id="mainnav-list"`. Link "Trang chủ" trong menu là `../` (trang con), KHÔNG `.././`. Email chân trang ghi rõ "Email (mẫu): hotro@ctrsinhhoat.vn". Bổ sung vòng 2 (12/12/2026): 3 mục cha menu mang `aria-controls` trỏ tới `id` của submenu (`submenu-nguoi-dan`/`submenu-dich-vu`/`submenu-quan-tri`); app.js đặt `aria-current="page"` cho mục trang hiện tại, phím Escape đóng panel/submenu và trả focus về nút ☰; nút lọc dùng `aria-pressed`, tab dùng `aria-selected` + `aria-controls`/`tabpanel`; `.table-wrap` được app.js gắn `tabindex="0" role="region"` để cuộn ngang bằng bàn phím.
+33. **Schema + sitemap + robots (vòng 2, 12/12/2026):** cả 12 trang chèn JSON-LD `@graph` Organization + WebSite ngay sau dòng favicon, giống hệt từng ký tự (URL tuyệt đối GitHub Pages), mô tả ghi rõ bản trình diễn/dữ liệu mẫu, KHÔNG sameAs/địa chỉ/điện thoại bịa, `inLanguage` chỉ đặt ở WebSite. `site/sitemap.xml` đủ 12 URL sạch chỉ `<loc>` (không lastmod/changefreq/priority). `site/robots.txt` Allow + dòng Sitemap — lưu ý: crawler chỉ đọc robots.txt ở gốc domain nên trên project site github.io file này chưa có hiệu lực; muốn Google biết sitemap phải nộp qua Search Console; giữ file sẵn cho ngày chuyển tên miền riêng. Head còn có `og:image:alt/width/height` (hero-home 1600×685, 3 hero còn lại 1600×533) và hero `<img>` mang `fetchpriority="high"`.
+34. **Chữ màu trong dark mode dùng biến theo chế độ (vòng 2, 12/12/2026, MAJOR):** chữ xanh dùng `var(--green-dark)`, chữ đỏ dùng `var(--red-text)` (sáng `#b3261e` / tối `#f0a49e`), chữ hổ phách dùng `var(--amber-text)` (sáng `#96500a` / tối `#e8b26a`) — KHÔNG dùng `--green/--red/--amber` làm màu chữ trên nền card (tương phản dark chỉ 1,6–3,6:1). Hộp nền sáng cứng phải kèm `color` tối cố định (mẫu `background:#dff2e3;color:#0c4a2c`). `:root{color-scheme:light dark}` để control gốc theo theme; selector form phủ cả `input[type=search]`/`[type=time]`. Có `:focus-visible` viền hổ phách và `prefers-reduced-motion` tắt smooth/transition; nút nhỏ trên mobile `min-height:44px`.
+35. **Trung thực danh xưng + số khớp giữa các trang (vòng 2, 12/12/2026, BLOCKER):** không tự nhận "cổng thông tin quốc gia" ở thanh tiện ích/meta/hero — dùng "Hệ thống trình diễn"/"bản trình diễn (demo) của mô hình…", kể cả meta description (hiện trên kết quả tìm kiếm/chia sẻ). Placeholder không chứa tọa độ GPS dạng số thật. Cùng địa phương/cùng kỳ phải cùng số giữa các trang (bảng giá quanly khớp phi-lich; khối lượng tuần quanly khớp cơ sở mẫu baocao); tên đơn vị thu gom dùng danh sách 6 đơn vị chuẩn kèm "(mẫu)" hoặc ghi rõ "(mẫu)" từng tên; bộ lọc kỳ phải đổi số thật (hệ số kỳ), không chỉ đổi nhãn; số liệu quốc gia ghi nguồn cụ thể tại chỗ (Cục Môi trường 2025 / Báo cáo giám sát Quốc hội 2025), số mâu thuẫn trình bày riêng. Tên cơ quan/cấp hành chính theo hiện hành: Bộ Nông nghiệp và Môi trường — Cục Môi trường, tỉnh/xã (không còn quận/huyện, 34 tỉnh/thành). Không hứa hẹn tuyệt đối ("được xử lý đúng hạn", "chưa từng", "chấm dứt") — hạ giọng thành mô hình đề xuất/mục tiêu.
+36. **Script sửa file idempotent + kiểm mốc neo (12/12/2026):** script sửa hàng loạt phải assert số lần xuất hiện của mốc neo trước khi thay và chạy lại lần 2 cho 0 thay đổi. Bẫy đã gặp: mốc neo là tiền tố của chuỗi mới (vd thêm biến vào cuối dòng `:root`) khiến chạy lại nhân đôi — hàm thay phải kiểm "chuỗi mới đã có thì bỏ qua" trước, và luôn chạy script 2 lần để chứng minh.

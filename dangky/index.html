@@ -12,6 +12,9 @@
 <meta property="og:description" content="Đăng ký thu gom một cửa: đăng ký mới, báo dừng, tạm ngưng, chuyển địa chỉ, đổi loại thùng — một form, cấp mã theo dõi DK-xxxx.">
 <meta property="og:url" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/dangky/">
 <meta property="og:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-home.webp">
+<meta property="og:image:alt" content="Đường phố buổi sáng với công nhân thu gom rác đội nón lá đẩy xe rác">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="685">
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Đăng ký thu gom một cửa | Quản lý chất thải rắn sinh hoạt">
@@ -21,12 +24,39 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Đăng ký thu gom một cửa | Quản lý chất thải rắn sinh hoạt</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261211d">
+<link rel="stylesheet" href="../assets/style.css?v=20261212a">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "logo": "https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/favicon.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#website",
+      "name": "Quản lý chất thải rắn sinh hoạt",
+      "url": "https://vienridehcm-art.github.io/quan-ly-chat-thai/",
+      "description": "Hệ thống trình diễn (bản demo) về quản lý chất thải rắn sinh hoạt, sử dụng dữ liệu mẫu. Không phải cổng thông tin chính thức của cơ quan nhà nước.",
+      "inLanguage": "vi-VN",
+      "publisher": {
+        "@id": "https://vienridehcm-art.github.io/quan-ly-chat-thai/#organization"
+      }
+    }
+  ]
+}
+</script>
 <style>
 .page-head{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:18px 0 6px}
 .page-head h2{font-size:1.7em;margin:0}
-.audience{display:inline-flex;align-items:center;gap:7px;background:var(--amber-bg);color:var(--amber);border:1px solid #ecd9a8;border-radius:999px;padding:4px 13px;font-size:.85em;font-weight:600;margin-bottom:4px}
+.sec-h{font-size:1.17em}
+.audience{display:inline-flex;align-items:center;gap:7px;background:var(--amber-bg);color:var(--amber-text);border:1px solid #ecd9a8;border-radius:999px;padding:4px 13px;font-size:.85em;font-weight:600;margin-bottom:4px}
 .lede{color:var(--muted);max-width:780px;margin:4px 0 0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
 .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
@@ -38,7 +68,7 @@
 .op .d{display:block;font-size:.85em;color:var(--muted)}
 .op[aria-pressed="true"]{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
 .op[aria-pressed="true"] .d{color:#cfe6d6}
-.ferr{display:none;color:var(--red);font-size:.88em;margin-top:4px}
+.ferr{display:none;color:var(--red-text);font-size:.88em;margin-top:4px}
 .field.invalid .ferr{display:block}
 .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red);outline:2px solid #f3c1bd}
 .cond{display:none}
@@ -57,7 +87,7 @@ tr.selected td{background:var(--green-soft)}
 .code{font-weight:700}
 .chip.s0{background:#eceff0;color:#455056}
 .chip.s1{background:#e0eefb;color:#0b4a7a}
-.chip.s2{background:var(--amber-bg);color:var(--amber)}
+.chip.s2{background:var(--amber-bg);color:var(--amber-text)}
 .chip.s3{background:#e0f2f0;color:#0b6b5e}
 .chip.s4{background:#dff2e3;color:#0c4a2c}
 ol.steps{list-style:none;margin:14px 0 0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
@@ -85,8 +115,8 @@ ol.steps li.now .dot{background:#fff;color:var(--green);border-color:#fff}
 </head>
 <body>
 <div class="utilbar"><div class="wrap">
-  <span>Cổng thông tin quốc gia<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
-  <span>Hỗ trợ: 1900&nbsp;0000</span>
+  <span>Hệ thống trình diễn<span class="util-long"> · Quản lý chất thải rắn sinh hoạt Việt Nam</span> <span class="badge-demo">BẢN DEMO — DỮ LIỆU MẪU</span></span>
+  <span>Hỗ trợ (mẫu): 1900&nbsp;0000</span>
 </div></div>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="../">
@@ -103,21 +133,21 @@ ol.steps li.now .dot{background:#fff;color:var(--green);border-color:#fff}
 </div>
 <nav class="mainnav"><div class="wrap"><ul id="mainnav-list">
   <li><a href="../">Trang chủ</a></li>
-  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" class="current-parent">Người dân <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../nguoidan/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-nguoi-dan" class="current-parent">Người dân <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-nguoi-dan">
       <li><a href="../nguoidan/">Người dân</a></li>
       <li><a href="../dangky/" class="current">Đăng ký một cửa</a></li>
       <li><a href="../phi-lich/">Phí & lịch thu gom</a></li>
       <li><a href="../khieunai/">Khiếu nại & phản ánh</a></li>
     </ul></li>
-  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="#" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-dich-vu">Dịch vụ <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-dich-vu">
       <li><a href="../nguyhai/">Chất thải nguy hại & rác cồng kềnh</a></li>
       <li><a href="../nongthon/">Nông thôn</a></li>
       <li><a href="../doanhnghiep/">Doanh nghiệp</a></li>
     </ul></li>
-  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
-    <ul class="submenu">
+  <li class="has-sub"><a href="../quanly/" aria-haspopup="true" aria-expanded="false" aria-controls="submenu-quan-tri">Quản trị <span class="chev" aria-hidden="true">▾</span></a>
+    <ul class="submenu" id="submenu-quan-tri">
       <li><a href="../quanly/">Quản trị tỉnh/xã</a></li>
       <li><a href="../donvithugom/">Đơn vị thu gom</a></li>
       <li><a href="../baocao/">Trung tâm báo cáo</a></li>
@@ -126,7 +156,7 @@ ol.steps li.now .dot{background:#fff;color:var(--green);border-color:#fff}
 </ul></div></nav></header>
 <main>
 <section class="hero hero-sub hero-home">
-  <img class="hero-img" src="../assets/hero-home.webp" alt="Đường phố buổi sáng với công nhân thu gom rác đội nón lá đẩy xe rác">
+  <img class="hero-img" fetchpriority="high" src="../assets/hero-home.webp" alt="Đường phố buổi sáng với công nhân thu gom rác đội nón lá đẩy xe rác">
   <div class="wrap">
     <p class="hero-eyebrow">Cổng một cửa</p>
     <h1 class="hero-title">Một form, <em>5 thao tác</em> — đăng ký, báo dừng, tạm ngưng, chuyển địa chỉ, đổi loại thùng</h1>
@@ -150,8 +180,8 @@ ol.steps li.now .dot{background:#fff;color:var(--green);border-color:#fff}
 
   <div class="grid-2">
     <div class="card" id="formCard">
-      <h3>Gửi yêu cầu thu gom</h3>
-      <p class="hint">Chọn loại yêu cầu, điền thông tin rồi bấm gửi. Hai trường có dấu <span style="color:var(--red)">*</span> là bắt buộc.</p>
+      <h2 class="sec-h">Gửi yêu cầu thu gom</h2>
+      <p class="hint">Chọn loại yêu cầu, điền thông tin rồi bấm gửi. Hai trường có dấu <span style="color:var(--red-text)">*</span> là bắt buộc.</p>
 
       <div class="ops" role="group" aria-label="Chọn loại yêu cầu" id="opPicker"></div>
 
@@ -163,19 +193,19 @@ ol.steps li.now .dot{background:#fff;color:var(--green);border-color:#fff}
       <form id="reqForm" novalidate>
         <div class="form-row">
           <div class="field" id="fName">
-            <label for="inName">Họ và tên chủ hộ <span style="color:var(--red)">*</span></label>
+            <label for="inName">Họ và tên chủ hộ <span style="color:var(--red-text)">*</span></label>
             <input id="inName" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An">
             <div class="ferr">Chưa nhập họ và tên.</div>
           </div>
           <div class="field" id="fPhone">
-            <label for="inPhone">Số điện thoại <span style="color:var(--red)">*</span></label>
+            <label for="inPhone">Số điện thoại <span style="color:var(--red-text)">*</span></label>
             <input id="inPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ví dụ: 0903 123 456">
             <div class="ferr" id="phoneErr">Chưa nhập số điện thoại.</div>
           </div>
         </div>
         <div class="field" id="fAddr">
           <label for="inAddr">Địa chỉ thu gom hiện tại</label>
-          <input id="inAddr" type="text" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành">
+          <input id="inAddr" type="text" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, tỉnh/thành">
         </div>
 
         <div class="cond" data-cond="new">
@@ -235,7 +265,7 @@ ol.steps li.now .dot{background:#fff;color:var(--green);border-color:#fff}
           <div class="form-row">
             <div class="field">
               <label for="inNewAddr">Địa chỉ mới</label>
-              <input id="inNewAddr" type="text" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành">
+              <input id="inNewAddr" type="text" placeholder="Số nhà, đường, phường/xã, tỉnh/thành">
             </div>
             <div class="field">
               <label for="inMoveDate">Ngày chuyển</label>
@@ -291,7 +321,7 @@ ol.steps li.now .dot{background:#fff;color:var(--green);border-color:#fff}
 
     <div>
       <div class="card">
-        <h3>Tra cứu yêu cầu</h3>
+        <h2 class="sec-h">Tra cứu yêu cầu</h2>
         <p class="hint">Nhập mã yêu cầu (ví dụ DK-1007) hoặc số điện thoại đã đăng ký để xem tiến độ và toàn bộ lịch sử yêu cầu của hộ.</p>
         <div class="lookuprow">
           <input id="lookupInput" type="text" placeholder="DK-xxxx hoặc số điện thoại" aria-label="Mã yêu cầu hoặc số điện thoại">
@@ -301,7 +331,7 @@ ol.steps li.now .dot{background:#fff;color:var(--green);border-color:#fff}
       </div>
 
       <div class="card">
-        <h3>Quy trình xử lý 5 bước</h3>
+        <h2 class="sec-h">Quy trình xử lý 5 bước</h2>
         <p class="hint">Mọi yêu cầu đều đi qua cùng một luồng trạng thái, công khai để người dân theo dõi.</p>
         <ol class="proc">
           <li><span class="n">1</span><div><div class="pt">Mới tiếp nhận</div><div class="pd">Hệ thống ghi nhận yêu cầu và cấp mã DK-xxxx ngay khi gửi.</div></div></li>
@@ -315,7 +345,7 @@ ol.steps li.now .dot{background:#fff;color:var(--green);border-color:#fff}
   </div>
 
   <section class="card">
-    <h3>Sổ yêu cầu thu gom</h3>
+    <h2 class="sec-h">Sổ yêu cầu thu gom</h2>
     <p class="hint">12 yêu cầu mẫu DK-1001 – DK-1012 gồm đủ 5 loại thao tác ở nhiều trạng thái khác nhau. Bấm vào một dòng để xem chi tiết và tiến độ xử lý.</p>
     <div class="filters">
       <select id="filterOp" aria-label="Lọc theo loại yêu cầu">
@@ -333,15 +363,15 @@ ol.steps li.now .dot{background:#fff;color:var(--green);border-color:#fff}
         <tbody id="ledgerBody"></tbody>
       </table>
     </div>
-    <p class="sample-note">Dữ liệu mẫu phục vụ trình diễn — tên, số điện thoại và địa chỉ đều là dữ liệu mẫu. Yêu cầu thầy vừa gửi trong phiên này cũng xuất hiện trong sổ.</p>
+    <p class="sample-note">Dữ liệu mẫu phục vụ trình diễn — tên, số điện thoại và địa chỉ đều là dữ liệu mẫu. Yêu cầu bạn vừa gửi trong phiên này cũng xuất hiện trong sổ.</p>
     <div id="detailBox"></div>
   </section>
 
-  <p class="small muted" style="margin-top:20px;">Tuyên bố dữ liệu mẫu: Đây là trang trình diễn tĩnh (demo). Toàn bộ họ tên, số điện thoại, địa chỉ và yêu cầu hiển thị trên trang là <strong>dữ liệu mẫu</strong>, không phải dữ liệu thật. Thông tin thầy nhập chỉ được lưu tạm trong phiên làm việc của trình duyệt, không gửi lên máy chủ và không kết nối bất kỳ hệ thống thật nào.</p>
+  <p class="small muted" style="margin-top:20px;">Tuyên bố dữ liệu mẫu: Đây là trang trình diễn tĩnh (demo). Toàn bộ họ tên, số điện thoại, địa chỉ và yêu cầu hiển thị trên trang là <strong>dữ liệu mẫu</strong>, không phải dữ liệu thật. Thông tin bạn nhập chỉ được lưu tạm trong phiên làm việc của trình duyệt, không gửi lên máy chủ và không kết nối bất kỳ hệ thống thật nào.</p>
 <section class="band-dark">
   <p class="hero-eyebrow">Hỗ trợ người dân &amp; doanh nghiệp</p>
   <h2>Cần hỗ trợ về thu gom, phí hay đăng ký?</h2>
-  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — mọi phản ánh đều có mã theo dõi và thời hạn xử lý công khai.</p>
+  <p>Gọi đường dây hỗ trợ (mẫu) 1900 0000 (07:30–17:00, thứ 2–thứ 6) hoặc gửi khiếu nại trực tuyến — phản ánh gửi qua hệ thống được cấp mã theo dõi và thời hạn xử lý công khai theo mô hình đề xuất.</p>
   <div class="btn-row">
     <a class="btn btn-primary" href="./">Đăng ký dịch vụ</a>
     <a class="btn btn-outline" href="../khieunai/">Gửi khiếu nại</a>
@@ -369,10 +399,9 @@ ol.steps li.now .dot{background:#fff;color:var(--green);border-color:#fff}
   <div class="bottom">
     © 2026 Hệ thống Quản lý chất thải rắn sinh hoạt — Bản demo giới thiệu cho khách hàng.
     Dữ liệu trên trang là dữ liệu mẫu, không nối API thật, không dùng cho quyết định hành chính.
-    Sơ đồ đường dẫn đẹp lll.vn/... là đích khi đưa lên tên miền riêng.
   </div>
 </div></footer>
-<script src="../assets/app.js?v=20261211d"></script>
+<script src="../assets/app.js?v=20261212a"></script>
 <script>
 "use strict";
 /* Đăng ký thu gom một cửa — dữ liệu mẫu theo phiên (không localStorage, không API thật).
@@ -505,7 +534,9 @@ function renderLedger() {
       '<td><span>' + esc(r.detail) + "</span></td>" +
       '<td><span>' + fmtDate(r.date) + "</span></td>" +
       '<td><span>' + chipHTML(r.status) + "</span></td>";
+    tr.tabIndex = 0; tr.setAttribute("role", "button"); tr.setAttribute("aria-label", "Xem chi tiết yêu cầu " + r.code);
     tr.addEventListener("click", function () { showDetail(r.code, true); });
+    tr.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showDetail(r.code, true); } });
     body.appendChild(tr);
   });
   if (!shown) {

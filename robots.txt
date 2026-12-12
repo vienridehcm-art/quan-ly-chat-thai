@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vienridehcm-art.github.io/quan-ly-chat-thai/sitemap.xml
