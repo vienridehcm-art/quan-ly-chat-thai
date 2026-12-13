@@ -56,7 +56,7 @@ menu/breadcrumb/nội dung (trừ khi là liên kết ra ngoài thật sự). D�
   <div class="brand">
     <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0b4634"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
     <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
-    <p class="brand-sub">Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
+    <p class="brand-sub">Mô hình hệ thống thông tin về thu gom, vận chuyển và xử lý rác sinh hoạt (bản trình diễn)</p></div>
   </div>
   <div class="header-actions">
     <button class="menu-toggle btn btn-ghost btn-sm" type="button">☰ Menu</button>
@@ -117,7 +117,7 @@ menu/breadcrumb/nội dung (trừ khi là liên kết ra ngoài thật sự). D�
 <footer class="site-footer"><div class="wrap">
   <div class="cols">
     <div><h3>Quản lý chất thải rắn sinh hoạt</h3>
-      <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt.</p>
+      <p>Mô hình hệ thống thông tin về thu gom, vận chuyển và xử lý rác sinh hoạt (bản trình diễn).</p>
       <p class="small">Số liệu 2025: Cục Môi trường — Bộ Nông nghiệp và Môi trường.</p></div>
     <div><h3>Đơn vị quản lý hệ thống</h3>
       <p>Cục Môi trường, Bộ Nông nghiệp và Môi trường (thông tin minh họa cho bản demo).<br>
@@ -331,3 +331,4 @@ mỗi lần sửa CSS/JS, đồng bộ cả 12 trang.
 34. **Chữ màu trong dark mode dùng biến theo chế độ (vòng 2, 12/12/2026, MAJOR):** chữ xanh dùng `var(--green-dark)`, chữ đỏ dùng `var(--red-text)` (sáng `#b3261e` / tối `#f0a49e`), chữ hổ phách dùng `var(--amber-text)` (sáng `#96500a` / tối `#e8b26a`) — KHÔNG dùng `--green/--red/--amber` làm màu chữ trên nền card (tương phản dark chỉ 1,6–3,6:1). Hộp nền sáng cứng phải kèm `color` tối cố định (mẫu `background:#dff2e3;color:#0c4a2c`). `:root{color-scheme:light dark}` để control gốc theo theme; selector form phủ cả `input[type=search]`/`[type=time]`. Có `:focus-visible` viền hổ phách và `prefers-reduced-motion` tắt smooth/transition; nút nhỏ trên mobile `min-height:44px`.
 35. **Trung thực danh xưng + số khớp giữa các trang (vòng 2, 12/12/2026, BLOCKER):** không tự nhận "cổng thông tin quốc gia" ở thanh tiện ích/meta/hero — dùng "Hệ thống trình diễn"/"bản trình diễn (demo) của mô hình…", kể cả meta description (hiện trên kết quả tìm kiếm/chia sẻ). Placeholder không chứa tọa độ GPS dạng số thật. Cùng địa phương/cùng kỳ phải cùng số giữa các trang (bảng giá quanly khớp phi-lich; khối lượng tuần quanly khớp cơ sở mẫu baocao); tên đơn vị thu gom dùng danh sách 6 đơn vị chuẩn kèm "(mẫu)" hoặc ghi rõ "(mẫu)" từng tên; bộ lọc kỳ phải đổi số thật (hệ số kỳ), không chỉ đổi nhãn; số liệu quốc gia ghi nguồn cụ thể tại chỗ (Cục Môi trường 2025 / Báo cáo giám sát Quốc hội 2025), số mâu thuẫn trình bày riêng. Tên cơ quan/cấp hành chính theo hiện hành: Bộ Nông nghiệp và Môi trường — Cục Môi trường, tỉnh/xã (không còn quận/huyện, 34 tỉnh/thành). Không hứa hẹn tuyệt đối ("được xử lý đúng hạn", "chưa từng", "chấm dứt") — hạ giọng thành mô hình đề xuất/mục tiêu.
 36. **Script sửa file idempotent + kiểm mốc neo (12/12/2026):** script sửa hàng loạt phải assert số lần xuất hiện của mốc neo trước khi thay và chạy lại lần 2 cho 0 thay đổi. Bẫy đã gặp: mốc neo là tiền tố của chuỗi mới (vd thêm biến vào cuối dòng `:root`) khiến chạy lại nhân đôi — hàm thay phải kiểm "chuỗi mới đã có thì bỏ qua" trước, và luôn chạy script 2 lần để chứng minh.
+37. **Meta description mọi trang ghi rõ bản trình diễn + cấp hành chính hiện hành (13/12/2026):** meta/og/twitter description của cả 12 trang bắt đầu bằng "Bản trình diễn (dữ liệu mẫu)" (trang chủ giữ nguyên câu đã duyệt), dài 120–155 ký tự, 3 bản giống hệt nhau; dòng mô tả dưới tên hệ thống (brand-sub) và câu giới thiệu chân trang viết "Mô hình hệ thống thông tin… (bản trình diễn)", không tự nhận "hệ thống thông tin quốc gia". Nhãn/placeholder form dùng cấp phường/xã (không "quận/huyện phát sinh"); tên địa bàn trong dữ liệu mẫu cũ (Quận 1, TP. Thủ Đức, Tiền Giang…) giữ nguyên vì là dữ liệu mẫu gắn với quyết định giá/địa chỉ mẫu, không đổi hàng loạt. Không viết tính năng demo ở thì đang vận hành thật ("đang chạy trong hệ thống", "đã vận hành", "triển khai mã QR") — viết "trong mô hình trình diễn" / "được thiết kế" / "đề xuất".

@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14532d">
-<meta name="description" content="Tra cứu phí thu gom và lịch thu gom theo địa phương: bảng giá theo quyết định UBND, máy tính phí theo hộ và theo khối lượng.">
+<meta name="description" content="Bản trình diễn (dữ liệu mẫu) tra cứu phí và lịch thu gom theo địa phương: bảng giá theo quyết định UBND, tính phí theo hộ và khối lượng.">
 <link rel="canonical" href="https://vienridehcm-art.github.io/quan-ly-chat-thai/phi-lich/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quản lý chất thải rắn sinh hoạt">
 <meta property="og:title" content="Phí &amp; lịch thu gom | Quản lý chất thải rắn sinh hoạt">
-<meta property="og:description" content="Tra cứu phí thu gom và lịch thu gom theo địa phương: bảng giá theo quyết định UBND, máy tính phí theo hộ và theo khối lượng.">
+<meta property="og:description" content="Bản trình diễn (dữ liệu mẫu) tra cứu phí và lịch thu gom theo địa phương: bảng giá theo quyết định UBND, tính phí theo hộ và khối lượng.">
 <meta property="og:url" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/phi-lich/">
 <meta property="og:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-community.webp">
 <meta property="og:image:alt" content="Khu dân cư phân loại rác vào ba thùng màu">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Phí &amp; lịch thu gom | Quản lý chất thải rắn sinh hoạt">
-<meta name="twitter:description" content="Tra cứu phí thu gom và lịch thu gom theo địa phương: bảng giá theo quyết định UBND, máy tính phí theo hộ và theo khối lượng.">
+<meta name="twitter:description" content="Bản trình diễn (dữ liệu mẫu) tra cứu phí và lịch thu gom theo địa phương: bảng giá theo quyết định UBND, tính phí theo hộ và khối lượng.">
 <meta name="twitter:image" content="https://vienridehcm-art.github.io/quan-ly-chat-thai/assets/hero-community.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,7 +124,7 @@ section.block{padding:24px 0 6px}
   <a class="brand" href="../">
     <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0b4634"/><path d="M22 10c-5 6-9 9-9 14a9 9 0 0 0 18 0c0-5-4-8-9-14z" fill="#fff"/></svg>
     <div><p class="brand-title">Quản lý chất thải rắn sinh hoạt</p>
-    <p class="brand-sub">Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt</p></div>
+    <p class="brand-sub">Mô hình hệ thống thông tin về thu gom, vận chuyển và xử lý rác sinh hoạt (bản trình diễn)</p></div>
   </a>
   <button class="menu-toggle btn btn-ghost btn-sm" type="button" aria-expanded="false" aria-controls="mainnav-list">☰ Menu</button>
   <div class="header-actions">
@@ -340,7 +340,7 @@ section.block{padding:24px 0 6px}
               <option value="hanoi-phuong">Hà Nội — phường</option>
               <option value="hanoi-xa">Hà Nội — xã</option>
               <option value="tiengiang-tt">Tiền Giang — thị xã / thị trấn</option>
-              <option value="tiengiang-xa">Tiền Giang — xã thuộc huyện</option>
+              <option value="tiengiang-xa">Tiền Giang — xã</option>
             </select>
           </div>
           <div>
@@ -462,7 +462,7 @@ section.block{padding:24px 0 6px}
 <footer class="site-footer"><div class="wrap">
   <div class="cols">
     <div><h3>Quản lý chất thải rắn sinh hoạt</h3>
-      <p>Hệ thống thông tin quốc gia về thu gom, vận chuyển và xử lý rác sinh hoạt.</p>
+      <p>Mô hình hệ thống thông tin về thu gom, vận chuyển và xử lý rác sinh hoạt (bản trình diễn).</p>
       <p class="small">Số liệu 2025: Cục Môi trường — Bộ Nông nghiệp và Môi trường.</p></div>
     <div><h3>Đơn vị quản lý hệ thống</h3>
       <p>Cục Môi trường, Bộ Nông nghiệp và Môi trường (thông tin minh họa cho bản demo).<br>
@@ -500,7 +500,7 @@ var PRICES = [
   { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ gia đình — Hóc Môn, Nhà Bè, Cần Giờ (theo QĐ 67/2025)", price:80000, priceLabel:"80.000 đ", unit:"/ hộ / tháng", decision:"QĐ 67/2025", note:"Áp dụng từ 01/6/2025. Mức thu thực tế cố định theo khu vực vì chưa cân từng hộ." },
   { province:"hcm", provinceLabel:"TP. Hồ Chí Minh", target:"Hộ gia đình — Củ Chi, Bình Chánh (theo QĐ 67/2025)", price:76000, priceLabel:"76.000 đ", unit:"/ hộ / tháng", decision:"QĐ 67/2025", note:"Áp dụng từ 01/6/2025. Mức thu thực tế cố định theo khu vực vì chưa cân từng hộ." },
   { province:"tiengiang", provinceLabel:"Tiền Giang", target:"Hộ gia đình — khu vực thị xã, thị trấn", price:27273, priceLabel:"27.273 đ", unit:"/ hộ / tháng", decision:"QĐ 38/2023", note:"Tính theo hộ." },
-  { province:"tiengiang", provinceLabel:"Tiền Giang", target:"Hộ gia đình — xã thuộc huyện", price:18182, priceLabel:"18.182 đ", unit:"/ hộ / tháng", decision:"QĐ 38/2023", note:"Tính theo hộ." },
+  { province:"tiengiang", provinceLabel:"Tiền Giang", target:"Hộ gia đình — xã", price:18182, priceLabel:"18.182 đ", unit:"/ hộ / tháng", decision:"QĐ 38/2023", note:"Tính theo hộ." },
   { province:"danang", provinceLabel:"Đà Nẵng", target:"Hộ gia đình — nhà tập thể, ký túc xá", price:15000, priceLabel:"15.000 đ", unit:"/ hộ / tháng", decision:"QĐ 33/2017/QĐ-UBND", note:"Giá tối đa, đã gồm 10% VAT (QĐ 33/2017, hiệu lực 01/01/2018, còn hiệu lực)." },
   { province:"danang", provinceLabel:"Đà Nẵng", target:"Hộ gia đình — nhà trong hẻm, ngõ", price:25000, priceLabel:"25.000 đ", unit:"/ hộ / tháng", decision:"QĐ 33/2017/QĐ-UBND", note:"Giá tối đa, đã gồm 10% VAT." },
   { province:"danang", provinceLabel:"Đà Nẵng", target:"Hộ gia đình — nhà mặt đường, mặt phố", price:30000, priceLabel:"30.000 đ", unit:"/ hộ / tháng", decision:"QĐ 33/2017/QĐ-UBND", note:"Giá tối đa, đã gồm 10% VAT. Thành phố đang xây dựng định mức mới; chưa có quyết định giá mới." },
@@ -600,7 +600,7 @@ var PATTERNS = {
       {t:"19:00 – 21:00", types:["food","rest","bulky"]}
     ],
     note:"TP. Hồ Chí Minh thu rác thực phẩm hằng ngày; rác tái chế thu riêng vào thứ Ba, Năm, Bảy. Sáng thứ Bảy có lượt thu chất thải nguy hại hộ gia đình (pin, bóng đèn, vỏ chai hóa chất) — lịch mẫu." },
-  tiengiang: { codePrefix:"TG", operator:"Đội vệ sinh môi trường huyện / thị xã — mẫu", point:"Điểm tập kết theo tổ dân phố / ấp",
+  tiengiang: { codePrefix:"TG", operator:"Đội vệ sinh môi trường xã — mẫu", point:"Điểm tập kết theo tổ dân phố / ấp",
     days:[
       {t:"05:30 – 07:30", types:["food","rest"]},
       {t:"—", types:[]},
@@ -675,7 +675,7 @@ var FLAT_RULES = {
   "hanoi-phuong":   { label:"Hà Nội — phường", calc:function(p){ return p * 43000; }, formula:function(p){ return p + " người × 43.000 đ/người/tháng (QĐ 5771/2025)"; } },
   "hanoi-xa":       { label:"Hà Nội — xã", calc:function(p){ return p * 23000; }, formula:function(p){ return p + " người × 23.000 đ/người/tháng (QĐ 5771/2025)"; } },
   "tiengiang-tt":   { label:"Tiền Giang — thị xã/thị trấn", calc:function(){ return 27273; }, formula:function(){ return "27.273 đ/hộ/tháng, không theo đầu người (QĐ 38/2023)"; } },
-  "tiengiang-xa":   { label:"Tiền Giang — xã thuộc huyện", calc:function(){ return 18182; }, formula:function(){ return "18.182 đ/hộ/tháng, không theo đầu người (QĐ 38/2023)"; } }
+  "tiengiang-xa":   { label:"Tiền Giang — xã", calc:function(){ return 18182; }, formula:function(){ return "18.182 đ/hộ/tháng, không theo đầu người (QĐ 38/2023)"; } }
 };
 function runCalc(){
   var key = document.getElementById("calcProvince").value;
